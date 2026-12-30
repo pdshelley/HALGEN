@@ -6,13 +6,14 @@
 //
 
 import Foundation
+import SwiftAVRGenerator
 
 func projectRoot() -> URL {
     let binary = URL(fileURLWithPath: CommandLine.arguments[0]).standardized
-    // Try to find the project root by walking up until we find SwiftAVRGenerator.xcodeproj
+    // Try to find the project root by walking up until we find the HALGEN package
     var candidate = binary.deletingLastPathComponent()
     for _ in 0..<10 {
-        let probe = candidate.appendingPathComponent("SwiftAVRGenerator.xcodeproj")
+        let probe = candidate.appendingPathComponent("Package.swift")
         if FileManager.default.fileExists(atPath: probe.path) {
             return candidate
         }
@@ -44,7 +45,7 @@ while let arg = argsIterator.next() {
         inferValueTypes = true
     case "--help", "-h":
         print("""
-        Usage: SwiftAVRGeneratorCLI [--all] [--output <path>] [--infer-value-types]
+        Usage: halgen [--all] [--output <path>] [--infer-value-types]
 
           --all                  Generate for all chips in atdf/
                                  (default: ATmega328P only)

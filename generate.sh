@@ -11,22 +11,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT="$SCRIPT_DIR/SwiftAVRGenerator.xcodeproj"
-SCHEME="SwiftAVRGeneratorCLI"
-DERIVED_DATA="$SCRIPT_DIR/.build"
-BINARY="$DERIVED_DATA/Build/Products/Release/$SCHEME"
+BINARY="$SCRIPT_DIR/.build/release/halgen"
 BUILD_LOG="$(mktemp)"
 
 printf "\033[1mHALGEN\033[0m — Swift HAL Generator\n\n"
 
 printf "  Building... "
-if xcodebuild \
-  -project "$PROJECT" \
-  -scheme "$SCHEME" \
-  -configuration Release \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath "$DERIVED_DATA" \
-  -quiet \
+if swift build --package-path "$SCRIPT_DIR" -c release --product halgen \
   >"$BUILD_LOG" 2>&1; then
   printf "\033[32mdone\033[0m\n\n"
 else

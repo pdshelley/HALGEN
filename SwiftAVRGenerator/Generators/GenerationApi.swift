@@ -250,7 +250,7 @@ func decodeATDF(urls: [URL], docURL: URL, inferValueTypes: Bool = false) -> [Gen
 ///
 /// - SeeAlso: `decodeATDF(urls:docURL:)` - Decodes ATDF files and generates Swift code modules.
 /// - SeeAlso: `exportFile(toURL:fileName:fileContents:)` - Writes individual file contents to disk.
-func exportAll(fromURLs: [URL], toURL: URL, docURL: URL, inferValueTypes: Bool = false) {
+public func exportAll(fromURLs: [URL], toURL: URL, docURL: URL, inferValueTypes: Bool = false) {
     let generatedCores = decodeATDF(urls: fromURLs, docURL: docURL, inferValueTypes: inferValueTypes)
     let skippedChipNames = generatedCores.filter { $0.shouldExport == false }.map { $0.name }.sorted()
     let exportableCores = generatedCores.filter { $0.shouldExport }

@@ -148,7 +148,7 @@ private func projectRoot() -> URL {
     var candidate = scriptURL.deletingLastPathComponent()
 
     for _ in 0..<10 {
-        let probe = candidate.appendingPathComponent("SwiftAVRGenerator.xcodeproj")
+        let probe = candidate.appendingPathComponent("Package.swift")
         if FileManager.default.fileExists(atPath: probe.path) {
             return candidate
         }

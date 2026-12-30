@@ -122,11 +122,7 @@ Add focused unit tests under `SwiftAVRGeneratorTests/` for the behavior you chan
 Run focused tests first:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests
+swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests
 ```
 
 Then generate a representative chip into a temporary directory:

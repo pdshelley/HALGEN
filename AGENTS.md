@@ -3,8 +3,8 @@
 ## Project Summary
 HALGEN is a macOS Swift code generator for AVR microcontrollers. It reads ATDF XML plus supplemental JSON docs and emits Swift HAL source files.
 Targets:
-- `SwiftAVRGenerator` - SwiftUI macOS app
-- `SwiftAVRGeneratorCLI` - command-line generator
+- `SwiftAVRGenerator` - Swift package library containing the generator
+- `halgen` - Swift package command-line generator
 Dependencies: `swift-syntax`, `XMLCoder`
 Key paths:
 - `atdf/` - source ATDF device descriptions
@@ -21,14 +21,13 @@ No Cursor or Copilot rule files were found.
 
 ## Repository Layout
 - `SwiftAVRGenerator/CLI/main.swift` - CLI entry point
-- `SwiftAVRGenerator/App/` - SwiftUI app target
 - `SwiftAVRGenerator/Generators/` - pipeline, registry, peripheral generators
 - `SwiftAVRGenerator/CodeGeneration/` - register/bitfield generation and formatter
 - `SwiftAVRGenerator/Documentation/` - supplemental doc models and loader
 - `SwiftAVRGenerator/AVRToolsDeviceFile/` - ATDF decoding models
 - `SwiftAVRGeneratorTests/` - XCTest coverage
-- `SwiftAVRGeneratorUITests/` - UI test stubs
-Schemes: `SwiftAVRGenerator`, `SwiftAVRGeneratorCLI`
+- `Tests/Golden/AVR/` - committed AVR golden output and hashes
+Swift package targets: `SwiftAVRGenerator`, `halgen`, `SwiftAVRGeneratorTests`
 
 ## Build And Run
 ```bash
@@ -37,52 +36,27 @@ Schemes: `SwiftAVRGenerator`, `SwiftAVRGeneratorCLI`
 ./generate.sh --output /tmp/halgen-test
 ./generate.sh --all --output /tmp/halgen-test
 
-xcodebuild \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGeneratorCLI \
-  -configuration Release \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath .build
+swift build -c release --product halgen
 
-.build/Build/Products/Release/SwiftAVRGeneratorCLI [--all] [--output <path>]
+.build/release/halgen [--all] [--output <path>]
 
-xcodebuild \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -configuration Debug \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath .build
+swift build
+swift run halgen --all --output /tmp/halgen-test
 ```
 `./generate.sh --help` was verified locally and successfully built the CLI.
 
 ## Test Commands
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64"
+swift test
 
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests
+swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests
 
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests/testExample
+swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests/testExample
 
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorUITests/SwiftAVRGeneratorUITests/testLaunchPerformance
+Scripts/golden.sh
+Scripts/test.sh
 ```
-If `xcodebuild test` fails with `No signing certificate "Mac Development" found`, append `CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""`.
-A single unit test succeeded locally with that signing-disabled suffix.
-Add new tests under `SwiftAVRGeneratorTests/` unless the work is specifically UI behavior.
+Add new tests under `SwiftAVRGeneratorTests/`.
 
 ## Linting And Formatting
 - No `SwiftLint`, `SwiftFormat`, or other standalone repo-wide lint config is present.

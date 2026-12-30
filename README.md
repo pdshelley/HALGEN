@@ -10,8 +10,8 @@ atdf/*.atdf + docs/general.json + docs/<Chip>.json
     -> Output/<Chip>/...
 ```
 
-The repository includes both a SwiftUI macOS app target and a command-line
-generator. The CLI is the primary workflow.
+HALGEN is a command-line generator built as a Swift package. See
+[docs/ROADMAP.md](docs/ROADMAP.md) for the plan to unify AVR and ARM generation.
 
 Bundled ATDF files originate from: http://packs.download.atmel.com
 
@@ -30,7 +30,7 @@ The deeper contributor guides live under `DeveloperDocs/`:
 
 ## Requirements
 
-- macOS with Xcode installed
+- macOS with Swift 5.9 or later (full Xcode provides XCTest for running tests)
 - Xcode command line tools pointed at the full Xcode app:
 
 ```bash
@@ -68,14 +68,18 @@ Show CLI help:
 If you want to build and invoke the binary yourself:
 
 ```bash
-xcodebuild \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGeneratorCLI \
-  -configuration Release \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath .build
+swift build -c release --product halgen
 
-.build/Build/Products/Release/SwiftAVRGeneratorCLI [--all] [--output <path>]
+.build/release/halgen [--all] [--output <path>]
+
+```
+
+Or build and run in one step:
+
+```bash
+swift run halgen
+swift run halgen --all --output /tmp/halgen-test
+swift run halgen --help
 ```
 
 ## Generated Output
@@ -226,18 +230,18 @@ HALGEN/
 |-- docs/
 |-- Output/
 |-- Scripts/
+|-- Package.swift
+|-- Package.resolved
 |-- SwiftAVRGenerator/
-|   |-- App/
 |   |-- CLI/
 |   |-- Generators/
 |   |-- CodeGeneration/
 |   |-- Documentation/
 |   `-- AVRToolsDeviceFile/
 |-- SwiftAVRGeneratorTests/
-`-- SwiftAVRGeneratorUITests/
+`-- Tests/Golden/AVR/
 ```
 
-- `SwiftAVRGenerator/App/` contains the SwiftUI macOS app target.
 - `SwiftAVRGenerator/CLI/` contains the command-line entry point.
 - `SwiftAVRGenerator/Generators/` contains the generation pipeline and
   peripheral generators.
@@ -249,32 +253,29 @@ HALGEN/
   that no longer appear in the bundled ATDF files.
 ## Development
 
-Build the macOS app target:
+Build the library and CLI in debug mode:
 
 ```bash
-xcodebuild \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -configuration Debug \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath .build
+swift build
 ```
 
-Run tests:
+Run the unit tests:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64"
+swift test
 ```
 
-If local signing blocks test runs, retry with:
+Check generated AVR output against the committed baseline:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+Scripts/golden.sh
 ```
+
+Run both the unit tests and the golden check, as CI does:
+
+```bash
+Scripts/test.sh
+```
+
+Only update the baseline when a change to generated output is intentional, using
+`Scripts/golden.sh --update`.
