@@ -22,3 +22,23 @@ jobs:
       - name: Check AVR golden baseline
         if: always()
         run: Scripts/golden.sh
+      - name: Check ARM golden baseline
+        if: always()
+        run: Scripts/golden-arm.sh
+
+  arm-embedded-compile:
+    # Compiles the generated ARM output for armv6m-none-none-eabi. Xcode's Swift
+    # on the hosted runner has no Embedded Swift standard library, so install the
+    # open-source Swift 6.4.4 toolchain from swift.org (same version used locally).
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Swift 6.4.4 toolchain
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/swift.pkg"             https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg
+          installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
+          ls "$HOME/Library/Developer/Toolchains/"
+      - name: Build
+        run: swift build -c release --product halgen
+      - name: Compile generated ARM output for armv6m
+        run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh

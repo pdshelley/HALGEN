@@ -27,7 +27,10 @@ No Cursor or Copilot rule files were found.
 - `SwiftAVRGenerator/AVRToolsDeviceFile/` - ATDF decoding models
 - `SwiftAVRGeneratorTests/` - XCTest coverage
 - `Tests/Golden/AVR/` - committed AVR golden output and hashes
-Swift package targets: `SwiftAVRGenerator`, `halgen`, `SwiftAVRGeneratorTests`
+- `Tests/Golden/ARM/` - committed ARM golden output and hashes
+- `SwiftARMGenerator/` - ARM SVD front end and generators imported from Friso De Backer's HALGEN-ARM (`halgen arm ...`)
+- `svds/` - pinned SVD files (see `svds/MANIFEST.md`); `docs/arm/` - ARM supplemental documentation
+Swift package targets: `SwiftAVRGenerator`, `SwiftARMGenerator`, `halgen`, `SwiftAVRGeneratorTests`
 
 ## Build And Run
 ```bash
@@ -54,6 +57,7 @@ swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests
 swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests/testExample
 
 Scripts/golden.sh
+Scripts/golden-arm.sh
 Scripts/test.sh
 ```
 Add new tests under `SwiftAVRGeneratorTests/`.

@@ -56,6 +56,14 @@ Or build and run with SwiftPM:
 swift run halgen --all --output /tmp/halgen-test
 ```
 
+## ARM Generation
+
+```bash
+swift build -c release --product halgen
+.build/release/halgen arm
+.build/release/halgen arm --input svds/ATSAMD21E18A.svd --output /tmp/halgen-arm
+```
+
 ## Tests
 
 Run the full test suite:
@@ -84,6 +92,13 @@ Scripts/test.sh
 
 `Scripts/golden.sh` compares the generated output with `Tests/Golden/AVR/`.
 Use `Scripts/golden.sh --update` only to record an intentional output change.
+
+`Scripts/golden-arm.sh` does the same for ARM output against `Tests/Golden/ARM/`
+(`--update` records an intentional change). `Scripts/check-arm-compile.sh`
+compiles the generated ARM output for `armv6m-none-none-eabi` with Embedded
+Swift; point `SWIFTC` at a toolchain that includes the Embedded Swift standard
+library (Xcode's Swift does not). `Scripts/test.sh` runs the unit tests, both
+golden checks, and the ARM compile check.
 
 ## Inspecting Generated Output
 

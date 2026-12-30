@@ -1,0 +1,18 @@
+HALGEN
+======
+
+ARM / CMSIS-SVD generator
+-------------------------
+The ARM front end and back end in SwiftARMGenerator/ (SVD parser, documentation
+loader, GPIO, SERCOM, GCLK, PM and DMAC generators, the "halgen arm" command,
+and the ARM supplemental data in docs/arm/) were imported from Friso De Backer's
+fork of HALGEN:
+
+  https://github.com/frisodebacker/HALGEN-ARM
+  branches: develop (dd31a07) and feature/refactoring (a856b14)
+  author:   Friso De Backer, February–June 2026
+
+Friso's original file headers are preserved. Thank you, Friso.
+
+The ATSAMD21E18A SVD in svds/ is (c) Microchip Technology Inc., Apache-2.0.
+See svds/MANIFEST.md.

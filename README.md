@@ -4,6 +4,11 @@ HALGEN generates Swift hardware abstraction layers for AVR microcontrollers.
 It reads bundled ATDF (Atmel Device File) XML descriptions, merges them with
 supplemental JSON documentation, and emits formatted Swift source for each chip.
 
+It also generates ARM (SAMD21) output from CMSIS-SVD files through the
+`halgen arm` subcommand. The ARM generator was imported from Friso De Backer's
+[HALGEN-ARM](https://github.com/frisodebacker/HALGEN-ARM) fork; see
+[Credits](#credits).
+
 ```text
 atdf/*.atdf + docs/general.json + docs/<Chip>.json
     -> GenerationPipeline
@@ -81,6 +86,25 @@ swift run halgen
 swift run halgen --all --output /tmp/halgen-test
 swift run halgen --help
 ```
+
+## ARM Generation (CMSIS-SVD)
+
+ARM generation is a subcommand, so existing AVR invocations and defaults are
+unchanged:
+
+```bash
+swift build -c release --product halgen
+
+.build/release/halgen arm                                  # every SVD in svds/ -> Output/
+.build/release/halgen arm --input svds/ATSAMD21E18A.svd --output /tmp/halgen-arm
+.build/release/halgen arm --help
+```
+
+Currently `svds/` contains `ATSAMD21E18A.svd`, and the generator emits PORT/GPIO,
+GCLK, PM, SERCOM0–3 and DMAC into `Output/ATSAMD21E18A/Sources/SAMD21/`. ARM
+supplemental documentation lives in `docs/arm/` (`general.json`,
+`ATSAMD21E18A.json`, templates). The SVD is pinned unchanged; its origin is
+recorded in `svds/MANIFEST.md`.
 
 ## Generated Output
 
@@ -227,11 +251,14 @@ Use `--dry-run` to preview removals without writing back to `docs/general.json`.
 HALGEN/
 |-- generate.sh
 |-- atdf/
+|-- svds/
 |-- docs/
+|   `-- arm/
 |-- Output/
 |-- Scripts/
 |-- Package.swift
 |-- Package.resolved
+|-- SwiftARMGenerator/
 |-- SwiftAVRGenerator/
 |   |-- CLI/
 |   |-- Generators/
@@ -239,8 +266,12 @@ HALGEN/
 |   |-- Documentation/
 |   `-- AVRToolsDeviceFile/
 |-- SwiftAVRGeneratorTests/
-`-- Tests/Golden/AVR/
+`-- Tests/Golden/
+    |-- AVR/
+    `-- ARM/
 ```
+
+- `SwiftARMGenerator/` contains the imported ARM SVD front end and ARM generators.
 
 - `SwiftAVRGenerator/CLI/` contains the command-line entry point.
 - `SwiftAVRGenerator/Generators/` contains the generation pipeline and
@@ -265,10 +296,18 @@ Run the unit tests:
 swift test
 ```
 
-Check generated AVR output against the committed baseline:
+Check generated AVR and ARM output against the committed baselines:
 
 ```bash
 Scripts/golden.sh
+Scripts/golden-arm.sh
+```
+
+Compile the generated ARM output for `armv6m-none-none-eabi` (needs a Swift
+toolchain with Embedded Swift support, e.g. Swift 6.4.4 from swift.org):
+
+```bash
+SWIFTC=~/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc Scripts/check-arm-compile.sh
 ```
 
 Run both the unit tests and the golden check, as CI does:
@@ -279,3 +318,11 @@ Scripts/test.sh
 
 Only update the baseline when a change to generated output is intentional, using
 `Scripts/golden.sh --update`.
+
+## Credits
+
+- **Friso De Backer** wrote the ARM/CMSIS-SVD generator in
+  [frisodebacker/HALGEN-ARM](https://github.com/frisodebacker/HALGEN-ARM)
+  (February–June 2026), imported here as `SwiftARMGenerator/`. Friso also
+  contributed AVR work, including the interrupt generation on
+  `feature/add-interrupts`. See [NOTICE](NOTICE).

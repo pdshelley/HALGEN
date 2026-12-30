@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftAVRGenerator
+import SwiftARMGenerator
 
 func projectRoot() -> URL {
     let binary = URL(fileURLWithPath: CommandLine.arguments[0]).standardized
@@ -21,6 +22,13 @@ func projectRoot() -> URL {
     }
     // Fallback: current working directory
     return URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
+}
+
+// ARM generation is a subcommand so existing AVR invocations are unchanged:
+//   halgen arm [--input <path>] [--output <path>]
+if CommandLine.arguments.count > 1, CommandLine.arguments[1] == "arm" {
+    runARMCommand(arguments: Array(CommandLine.arguments.dropFirst(2)))
+    exit(0)
 }
 
 var generateAll = false
@@ -53,6 +61,11 @@ while let arg = argsIterator.next() {
                                  (default: <project>/Output/)
           --infer-value-types    Infer Bool/UInt8 from bitfield width
                                  (default: off, requires explicit valueType in docs)
+
+        ARM (CMSIS-SVD) generation:
+          halgen arm [--input <path>] [--output <path>]
+                                 Generate from the SVD files in svds/
+                                 (run 'halgen arm --help' for details)
         """)
         exit(0)
     default:
