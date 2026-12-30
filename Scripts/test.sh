@@ -3,8 +3,12 @@
 #
 # 1. Runs the XCTest unit tests (SwiftAVRGeneratorTests).
 # 2. Runs Scripts/golden.sh (AVR golden baseline + ATmega328P host typecheck).
+# 3. Runs Scripts/golden-arm.sh (ARM golden baseline).
+# 4. Runs Scripts/check-arm-compile.sh (generated ARM output compiled for
+#    armv6m-none-none-eabi), unless HALGEN_SKIP_ARM_COMPILE=1. This needs a Swift
+#    toolchain with Embedded Swift support; set SWIFTC to choose one.
 #
-# Exit status is nonzero if either step fails. Both steps always run so the
+# Exit status is nonzero if any step fails. All steps always run so the
 # summary shows everything.
 
 set -uo pipefail
@@ -14,6 +18,9 @@ cd "$ROOT"
 
 UNIT_RC=0
 GOLDEN_RC=0
+ARM_GOLDEN_RC=0
+ARM_COMPILE_RC=0
+ARM_COMPILE_SKIPPED=0
 
 echo "== Unit tests (SwiftAVRGeneratorTests) =="
 LOG="$(mktemp "${TMPDIR:-/tmp}/halgen-unit.XXXXXX")"
@@ -32,7 +39,26 @@ echo "== AVR golden baseline =="
 Scripts/golden.sh || GOLDEN_RC=$?
 
 echo
+echo "== ARM golden baseline =="
+HALGEN_SKIP_BUILD=1 Scripts/golden-arm.sh || ARM_GOLDEN_RC=$?
+
+echo
+echo "== ARM Embedded Swift compile (armv6m) =="
+if [ "${HALGEN_SKIP_ARM_COMPILE:-0}" = "1" ]; then
+  echo "Skipped (HALGEN_SKIP_ARM_COMPILE=1)"
+  ARM_COMPILE_SKIPPED=1
+else
+  HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh || ARM_COMPILE_RC=$?
+fi
+
+echo
 echo "== Summary =="
 echo "  unit tests: $([ "$UNIT_RC" = 0 ] && echo PASS || echo FAIL)"
-echo "  golden:     $([ "$GOLDEN_RC" = 0 ] && echo PASS || echo FAIL)"
-[ "$UNIT_RC" = 0 ] && [ "$GOLDEN_RC" = 0 ]
+echo "  AVR golden: $([ "$GOLDEN_RC" = 0 ] && echo PASS || echo FAIL)"
+echo "  ARM golden: $([ "$ARM_GOLDEN_RC" = 0 ] && echo PASS || echo FAIL)"
+if [ "$ARM_COMPILE_SKIPPED" = 1 ]; then
+  echo "  ARM compile: SKIPPED"
+else
+  echo "  ARM compile: $([ "$ARM_COMPILE_RC" = 0 ] && echo PASS || echo FAIL)"
+fi
+[ "$UNIT_RC" = 0 ] && [ "$GOLDEN_RC" = 0 ] && [ "$ARM_GOLDEN_RC" = 0 ] && [ "$ARM_COMPILE_RC" = 0 ]
