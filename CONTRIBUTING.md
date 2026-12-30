@@ -2,7 +2,7 @@
 
 HALGEN generates Swift hardware abstraction layers for AVR microcontrollers. The generator reads bundled ATDF XML files, merges supplemental documentation from `docs/`, and writes formatted Swift source into `Output/`.
 
-The primary development workflow is the command-line generator. The SwiftUI app target exists, but most contributor work should start with the CLI and focused tests.
+HALGEN is a command-line generator built as a Swift package. Use `swift build` and `swift run halgen` directly, or use the `./generate.sh` helper.
 
 ## First Successful Run
 
@@ -30,23 +30,10 @@ Generate into a temporary directory when you want to inspect output without touc
 Run the focused unit test target:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests
+swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests
 ```
 
-If local signing blocks test runs, retry with signing disabled:
-
-```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests \
-  CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
-```
+Run both the unit tests and the golden output check with `Scripts/test.sh`.
 
 ## Golden Rule
 

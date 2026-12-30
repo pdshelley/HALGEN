@@ -41,31 +41,19 @@ Show CLI help:
 Build the CLI directly:
 
 ```bash
-xcodebuild \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGeneratorCLI \
-  -configuration Release \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath .build
+swift build -c release --product halgen
 ```
 
 Run the built CLI:
 
 ```bash
-.build/Build/Products/Release/SwiftAVRGeneratorCLI [--all] [--output <path>]
+.build/release/halgen [--all] [--output <path>]
 ```
 
-## App Build
-
-Build the SwiftUI app target:
+Or build and run with SwiftPM:
 
 ```bash
-xcodebuild \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -configuration Debug \
-  -destination "platform=macOS,arch=arm64" \
-  -derivedDataPath .build
+swift run halgen --all --output /tmp/halgen-test
 ```
 
 ## Tests
@@ -73,48 +61,29 @@ xcodebuild \
 Run the full test suite:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64"
+swift test
 ```
 
 Run the focused unit test class:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests
+swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests
 ```
 
 Run one focused unit test:
 
 ```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests/testExample
+swift test --filter SwiftAVRGeneratorTests.SwiftAVRGeneratorTests/testExample
 ```
 
-If local signing blocks a test run, append:
+Run the unit tests followed by the AVR golden check:
 
 ```bash
-CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+Scripts/test.sh
 ```
 
-Example:
-
-```bash
-xcodebuild test \
-  -project SwiftAVRGenerator.xcodeproj \
-  -scheme SwiftAVRGenerator \
-  -destination "platform=macOS,arch=arm64" \
-  -only-testing:SwiftAVRGeneratorTests/SwiftAVRGeneratorTests \
-  CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
-```
+`Scripts/golden.sh` compares the generated output with `Tests/Golden/AVR/`.
+Use `Scripts/golden.sh --update` only to record an intentional output change.
 
 ## Inspecting Generated Output
 

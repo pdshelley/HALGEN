@@ -22,7 +22,6 @@ The ATDF file is the hardware source of truth. Supplemental JSON improves naming
 | Area | Responsibility |
 | --- | --- |
 | `SwiftAVRGenerator/CLI/` | Command-line entry point and argument handling. |
-| `SwiftAVRGenerator/App/` | SwiftUI macOS app target. The CLI is the primary contributor workflow. |
 | `SwiftAVRGenerator/AVRToolsDeviceFile/` | Codable models for decoded ATDF XML. |
 | `SwiftAVRGenerator/Documentation/` | Models and loader for `docs/general.json`, chip JSON files, board metadata, and missing-data logs. |
 | `SwiftAVRGenerator/Generators/` | Generation pipeline, generator registry, peripheral generators, and CoreAVR package support. |
@@ -33,7 +32,7 @@ The ATDF file is the hardware source of truth. Supplemental JSON improves naming
 
 ## Generation Lifecycle
 
-1. The CLI or app chooses one chip or all bundled ATDF files.
+1. The CLI chooses one chip or all bundled ATDF files.
 2. The selected ATDF XML is decoded into `AVRToolsDeviceFile`.
 3. `GenerationPipeline.run(device:documentation:)` loads `docs/general.json` and `docs/<Chip>.json`.
 4. `GeneratorRegistry.allGenerators` is scanned in order.

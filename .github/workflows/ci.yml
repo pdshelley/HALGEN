@@ -13,7 +13,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Xcode version
-        run: xcodebuild -version
-      - name: Run unit tests and AVR golden baseline
-        run: Scripts/test.sh
+      - name: Swift version
+        run: swift --version
+      - name: Build
+        run: swift build -c release --product halgen
+      - name: Run unit tests
+        run: swift test --filter SwiftAVRGeneratorTests
+      - name: Check AVR golden baseline
+        if: always()
+        run: Scripts/golden.sh

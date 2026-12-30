@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # golden.sh — AVR golden-baseline check for HALGEN
 #
-# Builds the SwiftAVRGeneratorCLI (unmodified generator), generates every chip in
+# Builds the halgen CLI with SwiftPM, generates every chip in
 # atdf/ into a temporary directory, and compares the result against the committed
 # baseline in Tests/Golden/AVR/:
 #   - chips/: full output of every chip the generator exports (representative set)
@@ -22,10 +22,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PROJECT="$ROOT/SwiftAVRGenerator.xcodeproj"
-SCHEME="SwiftAVRGeneratorCLI"
-DERIVED_DATA="$ROOT/.build"
-BINARY="$DERIVED_DATA/Build/Products/Release/$SCHEME"
+SCHEME="halgen"
+BINARY="$ROOT/.build/release/halgen"
 GOLDEN="$ROOT/Tests/Golden/AVR"
 UPDATE=0
 
@@ -113,9 +111,8 @@ EOF
 # ---- Build -----------------------------------------------------------------
 if [ "${HALGEN_SKIP_BUILD:-0}" != "1" ]; then
   printf 'Building %s (Release)... ' "$SCHEME"
-  if xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
-      -destination "platform=macOS,arch=arm64" -derivedDataPath "$DERIVED_DATA" \
-      CODE_SIGNING_ALLOWED=NO -quiet > "$WORK/build.log" 2>&1; then
+  if swift build --package-path "$ROOT" -c release --product halgen \
+      > "$WORK/build.log" 2>&1; then
     echo 'done'
   else
     echo 'FAILED'; cat "$WORK/build.log"; exit 1
