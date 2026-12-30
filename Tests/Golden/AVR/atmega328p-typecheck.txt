@@ -1,0 +1,3 @@
+exit_code: 1
+CoreAVR/module/SPI/SPI0.swift:119:45: error: expected type
+CoreAVR/module/SPI/SPI0.swift:123:9: error: expected expression after operator
