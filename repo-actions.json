@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "repo": "HALGEN",
+  "protectedBranches": [
+    "main"
+  ],
+  "defaultRef": "main",
+  "timeoutSeconds": 1800,
+  "runTestsOnDeploy": false,
+  "test": {
+    "commands": [
+      [
+        "Scripts/test.sh"
+      ]
+    ],
+    "timeoutSeconds": 900
+  },
+  "targets": [
+    {
+      "id": "halgen",
+      "type": "script",
+      "commands": {
+        "status": [
+          [
+            "git",
+            "log",
+            "-1",
+            "--oneline"
+          ]
+        ],
+        "build": [
+          [
+            "swift",
+            "build",
+            "-c",
+            "release",
+            "--product",
+            "halgen"
+          ]
+        ]
+      },
+      "healthChecks": []
+    }
+  ]
+}
