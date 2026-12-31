@@ -3,6 +3,7 @@
 //  SAMD21
 //
 //  Static support emitted by Swift ARM Generator.
+//  ARM generator by Friso De Backer.
 //
 protocol PartialPort {
     associatedtype PortType: BinaryInteger

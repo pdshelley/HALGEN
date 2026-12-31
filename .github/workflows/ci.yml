@@ -33,11 +33,19 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Cache Swift 6.4.4 toolchain
+        id: swift-toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain
+          key: swift-toolchain-6.4.4-RELEASE-osx-${{ runner.os }}-${{ runner.arch }}-https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg
       - name: Install Swift 6.4.4 toolchain
+        if: steps.swift-toolchain.outputs.cache-hit != 'true'
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/swift.pkg"             https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg
+          curl -fsSL -o "$RUNNER_TEMP/swift.pkg" https://download.swift.org/swift-6.4.4-release/xcode/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE-osx.pkg
           installer -pkg "$RUNNER_TEMP/swift.pkg" -target CurrentUserHomeDirectory
-          ls "$HOME/Library/Developer/Toolchains/"
+      - name: Show Swift toolchains
+        run: ls "$HOME/Library/Developer/Toolchains/"
       - name: Build
         run: swift build -c release --product halgen
       - name: Compile generated ARM output for armv6m

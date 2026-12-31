@@ -138,6 +138,7 @@ func generatedFileHeader(fileName: String, moduleName: String, description: Stri
     //  \(moduleName)
     //
     //  \(description)
+    //  ARM generator by Friso De Backer.
     //
 
     """
