@@ -1,0 +1,7223 @@
+{
+  "description": "Shared naming dictionary. Maps datasheet tokens to readable Swift names. Used by the generated-only tier (halgen arm --generated-only). Lookup order: peripheral + register, register, bare token. Seeded from docs/arm/ATSAMD21E18A.json, docs/arm/general.json, FortyEight's SERCOM names, and docs/general.json.",
+  "registers": [
+    {
+      "peripheral": "GCLK",
+      "names": [
+        "CTRL"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "peripheral": "GCLK",
+      "names": [
+        "STATUS"
+      ],
+      "variableName": "statusRegister"
+    },
+    {
+      "peripheral": "GCLK",
+      "names": [
+        "CLKCTRL"
+      ],
+      "variableName": "clockControlRegister"
+    },
+    {
+      "peripheral": "GCLK",
+      "names": [
+        "GENCTRL"
+      ],
+      "variableName": "generatorControl"
+    },
+    {
+      "peripheral": "GCLK",
+      "names": [
+        "GENDIV"
+      ],
+      "variableName": "generatorDivision"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "CTRL"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "SLEEP"
+      ],
+      "variableName": "sleepRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "CPUSEL"
+      ],
+      "variableName": "cpuClockSelectRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "APBASEL"
+      ],
+      "variableName": "apbaClockSelectRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "APBBSEL"
+      ],
+      "variableName": "apbbClockSelectRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "APBCSEL"
+      ],
+      "variableName": "apbcClockSelectRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "AHBMASK"
+      ],
+      "variableName": "ahbMaskRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "APBAMASK"
+      ],
+      "variableName": "apbaMaskRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "APBBMASK"
+      ],
+      "variableName": "apbbMaskRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "APBCMASK"
+      ],
+      "variableName": "apbcMaskRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "INTENCLR"
+      ],
+      "variableName": "interruptEnableClearRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "INTENSET"
+      ],
+      "variableName": "interruptEnableSetRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "INTFLAG"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "peripheral": "PM",
+      "names": [
+        "RCAUSE"
+      ],
+      "variableName": "resetCauseRegister"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CTRL"
+      ],
+      "variableName": "control"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CRCCTRL"
+      ],
+      "variableName": "crcControl"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CRCDATAIN"
+      ],
+      "variableName": "crcDataInput"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CRCCHKSUM"
+      ],
+      "variableName": "crcChecksum"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CRCSTATUS"
+      ],
+      "variableName": "crcStatus"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "DBGCTRL"
+      ],
+      "variableName": "debugControl"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "QOSCTRL"
+      ],
+      "variableName": "qosControl"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "SWTRIGCTRL"
+      ],
+      "variableName": "softwareTriggerControl"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "PRICTRL0"
+      ],
+      "variableName": "priorityControl0"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "INTPEND"
+      ],
+      "variableName": "interruptPending"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "INTSTATUS"
+      ],
+      "variableName": "interruptStatus"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "BUSYCH"
+      ],
+      "variableName": "busyChannels"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "PENDCH"
+      ],
+      "variableName": "pendingChannels"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "ACTIVE"
+      ],
+      "variableName": "active"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "BASEADDR"
+      ],
+      "variableName": "descriptorBaseAddress"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "WRBADDR"
+      ],
+      "variableName": "writeBackBaseAddress"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHID"
+      ],
+      "variableName": "channelID"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHCTRLA"
+      ],
+      "variableName": "channelControlA"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHCTRLB"
+      ],
+      "variableName": "channelControlB"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHINTENCLR"
+      ],
+      "variableName": "channelInterruptEnableClear"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHINTENSET"
+      ],
+      "variableName": "channelInterruptEnableSet"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHINTFLAG"
+      ],
+      "variableName": "channelInterruptFlag"
+    },
+    {
+      "peripheral": "DMAC",
+      "names": [
+        "CHSTATUS"
+      ],
+      "variableName": "channelStatus"
+    },
+    {
+      "names": [
+        "CTRLA"
+      ],
+      "variableName": "controlA"
+    },
+    {
+      "names": [
+        "OCR0B"
+      ],
+      "variableName": "outputCompareRegisterB"
+    },
+    {
+      "names": [
+        "OCR1B"
+      ],
+      "variableName": "outputCompareRegisterB"
+    },
+    {
+      "names": [
+        "OCR2B"
+      ],
+      "variableName": "outputCompareRegisterB"
+    },
+    {
+      "names": [
+        "OCR3B"
+      ],
+      "variableName": "outputCompareRegisterB"
+    },
+    {
+      "names": [
+        "OCR4B"
+      ],
+      "variableName": "outputCompareRegisterB"
+    },
+    {
+      "names": [
+        "OCR5B"
+      ],
+      "variableName": "outputCompareRegisterB"
+    },
+    {
+      "names": [
+        "OCR0A"
+      ],
+      "variableName": "outputCompareRegisterA"
+    },
+    {
+      "names": [
+        "OCR1A"
+      ],
+      "variableName": "outputCompareRegisterA"
+    },
+    {
+      "names": [
+        "OCR2A"
+      ],
+      "variableName": "outputCompareRegisterA"
+    },
+    {
+      "names": [
+        "OCR3A"
+      ],
+      "variableName": "outputCompareRegisterA"
+    },
+    {
+      "names": [
+        "OCR4A"
+      ],
+      "variableName": "outputCompareRegisterA"
+    },
+    {
+      "names": [
+        "OCR5A"
+      ],
+      "variableName": "outputCompareRegisterA"
+    },
+    {
+      "names": [
+        "OCR0"
+      ],
+      "variableName": "outputCompareRegister"
+    },
+    {
+      "names": [
+        "OCR2"
+      ],
+      "variableName": "outputCompareRegister"
+    },
+    {
+      "names": [
+        "OCR1C"
+      ],
+      "variableName": "outputCompareRegisterC"
+    },
+    {
+      "names": [
+        "OCR3C"
+      ],
+      "variableName": "outputCompareRegisterC"
+    },
+    {
+      "names": [
+        "OCR4C"
+      ],
+      "variableName": "outputCompareRegisterC"
+    },
+    {
+      "names": [
+        "OCR5C"
+      ],
+      "variableName": "outputCompareRegisterC"
+    },
+    {
+      "names": [
+        "TCNT0"
+      ],
+      "variableName": "count"
+    },
+    {
+      "names": [
+        "TCNT1"
+      ],
+      "variableName": "count"
+    },
+    {
+      "names": [
+        "TCNT2"
+      ],
+      "variableName": "count"
+    },
+    {
+      "names": [
+        "TCNT3"
+      ],
+      "variableName": "count"
+    },
+    {
+      "names": [
+        "TCNT4"
+      ],
+      "variableName": "count"
+    },
+    {
+      "names": [
+        "TCNT5"
+      ],
+      "variableName": "count"
+    },
+    {
+      "names": [
+        "TCCR0B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "TCCR1B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "TCCR2B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "TCCR3B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "TCCR4B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "TCCR5B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "UCSRA"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "UCSR0A"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "UCSR1A"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "UCSR2A"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "UCSR3A"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "TIMSK0"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIMSK1"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIMSK2"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIMSK3"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIMSK4"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIMSK5"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIMSK"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "TIFR0"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "TIFR1"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "TIFR2"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "TIFR3"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "TIFR4"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "TIFR5"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "TIFR"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "GTCCR"
+      ],
+      "variableName": "generalControlRegister"
+    },
+    {
+      "names": [
+        "TCCR0C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "TCCR1C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "TCCR2C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "TCCR3C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "TCCR4C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "TCCR5C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "ICR0"
+      ],
+      "variableName": "inputCaptureRegister"
+    },
+    {
+      "names": [
+        "ICR1"
+      ],
+      "variableName": "inputCaptureRegister"
+    },
+    {
+      "names": [
+        "ICR2"
+      ],
+      "variableName": "inputCaptureRegister"
+    },
+    {
+      "names": [
+        "ICR3"
+      ],
+      "variableName": "inputCaptureRegister"
+    },
+    {
+      "names": [
+        "ICR4"
+      ],
+      "variableName": "inputCaptureRegister"
+    },
+    {
+      "names": [
+        "ICR5"
+      ],
+      "variableName": "inputCaptureRegister"
+    },
+    {
+      "names": [
+        "ASSR"
+      ],
+      "variableName": "asynchronousStatusRegister"
+    },
+    {
+      "names": [
+        "DTPS"
+      ],
+      "variableName": "deadTimePrescalerRegister"
+    },
+    {
+      "names": [
+        "DT1A"
+      ],
+      "variableName": "deadTimeValueRegisterA"
+    },
+    {
+      "names": [
+        "DT1B"
+      ],
+      "variableName": "deadTimeValueRegisterB"
+    },
+    {
+      "names": [
+        "ETIFR"
+      ],
+      "variableName": "extendedInterruptFlagRegister"
+    },
+    {
+      "names": [
+        "ETIMSK"
+      ],
+      "variableName": "extendedInterruptMaskRegister"
+    },
+    {
+      "names": [
+        "OCR1D"
+      ],
+      "variableName": "outputCompareRegisterD"
+    },
+    {
+      "names": [
+        "OCR4D"
+      ],
+      "variableName": "outputCompareRegisterD"
+    },
+    {
+      "names": [
+        "OCR1AH"
+      ],
+      "variableName": "outputCompareRegisterAHigh"
+    },
+    {
+      "names": [
+        "OCR1AL"
+      ],
+      "variableName": "outputCompareRegisterALow"
+    },
+    {
+      "names": [
+        "PLLCSR"
+      ],
+      "variableName": "pllControlRegister"
+    },
+    {
+      "names": [
+        "TC4H"
+      ],
+      "variableName": "counterRegisterHigh"
+    },
+    {
+      "names": [
+        "TC1H"
+      ],
+      "variableName": "counterRegisterHigh"
+    },
+    {
+      "names": [
+        "TCCR0"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "names": [
+        "TCCR1"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "names": [
+        "TCCR2"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "names": [
+        "TCCR1D"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "TCCR4D"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "TCCR1E"
+      ],
+      "variableName": "controlRegisterE"
+    },
+    {
+      "names": [
+        "TCCR4E"
+      ],
+      "variableName": "controlRegisterE"
+    },
+    {
+      "names": [
+        "DT1"
+      ],
+      "variableName": "deadTimeValueRegister"
+    },
+    {
+      "names": [
+        "DT4"
+      ],
+      "variableName": "deadTimeValueRegister"
+    },
+    {
+      "names": [
+        "TCNT0H"
+      ],
+      "variableName": "countHigh"
+    },
+    {
+      "names": [
+        "TCNT1H"
+      ],
+      "variableName": "countHigh"
+    },
+    {
+      "names": [
+        "TCNT0L"
+      ],
+      "variableName": "countLow"
+    },
+    {
+      "names": [
+        "TCNT1L"
+      ],
+      "variableName": "countLow"
+    },
+    {
+      "names": [
+        "UDR"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "UDR0"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "UDR1"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "UDR2"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "UDR3"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "UCSRB"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "UCSR0B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "UCSR1B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "UCSR2B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "UCSR3B"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "CTRLB"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "UCSRC"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "UCSR0C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "UCSR1C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "UCSR2C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "UCSR3C"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "CTRLC"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "UCSRD"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "UCSR0D"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "UCSR1D"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "UCSR2D"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "UBRR"
+      ],
+      "variableName": "baudRateRegister"
+    },
+    {
+      "names": [
+        "UBRR0"
+      ],
+      "variableName": "baudRateRegister"
+    },
+    {
+      "names": [
+        "UBRR1"
+      ],
+      "variableName": "baudRateRegister"
+    },
+    {
+      "names": [
+        "UBRR2"
+      ],
+      "variableName": "baudRateRegister"
+    },
+    {
+      "names": [
+        "UBRR3"
+      ],
+      "variableName": "baudRateRegister"
+    },
+    {
+      "names": [
+        "BAUD"
+      ],
+      "variableName": "baudRateRegister"
+    },
+    {
+      "names": [
+        "UBRR0H"
+      ],
+      "variableName": "baudRateRegisterHigh"
+    },
+    {
+      "names": [
+        "UBRR1H"
+      ],
+      "variableName": "baudRateRegisterHigh"
+    },
+    {
+      "names": [
+        "UBRRH"
+      ],
+      "variableName": "baudRateRegisterHigh"
+    },
+    {
+      "names": [
+        "UBRR0L"
+      ],
+      "variableName": "baudRateRegisterLow"
+    },
+    {
+      "names": [
+        "UBRR1L"
+      ],
+      "variableName": "baudRateRegisterLow"
+    },
+    {
+      "names": [
+        "UBRRL"
+      ],
+      "variableName": "baudRateRegisterLow"
+    },
+    {
+      "names": [
+        "DBGCTRL"
+      ],
+      "variableName": "debugControlRegister"
+    },
+    {
+      "names": [
+        "EVCTRL"
+      ],
+      "variableName": "eventControlRegister"
+    },
+    {
+      "names": [
+        "RXPLCTRL"
+      ],
+      "variableName": "ircomReceiverPulseLengthControl"
+    },
+    {
+      "names": [
+        "TXPLCTRL"
+      ],
+      "variableName": "ircomTransmitterPulseLengthControl"
+    },
+    {
+      "names": [
+        "RXDATAH"
+      ],
+      "variableName": "receiveDataHigh"
+    },
+    {
+      "names": [
+        "RXDATAL"
+      ],
+      "variableName": "receiveDataLow"
+    },
+    {
+      "names": [
+        "REMAP"
+      ],
+      "variableName": "remapPortPins"
+    },
+    {
+      "names": [
+        "STATUS"
+      ],
+      "variableName": "statusRegister"
+    },
+    {
+      "names": [
+        "TXDATAH"
+      ],
+      "variableName": "transmitDataHigh"
+    },
+    {
+      "names": [
+        "TXDATAL"
+      ],
+      "variableName": "transmitDataLow"
+    },
+    {
+      "names": [
+        "ADMUX"
+      ],
+      "variableName": "multiplexerSelectionRegister"
+    },
+    {
+      "names": [
+        "ADCSR"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "ADCSRA"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "ADCRA"
+      ],
+      "variableName": "controlRegisterA"
+    },
+    {
+      "names": [
+        "ADC"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "ADCSRB"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "ADCRB"
+      ],
+      "variableName": "controlRegisterB"
+    },
+    {
+      "names": [
+        "ADCSRC"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "ADCRC"
+      ],
+      "variableName": "controlRegisterC"
+    },
+    {
+      "names": [
+        "ADCRD"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "ADCRE"
+      ],
+      "variableName": "controlRegisterE"
+    },
+    {
+      "names": [
+        "DIDR"
+      ],
+      "variableName": "digitalInputDisableRegister"
+    },
+    {
+      "names": [
+        "DIDR0"
+      ],
+      "variableName": "digitalInputDisableRegister"
+    },
+    {
+      "names": [
+        "DIDR1"
+      ],
+      "variableName": "digitalInputDisableRegister"
+    },
+    {
+      "names": [
+        "DIDR2"
+      ],
+      "variableName": "digitalInputDisableRegister"
+    },
+    {
+      "names": [
+        "DIDR3"
+      ],
+      "variableName": "digitalInputDisableRegister"
+    },
+    {
+      "names": [
+        "RES"
+      ],
+      "variableName": "accumulatorResult"
+    },
+    {
+      "names": [
+        "ADCL"
+      ],
+      "variableName": "dataRegisterLow"
+    },
+    {
+      "names": [
+        "ADCH"
+      ],
+      "variableName": "dataRegisterHigh"
+    },
+    {
+      "names": [
+        "ADIFR"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "ADIMR"
+      ],
+      "variableName": "interruptMaskRegister"
+    },
+    {
+      "names": [
+        "ADMUXA"
+      ],
+      "variableName": "multiplexerSelectionRegisterA"
+    },
+    {
+      "names": [
+        "ADMUXB"
+      ],
+      "variableName": "multiplexerSelectionRegisterB"
+    },
+    {
+      "names": [
+        "ADSCSRA"
+      ],
+      "variableName": "synchronizationControlRegisterA"
+    },
+    {
+      "names": [
+        "ADSCSRB"
+      ],
+      "variableName": "synchronizationControlRegisterB"
+    },
+    {
+      "names": [
+        "AMP0CSR"
+      ],
+      "variableName": "amplifierControlRegister"
+    },
+    {
+      "names": [
+        "AMP1CSR"
+      ],
+      "variableName": "amplifierControlRegister"
+    },
+    {
+      "names": [
+        "AMP2CSR"
+      ],
+      "variableName": "amplifierControlRegister"
+    },
+    {
+      "names": [
+        "AMISCR"
+      ],
+      "variableName": "analogMiscellaneousControlRegister"
+    },
+    {
+      "names": [
+        "CADAC0"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "CADAC1"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "CADAC2"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "CADAC3"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "CADIC"
+      ],
+      "variableName": "instantaneousConversionResult"
+    },
+    {
+      "names": [
+        "CALIB"
+      ],
+      "variableName": "calibrationRegister"
+    },
+    {
+      "names": [
+        "CADRCL"
+      ],
+      "variableName": "regulatorCurrentComparatorThresholdLevel"
+    },
+    {
+      "names": [
+        "COMMAND"
+      ],
+      "variableName": "commandRegister"
+    },
+    {
+      "names": [
+        "CTRLD"
+      ],
+      "variableName": "controlRegisterD"
+    },
+    {
+      "names": [
+        "CTRLE"
+      ],
+      "variableName": "controlRegisterE"
+    },
+    {
+      "names": [
+        "CTRLF"
+      ],
+      "variableName": "controlRegisterF"
+    },
+    {
+      "names": [
+        "INTCTRL"
+      ],
+      "variableName": "interruptControlRegister"
+    },
+    {
+      "names": [
+        "INTFLAGS"
+      ],
+      "variableName": "interruptFlagRegister"
+    },
+    {
+      "names": [
+        "MUXNEG"
+      ],
+      "variableName": "negativeMultiplexerInput"
+    },
+    {
+      "names": [
+        "PGACTRL"
+      ],
+      "variableName": "pgaControl"
+    },
+    {
+      "names": [
+        "MUXPOS"
+      ],
+      "variableName": "positiveMultiplexerInput"
+    },
+    {
+      "names": [
+        "RESULT"
+      ],
+      "variableName": "resultRegister"
+    },
+    {
+      "names": [
+        "SAMPLE"
+      ],
+      "variableName": "sampleRegister"
+    },
+    {
+      "names": [
+        "SAMPCTRL"
+      ],
+      "variableName": "sampleControlRegister"
+    },
+    {
+      "names": [
+        "SFIOR"
+      ],
+      "variableName": "specialFunctionIoRegister"
+    },
+    {
+      "names": [
+        "TEMP"
+      ],
+      "variableName": "temporaryData"
+    },
+    {
+      "names": [
+        "TEMP0"
+      ],
+      "variableName": "temporaryData"
+    },
+    {
+      "names": [
+        "TEMP1"
+      ],
+      "variableName": "temporaryData"
+    },
+    {
+      "names": [
+        "TEMP2"
+      ],
+      "variableName": "temporaryData"
+    },
+    {
+      "names": [
+        "VADAC0"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "VADAC1"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "VADAC2"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "VADAC3"
+      ],
+      "variableName": "accumulatedConversionResult"
+    },
+    {
+      "names": [
+        "VADCSR"
+      ],
+      "variableName": "vControlRegister"
+    },
+    {
+      "names": [
+        "VADC"
+      ],
+      "variableName": "vDataRegister"
+    },
+    {
+      "names": [
+        "VADIC"
+      ],
+      "variableName": "vInstantaneousConversionResult"
+    },
+    {
+      "names": [
+        "VADMUX"
+      ],
+      "variableName": "vMultiplexerSelectionRegister"
+    },
+    {
+      "names": [
+        "WINHT"
+      ],
+      "variableName": "windowComparatorHighThreshold"
+    },
+    {
+      "names": [
+        "WINLT"
+      ],
+      "variableName": "windowComparatorLowThreshold"
+    },
+    {
+      "names": [
+        "SPDR"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "SPDR0"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "SPDR1"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "DATA"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "SPCR"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "names": [
+        "SPCR0"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "names": [
+        "SPCR1"
+      ],
+      "variableName": "controlRegister"
+    },
+    {
+      "names": [
+        "SPSR"
+      ],
+      "variableName": "statusRegister"
+    },
+    {
+      "names": [
+        "SPSR0"
+      ],
+      "variableName": "statusRegister"
+    },
+    {
+      "names": [
+        "SPSR1"
+      ],
+      "variableName": "statusRegister"
+    },
+    {
+      "names": [
+        "CLKPR"
+      ],
+      "variableName": "clockPrescaleRegister"
+    },
+    {
+      "names": [
+        "GPIOR0"
+      ],
+      "variableName": "generalPurposeIORegister0"
+    },
+    {
+      "names": [
+        "GPIOR1"
+      ],
+      "variableName": "generalPurposeIORegister1"
+    },
+    {
+      "names": [
+        "GPIOR2"
+      ],
+      "variableName": "generalPurposeIORegister2"
+    },
+    {
+      "names": [
+        "MCUCR"
+      ],
+      "variableName": "mcuControlRegister"
+    },
+    {
+      "names": [
+        "MCUSR"
+      ],
+      "variableName": "mcuStatusRegister"
+    },
+    {
+      "names": [
+        "OSCCAL"
+      ],
+      "variableName": "oscillatorCalibrationValue"
+    },
+    {
+      "names": [
+        "PRR"
+      ],
+      "variableName": "powerReductionRegister"
+    },
+    {
+      "names": [
+        "SMCR"
+      ],
+      "variableName": "sleepModeControlRegister"
+    },
+    {
+      "names": [
+        "SP"
+      ],
+      "variableName": "stackPointer"
+    },
+    {
+      "names": [
+        "SPMCSR"
+      ],
+      "variableName": "storeProgramMemoryControlAndStatusRegister"
+    },
+    {
+      "names": [
+        "SREG"
+      ],
+      "variableName": "statusRegister"
+    },
+    {
+      "names": [
+        "TWBR"
+      ],
+      "variableName": "TWIBitRateRegister"
+    },
+    {
+      "names": [
+        "TWBR0"
+      ],
+      "variableName": "TWIBitRateRegister"
+    },
+    {
+      "names": [
+        "TWBR1"
+      ],
+      "variableName": "TWIBitRateRegister"
+    },
+    {
+      "names": [
+        "TWCR"
+      ],
+      "variableName": "TWIControlRegister"
+    },
+    {
+      "names": [
+        "TWCR0"
+      ],
+      "variableName": "TWIControlRegister"
+    },
+    {
+      "names": [
+        "TWCR1"
+      ],
+      "variableName": "TWIControlRegister"
+    },
+    {
+      "names": [
+        "TWSR"
+      ],
+      "variableName": "TWIStatusRegister"
+    },
+    {
+      "names": [
+        "TWSR0"
+      ],
+      "variableName": "TWIStatusRegister"
+    },
+    {
+      "names": [
+        "TWSR1"
+      ],
+      "variableName": "TWIStatusRegister"
+    },
+    {
+      "names": [
+        "TWDR"
+      ],
+      "variableName": "TWIDataRegister"
+    },
+    {
+      "names": [
+        "TWDR0"
+      ],
+      "variableName": "TWIDataRegister"
+    },
+    {
+      "names": [
+        "TWDR1"
+      ],
+      "variableName": "TWIDataRegister"
+    },
+    {
+      "names": [
+        "TWAR"
+      ],
+      "variableName": "TWISlaveAddressRegister"
+    },
+    {
+      "names": [
+        "TWAR0"
+      ],
+      "variableName": "TWISlaveAddressRegister"
+    },
+    {
+      "names": [
+        "TWAR1"
+      ],
+      "variableName": "TWISlaveAddressRegister"
+    },
+    {
+      "names": [
+        "TWAMR"
+      ],
+      "variableName": "TWISlaveAddressMaskRegister"
+    },
+    {
+      "names": [
+        "TWAMR0"
+      ],
+      "variableName": "TWISlaveAddressMaskRegister"
+    },
+    {
+      "names": [
+        "TWAMR1"
+      ],
+      "variableName": "TWISlaveAddressMaskRegister"
+    },
+    {
+      "names": [
+        "DUALCTRL"
+      ],
+      "variableName": "dualControl"
+    },
+    {
+      "names": [
+        "MADDR"
+      ],
+      "variableName": "hostAddress"
+    },
+    {
+      "names": [
+        "MBAUD"
+      ],
+      "variableName": "hostBaudRateControl"
+    },
+    {
+      "names": [
+        "MCTRLA"
+      ],
+      "variableName": "hostControlA"
+    },
+    {
+      "names": [
+        "MCTRLB"
+      ],
+      "variableName": "hostControlB"
+    },
+    {
+      "names": [
+        "MDATA"
+      ],
+      "variableName": "hostData"
+    },
+    {
+      "names": [
+        "MSTATUS"
+      ],
+      "variableName": "hostStatus"
+    },
+    {
+      "names": [
+        "SADDR"
+      ],
+      "variableName": "clientAddress"
+    },
+    {
+      "names": [
+        "SADDRMASK"
+      ],
+      "variableName": "clientAddressMask"
+    },
+    {
+      "names": [
+        "SCTRLA"
+      ],
+      "variableName": "clientControlA"
+    },
+    {
+      "names": [
+        "SCTRLB"
+      ],
+      "variableName": "clientControlB"
+    },
+    {
+      "names": [
+        "SDATA"
+      ],
+      "variableName": "clientData"
+    },
+    {
+      "names": [
+        "SSTATUS"
+      ],
+      "variableName": "clientStatus"
+    },
+    {
+      "names": [
+        "TWBCSR"
+      ],
+      "variableName": "TWIBusControlAndStatusRegister"
+    },
+    {
+      "names": [
+        "TWHSR"
+      ],
+      "variableName": "TWIHighSpeedRegister"
+    },
+    {
+      "names": [
+        "TWSA"
+      ],
+      "variableName": "TWISlaveAddressRegister"
+    },
+    {
+      "names": [
+        "TWSAM"
+      ],
+      "variableName": "TWISlaveAddressMaskRegister"
+    },
+    {
+      "names": [
+        "TWSCRA"
+      ],
+      "variableName": "TWISlaveControlRegisterA"
+    },
+    {
+      "names": [
+        "TWSCRB"
+      ],
+      "variableName": "TWISlaveControlRegisterB"
+    },
+    {
+      "names": [
+        "TWSD"
+      ],
+      "variableName": "TWISlaveDataRegister"
+    },
+    {
+      "names": [
+        "TWSSRA"
+      ],
+      "variableName": "TWISlaveStatusRegisterA"
+    },
+    {
+      "names": [
+        "EEAR"
+      ],
+      "variableName": "addressRegister"
+    },
+    {
+      "names": [
+        "EEARL"
+      ],
+      "variableName": "addressRegister"
+    },
+    {
+      "names": [
+        "EEDR"
+      ],
+      "variableName": "dataRegister"
+    },
+    {
+      "names": [
+        "EECR"
+      ],
+      "variableName": "controlRegister"
+    }
+  ],
+  "bitfields": [
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "SWRST"
+      ],
+      "variableName": "softwareReset"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "DMAENABLE"
+      ],
+      "variableName": "dmaEnable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "CRCENABLE"
+      ],
+      "variableName": "crcEnable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "LVLEN0"
+      ],
+      "variableName": "priorityLevel0Enable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "LVLEN1"
+      ],
+      "variableName": "priorityLevel1Enable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "LVLEN2"
+      ],
+      "variableName": "priorityLevel2Enable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CTRL",
+      "names": [
+        "LVLEN3"
+      ],
+      "variableName": "priorityLevel3Enable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CHID",
+      "names": [
+        "ID"
+      ],
+      "variableName": "selectedChannelID"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "INTPEND",
+      "names": [
+        "ID"
+      ],
+      "variableName": "pendingChannelID"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "ACTIVE",
+      "names": [
+        "ID"
+      ],
+      "variableName": "activeChannelID"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CHCTRLA",
+      "names": [
+        "SWRST"
+      ],
+      "variableName": "channelSoftwareReset"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CHCTRLA",
+      "names": [
+        "ENABLE"
+      ],
+      "variableName": "channelEnable"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CHCTRLB",
+      "names": [
+        "LVL"
+      ],
+      "variableName": "channelArbitrationLevel"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CHCTRLB",
+      "names": [
+        "TRIGSRC"
+      ],
+      "variableName": "triggerSource"
+    },
+    {
+      "peripheral": "DMAC",
+      "register": "CHCTRLB",
+      "names": [
+        "TRIGACT"
+      ],
+      "variableName": "triggerAction"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "CTRL",
+      "names": [
+        "SWRST"
+      ],
+      "variableName": "softwareReset"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "STATUS",
+      "names": [
+        "SYNCBUSY"
+      ],
+      "variableName": "synchronizationBusy"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "CLKCTRL",
+      "names": [
+        "ID"
+      ],
+      "variableName": "peripheralClockID"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "CLKCTRL",
+      "names": [
+        "GEN"
+      ],
+      "variableName": "clockGenerator"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "CLKCTRL",
+      "names": [
+        "CLKEN"
+      ],
+      "variableName": "clockEnable"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "CLKCTRL",
+      "names": [
+        "WRTLOCK"
+      ],
+      "variableName": "writeLock"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "ID"
+      ],
+      "variableName": "generatorID"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "SRC"
+      ],
+      "variableName": "clockSource"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "GENEN"
+      ],
+      "variableName": "generatorEnable"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "IDC"
+      ],
+      "variableName": "improveDutyCycle"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "OOV"
+      ],
+      "variableName": "outputOffValue"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "OE"
+      ],
+      "variableName": "outputEnable"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "DIVSEL"
+      ],
+      "variableName": "divideSelection"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENCTRL",
+      "names": [
+        "RUNSTDBY"
+      ],
+      "variableName": "runInStandby"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENDIV",
+      "names": [
+        "ID"
+      ],
+      "variableName": "divisionGeneratorID"
+    },
+    {
+      "peripheral": "GCLK",
+      "register": "GENDIV",
+      "names": [
+        "DIV"
+      ],
+      "variableName": "divisionFactor"
+    },
+    {
+      "peripheral": "PM",
+      "register": "SLEEP",
+      "names": [
+        "IDLE"
+      ],
+      "variableName": "idleMode"
+    },
+    {
+      "peripheral": "PM",
+      "register": "CPUSEL",
+      "names": [
+        "CPUDIV"
+      ],
+      "variableName": "cpuDivider"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBASEL",
+      "names": [
+        "APBADIV"
+      ],
+      "variableName": "apbaDivider"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBSEL",
+      "names": [
+        "APBBDIV"
+      ],
+      "variableName": "apbbDivider"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCSEL",
+      "names": [
+        "APBCDIV"
+      ],
+      "variableName": "apbcDivider"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "HPB0_"
+      ],
+      "variableName": "hpb0ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "HPB1_"
+      ],
+      "variableName": "hpb1ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "HPB2_"
+      ],
+      "variableName": "hpb2ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "DSU_"
+      ],
+      "variableName": "dsuAHBClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "NVMCTRL_"
+      ],
+      "variableName": "nvmctrlAHBClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "DMAC_"
+      ],
+      "variableName": "dmacAHBClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "AHBMASK",
+      "names": [
+        "USB_"
+      ],
+      "variableName": "usbAHBClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "PAC0_"
+      ],
+      "variableName": "pac0ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "PM_"
+      ],
+      "variableName": "pmClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "SYSCTRL_"
+      ],
+      "variableName": "sysctrlClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "GCLK_"
+      ],
+      "variableName": "gclkClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "WDT_"
+      ],
+      "variableName": "wdtClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "RTC_"
+      ],
+      "variableName": "rtcClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBAMASK",
+      "names": [
+        "EIC_"
+      ],
+      "variableName": "eicClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "PAC1_"
+      ],
+      "variableName": "pac1ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "DSU_"
+      ],
+      "variableName": "dsuClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "NVMCTRL_"
+      ],
+      "variableName": "nvmctrlClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "PORT_"
+      ],
+      "variableName": "portClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "DMAC_"
+      ],
+      "variableName": "dmacClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "USB_"
+      ],
+      "variableName": "usbClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBBMASK",
+      "names": [
+        "HMATRIX_"
+      ],
+      "variableName": "hmatrixClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "PAC2_"
+      ],
+      "variableName": "pac2ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "EVSYS_"
+      ],
+      "variableName": "evsysClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "SERCOM0_"
+      ],
+      "variableName": "sercom0ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "SERCOM1_"
+      ],
+      "variableName": "sercom1ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "SERCOM2_"
+      ],
+      "variableName": "sercom2ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "SERCOM3_"
+      ],
+      "variableName": "sercom3ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "TCC0_"
+      ],
+      "variableName": "tcc0ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "TCC1_"
+      ],
+      "variableName": "tcc1ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "TCC2_"
+      ],
+      "variableName": "tcc2ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "TC3_"
+      ],
+      "variableName": "tc3ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "TC4_"
+      ],
+      "variableName": "tc4ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "TC5_"
+      ],
+      "variableName": "tc5ClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "ADC_"
+      ],
+      "variableName": "adcClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "AC_"
+      ],
+      "variableName": "acClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "DAC_"
+      ],
+      "variableName": "dacClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "PTC_"
+      ],
+      "variableName": "ptcClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "APBCMASK",
+      "names": [
+        "I2S_"
+      ],
+      "variableName": "i2sClockEnable"
+    },
+    {
+      "peripheral": "PM",
+      "register": "INTENCLR",
+      "names": [
+        "CKRDY"
+      ],
+      "variableName": "clockReadyInterruptEnableClear"
+    },
+    {
+      "peripheral": "PM",
+      "register": "INTENSET",
+      "names": [
+        "CKRDY"
+      ],
+      "variableName": "clockReadyInterruptEnableSet"
+    },
+    {
+      "peripheral": "PM",
+      "register": "INTFLAG",
+      "names": [
+        "CKRDY"
+      ],
+      "variableName": "clockReady"
+    },
+    {
+      "peripheral": "PM",
+      "register": "RCAUSE",
+      "names": [
+        "POR"
+      ],
+      "variableName": "wasPowerOnReset"
+    },
+    {
+      "peripheral": "PM",
+      "register": "RCAUSE",
+      "names": [
+        "BOD12"
+      ],
+      "variableName": "wasBrownOut12Reset"
+    },
+    {
+      "peripheral": "PM",
+      "register": "RCAUSE",
+      "names": [
+        "BOD33"
+      ],
+      "variableName": "wasBrownOut33Reset"
+    },
+    {
+      "peripheral": "PM",
+      "register": "RCAUSE",
+      "names": [
+        "EXT"
+      ],
+      "variableName": "wasExternalReset"
+    },
+    {
+      "peripheral": "PM",
+      "register": "RCAUSE",
+      "names": [
+        "WDT"
+      ],
+      "variableName": "wasWatchdogReset"
+    },
+    {
+      "peripheral": "PM",
+      "register": "RCAUSE",
+      "names": [
+        "SYST"
+      ],
+      "variableName": "wasSystemReset"
+    },
+    {
+      "register": "CTRLA",
+      "names": [
+        "SWRST"
+      ],
+      "variableName": "softwareReset"
+    },
+    {
+      "register": "CTRLA",
+      "names": [
+        "ENABLE"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "register": "CTRLA",
+      "names": [
+        "MODE"
+      ],
+      "variableName": "operatingMode"
+    },
+    {
+      "register": "CTRLA",
+      "names": [
+        "DOPO"
+      ],
+      "variableName": "dataOutPinout"
+    },
+    {
+      "register": "CTRLA",
+      "names": [
+        "DIPO"
+      ],
+      "variableName": "dataInPinout"
+    },
+    {
+      "register": "CTRLA",
+      "names": [
+        "RUNSTDBY"
+      ],
+      "variableName": "runInStandby"
+    },
+    {
+      "names": [
+        "FOC0A"
+      ],
+      "variableName": "forceOutputCompareA"
+    },
+    {
+      "names": [
+        "FOC1A"
+      ],
+      "variableName": "forceOutputCompareA"
+    },
+    {
+      "names": [
+        "FOC2A"
+      ],
+      "variableName": "forceOutputCompareA"
+    },
+    {
+      "names": [
+        "FOC3A"
+      ],
+      "variableName": "forceOutputCompareA"
+    },
+    {
+      "names": [
+        "FOC4A"
+      ],
+      "variableName": "forceOutputCompareA"
+    },
+    {
+      "names": [
+        "FOC5A"
+      ],
+      "variableName": "forceOutputCompareA"
+    },
+    {
+      "names": [
+        "FOC0B"
+      ],
+      "variableName": "forceOutputCompareB"
+    },
+    {
+      "names": [
+        "FOC1B"
+      ],
+      "variableName": "forceOutputCompareB"
+    },
+    {
+      "names": [
+        "FOC2B"
+      ],
+      "variableName": "forceOutputCompareB"
+    },
+    {
+      "names": [
+        "FOC3B"
+      ],
+      "variableName": "forceOutputCompareB"
+    },
+    {
+      "names": [
+        "FOC4B"
+      ],
+      "variableName": "forceOutputCompareB"
+    },
+    {
+      "names": [
+        "FOC5B"
+      ],
+      "variableName": "forceOutputCompareB"
+    },
+    {
+      "names": [
+        "CS0"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "CS1"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "CS2"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "CS3"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "CS4"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "CS5"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "COM0A"
+      ],
+      "variableName": "compareOutputModeA"
+    },
+    {
+      "names": [
+        "COM1A"
+      ],
+      "variableName": "compareOutputModeA"
+    },
+    {
+      "names": [
+        "COM2A"
+      ],
+      "variableName": "compareOutputModeA"
+    },
+    {
+      "names": [
+        "COM3A"
+      ],
+      "variableName": "compareOutputModeA"
+    },
+    {
+      "names": [
+        "COM4A"
+      ],
+      "variableName": "compareOutputModeA"
+    },
+    {
+      "names": [
+        "COM5A"
+      ],
+      "variableName": "compareOutputModeA"
+    },
+    {
+      "names": [
+        "COM0B"
+      ],
+      "variableName": "compareOutputModeB"
+    },
+    {
+      "names": [
+        "COM1B"
+      ],
+      "variableName": "compareOutputModeB"
+    },
+    {
+      "names": [
+        "COM2B"
+      ],
+      "variableName": "compareOutputModeB"
+    },
+    {
+      "names": [
+        "COM3B"
+      ],
+      "variableName": "compareOutputModeB"
+    },
+    {
+      "names": [
+        "COM4B"
+      ],
+      "variableName": "compareOutputModeB"
+    },
+    {
+      "names": [
+        "COM5B"
+      ],
+      "variableName": "compareOutputModeB"
+    },
+    {
+      "names": [
+        "WGM0"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM1"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM02"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM2"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM22"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM00"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM01"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM3"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM4"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM5"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM10"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM12"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM13"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM20"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "WGM21"
+      ],
+      "variableName": "waveformGenerationMode"
+    },
+    {
+      "names": [
+        "OCIE0B"
+      ],
+      "variableName": "outputCompareMatchBInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE1B"
+      ],
+      "variableName": "outputCompareMatchBInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE2B"
+      ],
+      "variableName": "outputCompareMatchBInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE3B"
+      ],
+      "variableName": "outputCompareMatchBInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE4B"
+      ],
+      "variableName": "outputCompareMatchBInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE5B"
+      ],
+      "variableName": "outputCompareMatchBInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE0A"
+      ],
+      "variableName": "outputCompareMatchAInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE1A"
+      ],
+      "variableName": "outputCompareMatchAInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE2A"
+      ],
+      "variableName": "outputCompareMatchAInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE3A"
+      ],
+      "variableName": "outputCompareMatchAInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE4A"
+      ],
+      "variableName": "outputCompareMatchAInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE5A"
+      ],
+      "variableName": "outputCompareMatchAInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE0"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE1"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE2"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE3"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE4"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE5"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "TOIE"
+      ],
+      "variableName": "overflowInterruptEnable"
+    },
+    {
+      "names": [
+        "OCF0B"
+      ],
+      "variableName": "outputCompareFlagB"
+    },
+    {
+      "names": [
+        "OCF1B"
+      ],
+      "variableName": "outputCompareFlagB"
+    },
+    {
+      "names": [
+        "OCF2B"
+      ],
+      "variableName": "outputCompareFlagB"
+    },
+    {
+      "names": [
+        "OCF3B"
+      ],
+      "variableName": "outputCompareFlagB"
+    },
+    {
+      "names": [
+        "OCF4B"
+      ],
+      "variableName": "outputCompareFlagB"
+    },
+    {
+      "names": [
+        "OCF5B"
+      ],
+      "variableName": "outputCompareFlagB"
+    },
+    {
+      "names": [
+        "OCF0A"
+      ],
+      "variableName": "outputCompareFlagA"
+    },
+    {
+      "names": [
+        "OCF1A"
+      ],
+      "variableName": "outputCompareFlagA"
+    },
+    {
+      "names": [
+        "OCF2A"
+      ],
+      "variableName": "outputCompareFlagA"
+    },
+    {
+      "names": [
+        "OCF3A"
+      ],
+      "variableName": "outputCompareFlagA"
+    },
+    {
+      "names": [
+        "OCF4A"
+      ],
+      "variableName": "outputCompareFlagA"
+    },
+    {
+      "names": [
+        "OCF5A"
+      ],
+      "variableName": "outputCompareFlagA"
+    },
+    {
+      "names": [
+        "TOV0"
+      ],
+      "variableName": "overflowFlag"
+    },
+    {
+      "names": [
+        "TOV1"
+      ],
+      "variableName": "overflowFlag"
+    },
+    {
+      "names": [
+        "TOV2"
+      ],
+      "variableName": "overflowFlag"
+    },
+    {
+      "names": [
+        "TOV3"
+      ],
+      "variableName": "overflowFlag"
+    },
+    {
+      "names": [
+        "TOV4"
+      ],
+      "variableName": "overflowFlag"
+    },
+    {
+      "names": [
+        "TOV5"
+      ],
+      "variableName": "overflowFlag"
+    },
+    {
+      "names": [
+        "TSM"
+      ],
+      "variableName": "timerSynchronizationMode"
+    },
+    {
+      "names": [
+        "PSRSYNC"
+      ],
+      "variableName": "prescalerResetSync"
+    },
+    {
+      "names": [
+        "ICIE0"
+      ],
+      "variableName": "inputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "ICIE1"
+      ],
+      "variableName": "inputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "ICIE2"
+      ],
+      "variableName": "inputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "ICIE3"
+      ],
+      "variableName": "inputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "ICIE4"
+      ],
+      "variableName": "inputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "ICIE5"
+      ],
+      "variableName": "inputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "ICF0"
+      ],
+      "variableName": "inputCaptureFlag"
+    },
+    {
+      "names": [
+        "ICF1"
+      ],
+      "variableName": "inputCaptureFlag"
+    },
+    {
+      "names": [
+        "ICF2"
+      ],
+      "variableName": "inputCaptureFlag"
+    },
+    {
+      "names": [
+        "ICF3"
+      ],
+      "variableName": "inputCaptureFlag"
+    },
+    {
+      "names": [
+        "ICF4"
+      ],
+      "variableName": "inputCaptureFlag"
+    },
+    {
+      "names": [
+        "ICF5"
+      ],
+      "variableName": "inputCaptureFlag"
+    },
+    {
+      "names": [
+        "ICNC1"
+      ],
+      "variableName": "inputCaptureNoiseCanceler"
+    },
+    {
+      "names": [
+        "ICNC0"
+      ],
+      "variableName": "inputCaptureNoiseCanceler"
+    },
+    {
+      "names": [
+        "ICNC2"
+      ],
+      "variableName": "inputCaptureNoiseCanceler"
+    },
+    {
+      "names": [
+        "ICNC3"
+      ],
+      "variableName": "inputCaptureNoiseCanceler"
+    },
+    {
+      "names": [
+        "ICNC4"
+      ],
+      "variableName": "inputCaptureNoiseCanceler"
+    },
+    {
+      "names": [
+        "ICNC5"
+      ],
+      "variableName": "inputCaptureNoiseCanceler"
+    },
+    {
+      "names": [
+        "ICES1"
+      ],
+      "variableName": "inputCaptureEdgeSelect"
+    },
+    {
+      "names": [
+        "ICES0"
+      ],
+      "variableName": "inputCaptureEdgeSelect"
+    },
+    {
+      "names": [
+        "ICES2"
+      ],
+      "variableName": "inputCaptureEdgeSelect"
+    },
+    {
+      "names": [
+        "ICES3"
+      ],
+      "variableName": "inputCaptureEdgeSelect"
+    },
+    {
+      "names": [
+        "ICES4"
+      ],
+      "variableName": "inputCaptureEdgeSelect"
+    },
+    {
+      "names": [
+        "ICES5"
+      ],
+      "variableName": "inputCaptureEdgeSelect"
+    },
+    {
+      "names": [
+        "EXCLK"
+      ],
+      "variableName": "enableExternalClockInput"
+    },
+    {
+      "names": [
+        "AS2"
+      ],
+      "variableName": "asynchronousTimerCounter"
+    },
+    {
+      "names": [
+        "AS0"
+      ],
+      "variableName": "asynchronousTimerCounter"
+    },
+    {
+      "names": [
+        "TCN2UB"
+      ],
+      "variableName": "updateBusy"
+    },
+    {
+      "names": [
+        "OCR2AUB"
+      ],
+      "variableName": "outputCompareRegisterAUpdateBusy"
+    },
+    {
+      "names": [
+        "OCR0AUB"
+      ],
+      "variableName": "outputCompareRegisterAUpdateBusy"
+    },
+    {
+      "names": [
+        "OCR2BUB"
+      ],
+      "variableName": "outputCompareRegisterBUpdateBusy"
+    },
+    {
+      "names": [
+        "TCR2AUB"
+      ],
+      "variableName": "controlRegisterAUpdateBusy"
+    },
+    {
+      "names": [
+        "TCR0AUB"
+      ],
+      "variableName": "controlRegisterAUpdateBusy"
+    },
+    {
+      "names": [
+        "TCR2BUB"
+      ],
+      "variableName": "controlRegisterBUpdateBusy"
+    },
+    {
+      "names": [
+        "TCR2UB"
+      ],
+      "variableName": "controlRegisterBUpdateBusy"
+    },
+    {
+      "names": [
+        "TCR0BUB"
+      ],
+      "variableName": "controlRegisterBUpdateBusy"
+    },
+    {
+      "names": [
+        "TCR0UB"
+      ],
+      "variableName": "controlRegisterBUpdateBusy"
+    },
+    {
+      "names": [
+        "ACIC0"
+      ],
+      "variableName": "analogComparatorInputCaptureEnable"
+    },
+    {
+      "names": [
+        "CTC0"
+      ],
+      "variableName": "clearTimerCounterOnCompareMatch"
+    },
+    {
+      "names": [
+        "CTC1"
+      ],
+      "variableName": "clearTimerCounterOnCompareMatch"
+    },
+    {
+      "names": [
+        "CS00"
+      ],
+      "variableName": "clockSelect"
+    },
+    {
+      "names": [
+        "CS01"
+      ],
+      "variableName": "clockSelect"
+    },
+    {
+      "names": [
+        "CS02"
+      ],
+      "variableName": "clockSelect"
+    },
+    {
+      "names": [
+        "CS"
+      ],
+      "variableName": "clockSelect"
+    },
+    {
+      "names": [
+        "COM1A0S"
+      ],
+      "variableName": "comAShadow"
+    },
+    {
+      "names": [
+        "COM1A1S"
+      ],
+      "variableName": "comAShadow"
+    },
+    {
+      "names": [
+        "COM1B0S"
+      ],
+      "variableName": "comBShadow"
+    },
+    {
+      "names": [
+        "COM1B1S"
+      ],
+      "variableName": "comBShadow"
+    },
+    {
+      "names": [
+        "COM4A0S"
+      ],
+      "variableName": "comparatorAOutputMode"
+    },
+    {
+      "names": [
+        "COM4A1S"
+      ],
+      "variableName": "comparatorAOutputMode"
+    },
+    {
+      "names": [
+        "COM4B0S"
+      ],
+      "variableName": "comparatorBOutputMode"
+    },
+    {
+      "names": [
+        "COM4B1S"
+      ],
+      "variableName": "comparatorBOutputMode"
+    },
+    {
+      "names": [
+        "COM1D"
+      ],
+      "variableName": "comparatorDOutputMode"
+    },
+    {
+      "names": [
+        "COM4D"
+      ],
+      "variableName": "comparatorDOutputMode"
+    },
+    {
+      "names": [
+        "COM0"
+      ],
+      "variableName": "compareOutputMode"
+    },
+    {
+      "names": [
+        "COM2"
+      ],
+      "variableName": "compareOutputMode"
+    },
+    {
+      "names": [
+        "COM1C"
+      ],
+      "variableName": "compareOutputModeC"
+    },
+    {
+      "names": [
+        "COM3C"
+      ],
+      "variableName": "compareOutputModeC"
+    },
+    {
+      "names": [
+        "COM4C"
+      ],
+      "variableName": "compareOutputModeC"
+    },
+    {
+      "names": [
+        "COM5C"
+      ],
+      "variableName": "compareOutputModeC"
+    },
+    {
+      "names": [
+        "DTPS1"
+      ],
+      "variableName": "deadTimePrescaler"
+    },
+    {
+      "names": [
+        "DTPS4"
+      ],
+      "variableName": "deadTimePrescaler"
+    },
+    {
+      "names": [
+        "DTPS"
+      ],
+      "variableName": "deadTimePrescaler"
+    },
+    {
+      "names": [
+        "DT1H"
+      ],
+      "variableName": "deadTimeValueHigh"
+    },
+    {
+      "names": [
+        "DTVH"
+      ],
+      "variableName": "deadTimeValueHigh"
+    },
+    {
+      "names": [
+        "DT1L"
+      ],
+      "variableName": "deadTimeValueLow"
+    },
+    {
+      "names": [
+        "DTVL"
+      ],
+      "variableName": "deadTimeValueLow"
+    },
+    {
+      "names": [
+        "EXCLKAMR"
+      ],
+      "variableName": "enableExternalClockInputForAmr"
+    },
+    {
+      "names": [
+        "ENHC4"
+      ],
+      "variableName": "enhancedComparePwmMode"
+    },
+    {
+      "names": [
+        "FPAC1"
+      ],
+      "variableName": "faultProtectionAnalogComparatorEnable"
+    },
+    {
+      "names": [
+        "FPAC4"
+      ],
+      "variableName": "faultProtectionAnalogComparatorEnable"
+    },
+    {
+      "names": [
+        "FPES1"
+      ],
+      "variableName": "faultProtectionEdgeSelect"
+    },
+    {
+      "names": [
+        "FPES4"
+      ],
+      "variableName": "faultProtectionEdgeSelect"
+    },
+    {
+      "names": [
+        "FPIE1"
+      ],
+      "variableName": "faultProtectionInterruptEnable"
+    },
+    {
+      "names": [
+        "FPIE4"
+      ],
+      "variableName": "faultProtectionInterruptEnable"
+    },
+    {
+      "names": [
+        "FPF1"
+      ],
+      "variableName": "faultProtectionInterruptFlag"
+    },
+    {
+      "names": [
+        "FPF4"
+      ],
+      "variableName": "faultProtectionInterruptFlag"
+    },
+    {
+      "names": [
+        "FPEN1"
+      ],
+      "variableName": "faultProtectionModeEnable"
+    },
+    {
+      "names": [
+        "FPEN4"
+      ],
+      "variableName": "faultProtectionModeEnable"
+    },
+    {
+      "names": [
+        "FPNC1"
+      ],
+      "variableName": "faultProtectionNoiseCanceler"
+    },
+    {
+      "names": [
+        "FPNC4"
+      ],
+      "variableName": "faultProtectionNoiseCanceler"
+    },
+    {
+      "names": [
+        "FOC0"
+      ],
+      "variableName": "forceOutputCompare"
+    },
+    {
+      "names": [
+        "FOC2"
+      ],
+      "variableName": "forceOutputCompare"
+    },
+    {
+      "names": [
+        "FOC1C"
+      ],
+      "variableName": "forceOutputCompareC"
+    },
+    {
+      "names": [
+        "FOC3C"
+      ],
+      "variableName": "forceOutputCompareC"
+    },
+    {
+      "names": [
+        "FOC4C"
+      ],
+      "variableName": "forceOutputCompareC"
+    },
+    {
+      "names": [
+        "FOC5C"
+      ],
+      "variableName": "forceOutputCompareC"
+    },
+    {
+      "names": [
+        "FOC1D"
+      ],
+      "variableName": "forceOutputCompareMatchD"
+    },
+    {
+      "names": [
+        "FOC4D"
+      ],
+      "variableName": "forceOutputCompareMatchD"
+    },
+    {
+      "names": [
+        "ICEN0"
+      ],
+      "variableName": "inputCaptureModeEnable"
+    },
+    {
+      "names": [
+        "ICEN1"
+      ],
+      "variableName": "inputCaptureModeEnable"
+    },
+    {
+      "names": [
+        "ICS0"
+      ],
+      "variableName": "inputCaptureSelect"
+    },
+    {
+      "names": [
+        "ICS1"
+      ],
+      "variableName": "inputCaptureSelect"
+    },
+    {
+      "names": [
+        "OCIE1D"
+      ],
+      "variableName": "ocieDTimerCounterOutputCompareInterruptEnable"
+    },
+    {
+      "names": [
+        "OCR0"
+      ],
+      "variableName": "outputCompare"
+    },
+    {
+      "names": [
+        "OCF0"
+      ],
+      "variableName": "outputCompareFlag"
+    },
+    {
+      "names": [
+        "OCF2"
+      ],
+      "variableName": "outputCompareFlag"
+    },
+    {
+      "names": [
+        "OCF1C"
+      ],
+      "variableName": "outputCompareFlagC"
+    },
+    {
+      "names": [
+        "OCF3C"
+      ],
+      "variableName": "outputCompareFlagC"
+    },
+    {
+      "names": [
+        "OCF4D"
+      ],
+      "variableName": "outputCompareFlagD"
+    },
+    {
+      "names": [
+        "OC1OE"
+      ],
+      "variableName": "outputCompareOverrideEnable"
+    },
+    {
+      "names": [
+        "OC4OE"
+      ],
+      "variableName": "outputCompareOverrideEnable"
+    },
+    {
+      "names": [
+        "OCR0UB"
+      ],
+      "variableName": "outputCompareRegisterBusy"
+    },
+    {
+      "names": [
+        "OCR2UB"
+      ],
+      "variableName": "outputCompareRegisterBusy"
+    },
+    {
+      "names": [
+        "PCKE"
+      ],
+      "variableName": "pckEnable"
+    },
+    {
+      "names": [
+        "PLLE"
+      ],
+      "variableName": "pllEnable"
+    },
+    {
+      "names": [
+        "PLOCK"
+      ],
+      "variableName": "pllLockDetector"
+    },
+    {
+      "names": [
+        "PSR0"
+      ],
+      "variableName": "prescalerResetTimerCounter"
+    },
+    {
+      "names": [
+        "PSR2"
+      ],
+      "variableName": "prescalerResetTimerCounter"
+    },
+    {
+      "names": [
+        "PSR4"
+      ],
+      "variableName": "prescalerResetTimerCounter"
+    },
+    {
+      "names": [
+        "PSR321"
+      ],
+      "variableName": "prescalerResetTimerCounter"
+    },
+    {
+      "names": [
+        "PSR10"
+      ],
+      "variableName": "prescalerResetTimerCounter"
+    },
+    {
+      "names": [
+        "PSR310"
+      ],
+      "variableName": "prescalerResetTimerCounter"
+    },
+    {
+      "names": [
+        "PWM1D"
+      ],
+      "variableName": "pulseWidthModulatorDEnable"
+    },
+    {
+      "names": [
+        "PWM4D"
+      ],
+      "variableName": "pulseWidthModulatorDEnable"
+    },
+    {
+      "names": [
+        "PWM1"
+      ],
+      "variableName": "pulseWidthModulatorEnable"
+    },
+    {
+      "names": [
+        "PWM1A"
+      ],
+      "variableName": "pulseWidthModulatorAEnable"
+    },
+    {
+      "names": [
+        "PWM4A"
+      ],
+      "variableName": "pulseWidthModulatorAEnable"
+    },
+    {
+      "names": [
+        "PWM1B"
+      ],
+      "variableName": "pulseWidthModulatorBEnable"
+    },
+    {
+      "names": [
+        "PWM4B"
+      ],
+      "variableName": "pulseWidthModulatorBEnable"
+    },
+    {
+      "names": [
+        "PWM1X"
+      ],
+      "variableName": "pwmInversionMode"
+    },
+    {
+      "names": [
+        "PWM4X"
+      ],
+      "variableName": "pwmInversionMode"
+    },
+    {
+      "names": [
+        "TLOCK4"
+      ],
+      "variableName": "registerUpdateLock"
+    },
+    {
+      "names": [
+        "REMAP"
+      ],
+      "variableName": "remapBitForPinPart"
+    },
+    {
+      "names": [
+        "TC4"
+      ],
+      "variableName": "timerCounter"
+    },
+    {
+      "names": [
+        "TCNT0"
+      ],
+      "variableName": "timerCounter"
+    },
+    {
+      "names": [
+        "TCNT1"
+      ],
+      "variableName": "timerCounter"
+    },
+    {
+      "names": [
+        "TCNT2"
+      ],
+      "variableName": "timerCounter"
+    },
+    {
+      "names": [
+        "TCNT3"
+      ],
+      "variableName": "timerCounter"
+    },
+    {
+      "names": [
+        "DT4L"
+      ],
+      "variableName": "timerCounterDeadTimeValue"
+    },
+    {
+      "names": [
+        "TICIE0"
+      ],
+      "variableName": "timerCounterInputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "TICIE1"
+      ],
+      "variableName": "timerCounterInputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "TICIE3"
+      ],
+      "variableName": "timerCounterInputCaptureInterruptEnable"
+    },
+    {
+      "names": [
+        "OCR2"
+      ],
+      "variableName": "timerCounterOutputCompare"
+    },
+    {
+      "names": [
+        "OCR0A"
+      ],
+      "variableName": "timerCounterOutputCompareA"
+    },
+    {
+      "names": [
+        "OCR1A"
+      ],
+      "variableName": "timerCounterOutputCompareA"
+    },
+    {
+      "names": [
+        "OCR2A"
+      ],
+      "variableName": "timerCounterOutputCompareA"
+    },
+    {
+      "names": [
+        "OCR3A"
+      ],
+      "variableName": "timerCounterOutputCompareA"
+    },
+    {
+      "names": [
+        "OCR4A"
+      ],
+      "variableName": "timerCounterOutputCompareA"
+    },
+    {
+      "names": [
+        "OCR0B"
+      ],
+      "variableName": "timerCounterOutputCompareB"
+    },
+    {
+      "names": [
+        "OCR1B"
+      ],
+      "variableName": "timerCounterOutputCompareB"
+    },
+    {
+      "names": [
+        "OCR2B"
+      ],
+      "variableName": "timerCounterOutputCompareB"
+    },
+    {
+      "names": [
+        "OCR3B"
+      ],
+      "variableName": "timerCounterOutputCompareB"
+    },
+    {
+      "names": [
+        "OCR4B"
+      ],
+      "variableName": "timerCounterOutputCompareB"
+    },
+    {
+      "names": [
+        "OCR1C"
+      ],
+      "variableName": "timerCounterOutputCompareC"
+    },
+    {
+      "names": [
+        "OCR3C"
+      ],
+      "variableName": "timerCounterOutputCompareC"
+    },
+    {
+      "names": [
+        "OCR4C"
+      ],
+      "variableName": "timerCounterOutputCompareC"
+    },
+    {
+      "names": [
+        "OCF4C"
+      ],
+      "variableName": "timerCounterOutputCompareCMatchFlag"
+    },
+    {
+      "names": [
+        "OCF5C"
+      ],
+      "variableName": "timerCounterOutputCompareCMatchFlag"
+    },
+    {
+      "names": [
+        "OCIE1C"
+      ],
+      "variableName": "timerCounterOutputCompareCMatchInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE3C"
+      ],
+      "variableName": "timerCounterOutputCompareCMatchInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE4C"
+      ],
+      "variableName": "timerCounterOutputCompareCMatchInterruptEnable"
+    },
+    {
+      "names": [
+        "OCIE5C"
+      ],
+      "variableName": "timerCounterOutputCompareCMatchInterruptEnable"
+    },
+    {
+      "names": [
+        "OCR4D"
+      ],
+      "variableName": "timerCounterOutputCompareD"
+    },
+    {
+      "names": [
+        "OCIE4D"
+      ],
+      "variableName": "timerCounterOutputCompareDMatchInterruptEnable"
+    },
+    {
+      "names": [
+        "OCF1D"
+      ],
+      "variableName": "timerCounterOutputCompareFlagD"
+    },
+    {
+      "names": [
+        "OCIE0"
+      ],
+      "variableName": "timerCounterOutputCompareMatchInterrupt"
+    },
+    {
+      "names": [
+        "OCIE2"
+      ],
+      "variableName": "timerCounterOutputCompareMatchInterruptEnable"
+    },
+    {
+      "names": [
+        "OC1AU"
+      ],
+      "variableName": "timerCounterOutputCompareUPinEnableForChannelA"
+    },
+    {
+      "names": [
+        "OC1BU"
+      ],
+      "variableName": "timerCounterOutputCompareUPinEnableForChannelB"
+    },
+    {
+      "names": [
+        "OC1AV"
+      ],
+      "variableName": "timerCounterOutputCompareVPinEnableForChannelA"
+    },
+    {
+      "names": [
+        "OC1BV"
+      ],
+      "variableName": "timerCounterOutputCompareVPinEnableForChannelB"
+    },
+    {
+      "names": [
+        "OC1AW"
+      ],
+      "variableName": "timerCounterOutputCompareWPinEnableForChannelA"
+    },
+    {
+      "names": [
+        "OC1BW"
+      ],
+      "variableName": "timerCounterOutputCompareWPinEnableForChannelB"
+    },
+    {
+      "names": [
+        "OC1AX"
+      ],
+      "variableName": "timerCounterOutputCompareXPinEnableForChannelA"
+    },
+    {
+      "names": [
+        "OC1BX"
+      ],
+      "variableName": "timerCounterOutputCompareXPinEnableForChannelB"
+    },
+    {
+      "names": [
+        "PSR1"
+      ],
+      "variableName": "timerCounterPrescalerReset"
+    },
+    {
+      "names": [
+        "TCN0UB"
+      ],
+      "variableName": "timerCounterUpdateBusy"
+    },
+    {
+      "names": [
+        "TCW0"
+      ],
+      "variableName": "timerCounterWidth"
+    },
+    {
+      "names": [
+        "TCW1"
+      ],
+      "variableName": "timerCounterWidth"
+    },
+    {
+      "names": [
+        "ICPSEL1"
+      ],
+      "variableName": "timerInputCaptureSelection"
+    },
+    {
+      "names": [
+        "TOV"
+      ],
+      "variableName": "timerOverflowFlag"
+    },
+    {
+      "names": [
+        "ICR1"
+      ],
+      "variableName": "timerCounterInputCapture"
+    },
+    {
+      "names": [
+        "ICR3"
+      ],
+      "variableName": "timerCounterInputCapture"
+    },
+    {
+      "names": [
+        "RXC"
+      ],
+      "variableName": "rxDataAvailable"
+    },
+    {
+      "names": [
+        "RXC0"
+      ],
+      "variableName": "rxDataAvailable"
+    },
+    {
+      "names": [
+        "RXC1"
+      ],
+      "variableName": "rxDataAvailable"
+    },
+    {
+      "names": [
+        "RXC2"
+      ],
+      "variableName": "rxDataAvailable"
+    },
+    {
+      "names": [
+        "RXC3"
+      ],
+      "variableName": "rxDataAvailable"
+    },
+    {
+      "names": [
+        "TXC"
+      ],
+      "variableName": "txComplete"
+    },
+    {
+      "names": [
+        "TXC0"
+      ],
+      "variableName": "txComplete"
+    },
+    {
+      "names": [
+        "TXC1"
+      ],
+      "variableName": "txComplete"
+    },
+    {
+      "names": [
+        "TXC2"
+      ],
+      "variableName": "txComplete"
+    },
+    {
+      "names": [
+        "TXC3"
+      ],
+      "variableName": "txComplete"
+    },
+    {
+      "names": [
+        "UDRE"
+      ],
+      "variableName": "dataRegisterEmpty"
+    },
+    {
+      "names": [
+        "UDRE0"
+      ],
+      "variableName": "dataRegisterEmpty"
+    },
+    {
+      "names": [
+        "UDRE1"
+      ],
+      "variableName": "dataRegisterEmpty"
+    },
+    {
+      "names": [
+        "UDRE2"
+      ],
+      "variableName": "dataRegisterEmpty"
+    },
+    {
+      "names": [
+        "UDRE3"
+      ],
+      "variableName": "dataRegisterEmpty"
+    },
+    {
+      "names": [
+        "FE"
+      ],
+      "variableName": "frameError"
+    },
+    {
+      "names": [
+        "FE0"
+      ],
+      "variableName": "frameError"
+    },
+    {
+      "names": [
+        "FE1"
+      ],
+      "variableName": "frameError"
+    },
+    {
+      "names": [
+        "FE2"
+      ],
+      "variableName": "frameError"
+    },
+    {
+      "names": [
+        "FE3"
+      ],
+      "variableName": "frameError"
+    },
+    {
+      "names": [
+        "FERR"
+      ],
+      "variableName": "frameError"
+    },
+    {
+      "names": [
+        "DOR"
+      ],
+      "variableName": "dataOverrun"
+    },
+    {
+      "names": [
+        "DOR0"
+      ],
+      "variableName": "dataOverrun"
+    },
+    {
+      "names": [
+        "DOR1"
+      ],
+      "variableName": "dataOverrun"
+    },
+    {
+      "names": [
+        "DOR2"
+      ],
+      "variableName": "dataOverrun"
+    },
+    {
+      "names": [
+        "DOR3"
+      ],
+      "variableName": "dataOverrun"
+    },
+    {
+      "names": [
+        "UPE"
+      ],
+      "variableName": "parityError"
+    },
+    {
+      "names": [
+        "UPE0"
+      ],
+      "variableName": "parityError"
+    },
+    {
+      "names": [
+        "UPE1"
+      ],
+      "variableName": "parityError"
+    },
+    {
+      "names": [
+        "UPE2"
+      ],
+      "variableName": "parityError"
+    },
+    {
+      "names": [
+        "UPE3"
+      ],
+      "variableName": "parityError"
+    },
+    {
+      "names": [
+        "PERR"
+      ],
+      "variableName": "parityError"
+    },
+    {
+      "names": [
+        "U2X"
+      ],
+      "variableName": "asynchronousDoubleSpeedMode"
+    },
+    {
+      "names": [
+        "U2X0"
+      ],
+      "variableName": "asynchronousDoubleSpeedMode"
+    },
+    {
+      "names": [
+        "U2X1"
+      ],
+      "variableName": "asynchronousDoubleSpeedMode"
+    },
+    {
+      "names": [
+        "U2X2"
+      ],
+      "variableName": "asynchronousDoubleSpeedMode"
+    },
+    {
+      "names": [
+        "U2X3"
+      ],
+      "variableName": "asynchronousDoubleSpeedMode"
+    },
+    {
+      "names": [
+        "MPCM"
+      ],
+      "variableName": "multiProcessorCommunication"
+    },
+    {
+      "names": [
+        "MPCM0"
+      ],
+      "variableName": "multiProcessorCommunication"
+    },
+    {
+      "names": [
+        "MPCM1"
+      ],
+      "variableName": "multiProcessorCommunication"
+    },
+    {
+      "names": [
+        "MPCM2"
+      ],
+      "variableName": "multiProcessorCommunication"
+    },
+    {
+      "names": [
+        "MPCM3"
+      ],
+      "variableName": "multiProcessorCommunication"
+    },
+    {
+      "names": [
+        "RXCIE"
+      ],
+      "variableName": "rxCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "RXCIE0"
+      ],
+      "variableName": "rxCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "RXCIE1"
+      ],
+      "variableName": "rxCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "RXCIE2"
+      ],
+      "variableName": "rxCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "RXCIE3"
+      ],
+      "variableName": "rxCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "TXCIE"
+      ],
+      "variableName": "txCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "TXCIE0"
+      ],
+      "variableName": "txCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "TXCIE1"
+      ],
+      "variableName": "txCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "TXCIE2"
+      ],
+      "variableName": "txCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "TXCIE3"
+      ],
+      "variableName": "txCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "UDRIE"
+      ],
+      "variableName": "dataRegisterEmptyInterruptEnable"
+    },
+    {
+      "names": [
+        "UDRIE0"
+      ],
+      "variableName": "dataRegisterEmptyInterruptEnable"
+    },
+    {
+      "names": [
+        "UDRIE1"
+      ],
+      "variableName": "dataRegisterEmptyInterruptEnable"
+    },
+    {
+      "names": [
+        "UDRIE2"
+      ],
+      "variableName": "dataRegisterEmptyInterruptEnable"
+    },
+    {
+      "names": [
+        "UDRIE3"
+      ],
+      "variableName": "dataRegisterEmptyInterruptEnable"
+    },
+    {
+      "names": [
+        "DREIE"
+      ],
+      "variableName": "dataRegisterEmptyInterruptEnable"
+    },
+    {
+      "names": [
+        "RXEN"
+      ],
+      "variableName": "receiverEnable"
+    },
+    {
+      "names": [
+        "RXEN0"
+      ],
+      "variableName": "receiverEnable"
+    },
+    {
+      "names": [
+        "RXEN1"
+      ],
+      "variableName": "receiverEnable"
+    },
+    {
+      "names": [
+        "RXEN2"
+      ],
+      "variableName": "receiverEnable"
+    },
+    {
+      "names": [
+        "RXEN3"
+      ],
+      "variableName": "receiverEnable"
+    },
+    {
+      "names": [
+        "TXEN"
+      ],
+      "variableName": "transmitterEnable"
+    },
+    {
+      "names": [
+        "TXEN0"
+      ],
+      "variableName": "transmitterEnable"
+    },
+    {
+      "names": [
+        "TXEN1"
+      ],
+      "variableName": "transmitterEnable"
+    },
+    {
+      "names": [
+        "TXEN2"
+      ],
+      "variableName": "transmitterEnable"
+    },
+    {
+      "names": [
+        "TXEN3"
+      ],
+      "variableName": "transmitterEnable"
+    },
+    {
+      "names": [
+        "UCSZ02"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "UCSZ12"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "UCSZ22"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "UCSZ32"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "UCSZ0"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "UCSZ1"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "UCSZ3"
+      ],
+      "variableName": "numberOfDataBits"
+    },
+    {
+      "names": [
+        "RXB8"
+      ],
+      "variableName": "receiveData8thBit"
+    },
+    {
+      "names": [
+        "RXB80"
+      ],
+      "variableName": "receiveData8thBit"
+    },
+    {
+      "names": [
+        "RXB81"
+      ],
+      "variableName": "receiveData8thBit"
+    },
+    {
+      "names": [
+        "RXB82"
+      ],
+      "variableName": "receiveData8thBit"
+    },
+    {
+      "names": [
+        "RXB83"
+      ],
+      "variableName": "receiveData8thBit"
+    },
+    {
+      "names": [
+        "TXB8"
+      ],
+      "variableName": "transmitData8thBit"
+    },
+    {
+      "names": [
+        "TXB80"
+      ],
+      "variableName": "transmitData8thBit"
+    },
+    {
+      "names": [
+        "TXB81"
+      ],
+      "variableName": "transmitData8thBit"
+    },
+    {
+      "names": [
+        "TXB82"
+      ],
+      "variableName": "transmitData8thBit"
+    },
+    {
+      "names": [
+        "TXB83"
+      ],
+      "variableName": "transmitData8thBit"
+    },
+    {
+      "names": [
+        "UMSEL"
+      ],
+      "variableName": "modeSelect"
+    },
+    {
+      "names": [
+        "UMSEL0"
+      ],
+      "variableName": "modeSelect"
+    },
+    {
+      "names": [
+        "UMSEL1"
+      ],
+      "variableName": "modeSelect"
+    },
+    {
+      "names": [
+        "UMSEL2"
+      ],
+      "variableName": "modeSelect"
+    },
+    {
+      "names": [
+        "UMSEL3"
+      ],
+      "variableName": "modeSelect"
+    },
+    {
+      "names": [
+        "UPM"
+      ],
+      "variableName": "parityMode"
+    },
+    {
+      "names": [
+        "UPM0"
+      ],
+      "variableName": "parityMode"
+    },
+    {
+      "names": [
+        "UPM1"
+      ],
+      "variableName": "parityMode"
+    },
+    {
+      "names": [
+        "UPM2"
+      ],
+      "variableName": "parityMode"
+    },
+    {
+      "names": [
+        "UPM3"
+      ],
+      "variableName": "parityMode"
+    },
+    {
+      "names": [
+        "PMODE"
+      ],
+      "variableName": "parityMode"
+    },
+    {
+      "names": [
+        "USBS"
+      ],
+      "variableName": "numberOfStopBits"
+    },
+    {
+      "names": [
+        "USBS0"
+      ],
+      "variableName": "numberOfStopBits"
+    },
+    {
+      "names": [
+        "USBS1"
+      ],
+      "variableName": "numberOfStopBits"
+    },
+    {
+      "names": [
+        "USBS2"
+      ],
+      "variableName": "numberOfStopBits"
+    },
+    {
+      "names": [
+        "USBS3"
+      ],
+      "variableName": "numberOfStopBits"
+    },
+    {
+      "names": [
+        "UCPOL"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "UCPOL0"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "UCPOL1"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "UCPOL2"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "UCPOL3"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "ABEIE"
+      ],
+      "variableName": "autoBaudErrorInterruptEnable"
+    },
+    {
+      "names": [
+        "ABW"
+      ],
+      "variableName": "autoBaudWindow"
+    },
+    {
+      "names": [
+        "BDF"
+      ],
+      "variableName": "breakDetectedFlag"
+    },
+    {
+      "names": [
+        "BUFOVF"
+      ],
+      "variableName": "bufferOverflow"
+    },
+    {
+      "names": [
+        "CHSIZE"
+      ],
+      "variableName": "characterSize"
+    },
+    {
+      "names": [
+        "UCSZ"
+      ],
+      "variableName": "characterSize"
+    },
+    {
+      "names": [
+        "UCSZ2"
+      ],
+      "variableName": "characterSize"
+    },
+    {
+      "names": [
+        "CMODE"
+      ],
+      "variableName": "communicationMode"
+    },
+    {
+      "names": [
+        "CTSEN"
+      ],
+      "variableName": "ctsEnable"
+    },
+    {
+      "names": [
+        "DREIF"
+      ],
+      "variableName": "dataRegisterEmptyFlag"
+    },
+    {
+      "names": [
+        "DBGRUN"
+      ],
+      "variableName": "debugRun"
+    },
+    {
+      "names": [
+        "ISFIF"
+      ],
+      "variableName": "inconsistentSyncFieldInterruptFlag"
+    },
+    {
+      "names": [
+        "IREI"
+      ],
+      "variableName": "irDaEventInputEnable"
+    },
+    {
+      "names": [
+        "LBME"
+      ],
+      "variableName": "loopBackModeEnable"
+    },
+    {
+      "names": [
+        "ODME"
+      ],
+      "variableName": "openDrainModeEnable"
+    },
+    {
+      "names": [
+        "RXCIF"
+      ],
+      "variableName": "receiveCompleteInterruptFlag"
+    },
+    {
+      "names": [
+        "DATA8"
+      ],
+      "variableName": "receiverData"
+    },
+    {
+      "names": [
+        "RXMODE"
+      ],
+      "variableName": "receiverMode"
+    },
+    {
+      "names": [
+        "RXPL"
+      ],
+      "variableName": "receiverPulseLength"
+    },
+    {
+      "names": [
+        "RXSIE"
+      ],
+      "variableName": "receiverStartFrameInterruptEnable"
+    },
+    {
+      "names": [
+        "URSEL"
+      ],
+      "variableName": "registerSelect"
+    },
+    {
+      "names": [
+        "URSEL0"
+      ],
+      "variableName": "registerSelect"
+    },
+    {
+      "names": [
+        "URSEL1"
+      ],
+      "variableName": "registerSelect"
+    },
+    {
+      "names": [
+        "RS485"
+      ],
+      "variableName": "rsModeInternalTransmitter"
+    },
+    {
+      "names": [
+        "RTSEN"
+      ],
+      "variableName": "rtsEnable"
+    },
+    {
+      "names": [
+        "DATA"
+      ],
+      "variableName": "rxData"
+    },
+    {
+      "names": [
+        "RXS"
+      ],
+      "variableName": "rxStart"
+    },
+    {
+      "names": [
+        "UCPHA"
+      ],
+      "variableName": "spiHostModeClockPhase"
+    },
+    {
+      "names": [
+        "UDORD"
+      ],
+      "variableName": "spiHostModeDataOrder"
+    },
+    {
+      "names": [
+        "SFDE"
+      ],
+      "variableName": "startFrameDetectionEnable"
+    },
+    {
+      "names": [
+        "SFDEN"
+      ],
+      "variableName": "startFrameDetectionEnable"
+    },
+    {
+      "names": [
+        "SBMODE"
+      ],
+      "variableName": "stopBitMode"
+    },
+    {
+      "names": [
+        "TXCIF"
+      ],
+      "variableName": "transmitInterruptFlag"
+    },
+    {
+      "names": [
+        "TXPL"
+      ],
+      "variableName": "transmitPulseLength"
+    },
+    {
+      "names": [
+        "UBRR"
+      ],
+      "variableName": "usartBaudRate"
+    },
+    {
+      "names": [
+        "UBRR0"
+      ],
+      "variableName": "usartBaudRate"
+    },
+    {
+      "names": [
+        "UBRR1"
+      ],
+      "variableName": "usartBaudRate"
+    },
+    {
+      "names": [
+        "UDR"
+      ],
+      "variableName": "usartIoData"
+    },
+    {
+      "names": [
+        "UDR0"
+      ],
+      "variableName": "usartIoData"
+    },
+    {
+      "names": [
+        "UDR1"
+      ],
+      "variableName": "usartIoData"
+    },
+    {
+      "names": [
+        "U0MAP"
+      ],
+      "variableName": "usartPinMapping"
+    },
+    {
+      "names": [
+        "RXS0"
+      ],
+      "variableName": "usartRxStartFlag"
+    },
+    {
+      "names": [
+        "RXS1"
+      ],
+      "variableName": "usartRxStartFlag"
+    },
+    {
+      "names": [
+        "SFDE0"
+      ],
+      "variableName": "usartRxStartFrameDetectionEnable"
+    },
+    {
+      "names": [
+        "SFDE1"
+      ],
+      "variableName": "usartRxStartFrameDetectionEnable"
+    },
+    {
+      "names": [
+        "RXSIE0"
+      ],
+      "variableName": "usartRxStartInterruptEnable"
+    },
+    {
+      "names": [
+        "RXSIE1"
+      ],
+      "variableName": "usartRxStartInterruptEnable"
+    },
+    {
+      "names": [
+        "WFB"
+      ],
+      "variableName": "waitForBreak"
+    },
+    {
+      "names": [
+        "RXSIF"
+      ],
+      "variableName": "receiverStartFrameInterruptFlag"
+    },
+    {
+      "names": [
+        "REFS"
+      ],
+      "variableName": "reference"
+    },
+    {
+      "names": [
+        "ADLAR"
+      ],
+      "variableName": "leftAdjust"
+    },
+    {
+      "names": [
+        "LEFTADJ"
+      ],
+      "variableName": "leftAdjust"
+    },
+    {
+      "names": [
+        "MUX"
+      ],
+      "variableName": "channel"
+    },
+    {
+      "names": [
+        "MUX5"
+      ],
+      "variableName": "channel"
+    },
+    {
+      "names": [
+        "VADMUX"
+      ],
+      "variableName": "channel"
+    },
+    {
+      "names": [
+        "ADEN"
+      ],
+      "variableName": "enabled"
+    },
+    {
+      "names": [
+        "ADC0EN"
+      ],
+      "variableName": "enabled"
+    },
+    {
+      "names": [
+        "ENABLE"
+      ],
+      "variableName": "enabled"
+    },
+    {
+      "names": [
+        "ADSC"
+      ],
+      "variableName": "converting"
+    },
+    {
+      "names": [
+        "ADATE"
+      ],
+      "variableName": "autoTriggerEnabled"
+    },
+    {
+      "names": [
+        "ADIF"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "ADIE"
+      ],
+      "variableName": "interruptEnabled"
+    },
+    {
+      "names": [
+        "ADPS"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "ACME"
+      ],
+      "variableName": "multiplexerEnabled"
+    },
+    {
+      "names": [
+        "ADC5D"
+      ],
+      "variableName": "digitalInput5Disabled"
+    },
+    {
+      "names": [
+        "ADC4D"
+      ],
+      "variableName": "digitalInput4Disabled"
+    },
+    {
+      "names": [
+        "ADC3D"
+      ],
+      "variableName": "digitalInput3Disabled"
+    },
+    {
+      "names": [
+        "ADC2D"
+      ],
+      "variableName": "digitalInput2Disabled"
+    },
+    {
+      "names": [
+        "ADC1D"
+      ],
+      "variableName": "digitalInput1Disabled"
+    },
+    {
+      "names": [
+        "ADC0D"
+      ],
+      "variableName": "digitalInput0Disabled"
+    },
+    {
+      "names": [
+        "ADTS"
+      ],
+      "variableName": "autoTriggerSource"
+    },
+    {
+      "names": [
+        "PSRASY"
+      ],
+      "variableName": "prescalerReset"
+    },
+    {
+      "names": [
+        "PSR"
+      ],
+      "variableName": "prescalerReset"
+    },
+    {
+      "names": [
+        "ADADES"
+      ],
+      "variableName": "accumulatedDecimationRatioSelect"
+    },
+    {
+      "names": [
+        "SAMPNUM"
+      ],
+      "variableName": "accumulationSamples"
+    },
+    {
+      "names": [
+        "ACMP1MD"
+      ],
+      "variableName": "analogComparatorMultiplexerInput1Disabled"
+    },
+    {
+      "names": [
+        "ACMP0D"
+      ],
+      "variableName": "analogComparatorPinDigitalInput0Disabled"
+    },
+    {
+      "names": [
+        "ADTS0"
+      ],
+      "variableName": "autoTriggerSourceSelection"
+    },
+    {
+      "names": [
+        "ADTS1"
+      ],
+      "variableName": "autoTriggerSourceSelection"
+    },
+    {
+      "names": [
+        "ADTS2"
+      ],
+      "variableName": "autoTriggerSourceSelection"
+    },
+    {
+      "names": [
+        "ADTS3"
+      ],
+      "variableName": "autoTriggerSourceSelection"
+    },
+    {
+      "names": [
+        "ADCBUSY"
+      ],
+      "variableName": "busy"
+    },
+    {
+      "names": [
+        "ADC"
+      ],
+      "variableName": "dataBits"
+    },
+    {
+      "names": [
+        "ADC6D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC7D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC8D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC9D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC10D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC16D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC17D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC18D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC19D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC20D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC21D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC22D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC23D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC24D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC25D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC26D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "ADC27D"
+      ],
+      "variableName": "digitalInputDisable"
+    },
+    {
+      "names": [
+        "FREERUN"
+      ],
+      "variableName": "freerunMode"
+    },
+    {
+      "names": [
+        "ADFR"
+      ],
+      "variableName": "freerunMode"
+    },
+    {
+      "names": [
+        "ADHSM"
+      ],
+      "variableName": "highSpeedMode"
+    },
+    {
+      "names": [
+        "LOWLAT"
+      ],
+      "variableName": "lowLatencyMode"
+    },
+    {
+      "names": [
+        "ADNCDIS"
+      ],
+      "variableName": "noiseCancelerDisabled"
+    },
+    {
+      "names": [
+        "ADCPGASAMPDUR"
+      ],
+      "variableName": "pgaSampleDuration"
+    },
+    {
+      "names": [
+        "ADPSEL"
+      ],
+      "variableName": "polaritySelect"
+    },
+    {
+      "names": [
+        "RESSEL"
+      ],
+      "variableName": "resolution"
+    },
+    {
+      "names": [
+        "ADSSEN"
+      ],
+      "variableName": "singleShotEnableOnPscSynchronizationSignals"
+    },
+    {
+      "names": [
+        "ADASCR"
+      ],
+      "variableName": "startConversion"
+    },
+    {
+      "names": [
+        "ADSUT"
+      ],
+      "variableName": "startUpTime"
+    },
+    {
+      "names": [
+        "ADTHT"
+      ],
+      "variableName": "trackAndHoldTime"
+    },
+    {
+      "names": [
+        "AIN0D"
+      ],
+      "variableName": "ainDigitalInputDisable"
+    },
+    {
+      "names": [
+        "AIN1D"
+      ],
+      "variableName": "ainDigitalInputDisable"
+    },
+    {
+      "names": [
+        "AMP0GS"
+      ],
+      "variableName": "amplifierGainSelectionExtension"
+    },
+    {
+      "names": [
+        "AMP0TS"
+      ],
+      "variableName": "amplifierClockSourceSelection"
+    },
+    {
+      "names": [
+        "AMP1TS"
+      ],
+      "variableName": "amplifierClockSourceSelection"
+    },
+    {
+      "names": [
+        "AMP2TS"
+      ],
+      "variableName": "amplifierClockSourceSelection"
+    },
+    {
+      "names": [
+        "AMPCMP0"
+      ],
+      "variableName": "amplifierComparatorConnection"
+    },
+    {
+      "names": [
+        "AMPCMP1"
+      ],
+      "variableName": "amplifierComparatorConnection"
+    },
+    {
+      "names": [
+        "AMPCMP2"
+      ],
+      "variableName": "amplifierComparatorConnection"
+    },
+    {
+      "names": [
+        "AMP0EN"
+      ],
+      "variableName": "amplifierEnable"
+    },
+    {
+      "names": [
+        "AMP1EN"
+      ],
+      "variableName": "amplifierEnable"
+    },
+    {
+      "names": [
+        "AMP2EN"
+      ],
+      "variableName": "amplifierEnable"
+    },
+    {
+      "names": [
+        "AMP0G"
+      ],
+      "variableName": "amplifierGainSelection"
+    },
+    {
+      "names": [
+        "AMP1G"
+      ],
+      "variableName": "amplifierGainSelection"
+    },
+    {
+      "names": [
+        "AMP2G"
+      ],
+      "variableName": "amplifierGainSelection"
+    },
+    {
+      "names": [
+        "AMP0IS"
+      ],
+      "variableName": "amplifierInputShunt"
+    },
+    {
+      "names": [
+        "AMP1IS"
+      ],
+      "variableName": "amplifierInputShunt"
+    },
+    {
+      "names": [
+        "AMP2IS"
+      ],
+      "variableName": "amplifierInputShunt"
+    },
+    {
+      "names": [
+        "AMP0ND"
+      ],
+      "variableName": "ampNPinDigitalInputDisable"
+    },
+    {
+      "names": [
+        "AMP0PD"
+      ],
+      "variableName": "ampPPinDigitalInputDisable"
+    },
+    {
+      "names": [
+        "AMP2PD"
+      ],
+      "variableName": "ampPPinDigitalInputDisable"
+    },
+    {
+      "names": [
+        "AMP0POSD"
+      ],
+      "variableName": "ampPPinDigitalInputDisable"
+    },
+    {
+      "names": [
+        "ACCH"
+      ],
+      "variableName": "analogChannelChange"
+    },
+    {
+      "names": [
+        "MUXPOS"
+      ],
+      "variableName": "positiveMultiplexerInput"
+    },
+    {
+      "names": [
+        "MUXNEG"
+      ],
+      "variableName": "negativeMultiplexerInput"
+    },
+    {
+      "names": [
+        "AREFEN"
+      ],
+      "variableName": "analogReferencePinEnabled"
+    },
+    {
+      "names": [
+        "AREFD"
+      ],
+      "variableName": "analogReferenceDigitalInputDisabled"
+    },
+    {
+      "names": [
+        "ASDV"
+      ],
+      "variableName": "automaticSamplingDelayVariation"
+    },
+    {
+      "names": [
+        "AVDDOK"
+      ],
+      "variableName": "avddSupplyVoltageOk"
+    },
+    {
+      "names": [
+        "BIN"
+      ],
+      "variableName": "bipolarInputMode"
+    },
+    {
+      "names": [
+        "BVRON"
+      ],
+      "variableName": "boostRegulatorStatus"
+    },
+    {
+      "names": [
+        "CADACRB"
+      ],
+      "variableName": "cadacDataReadOutBusy"
+    },
+    {
+      "names": [
+        "CADACIE"
+      ],
+      "variableName": "accumulatedCurrentInterruptEnable"
+    },
+    {
+      "names": [
+        "CADACIF"
+      ],
+      "variableName": "accumulatedCurrentInterruptFlag"
+    },
+    {
+      "names": [
+        "ADCMS"
+      ],
+      "variableName": "chopperModeSelect"
+    },
+    {
+      "names": [
+        "CADDSEL"
+      ],
+      "variableName": "diagnosticsChannelSelect"
+    },
+    {
+      "names": [
+        "CADEN"
+      ],
+      "variableName": "cadcEnable"
+    },
+    {
+      "names": [
+        "CADG"
+      ],
+      "variableName": "cadcGain"
+    },
+    {
+      "names": [
+        "CADICPS"
+      ],
+      "variableName": "instantaneousConversionPolarityStatus"
+    },
+    {
+      "names": [
+        "CADICIE"
+      ],
+      "variableName": "instantaneousCurrentInterruptEnable"
+    },
+    {
+      "names": [
+        "CADICIF"
+      ],
+      "variableName": "instantaneousCurrentInterruptFlag"
+    },
+    {
+      "names": [
+        "CADPDM"
+      ],
+      "variableName": "pinDiagnosticsMode"
+    },
+    {
+      "names": [
+        "CADRCM"
+      ],
+      "variableName": "regularCurrentComparatorMode"
+    },
+    {
+      "names": [
+        "CADRCT"
+      ],
+      "variableName": "regularCurrentCountThreshold"
+    },
+    {
+      "names": [
+        "CADRCIE"
+      ],
+      "variableName": "regulatorCurrentInterruptEnable"
+    },
+    {
+      "names": [
+        "CADRCIF"
+      ],
+      "variableName": "regulatorCurrentInterruptFlag"
+    },
+    {
+      "names": [
+        "CADICRB"
+      ],
+      "variableName": "cadicDataReadOutBusy"
+    },
+    {
+      "names": [
+        "PRESC"
+      ],
+      "variableName": "clockPrescaler"
+    },
+    {
+      "names": [
+        "ISRCEN"
+      ],
+      "variableName": "currentSourceEnable"
+    },
+    {
+      "names": [
+        "DIFF"
+      ],
+      "variableName": "differentialMode"
+    },
+    {
+      "names": [
+        "DUTYCYC"
+      ],
+      "variableName": "dutyCycle"
+    },
+    {
+      "names": [
+        "GPIOEN"
+      ],
+      "variableName": "enableGpioFunctionOfPe"
+    },
+    {
+      "names": [
+        "GAIN"
+      ],
+      "variableName": "gain"
+    },
+    {
+      "names": [
+        "GSEL"
+      ],
+      "variableName": "gainSelect"
+    },
+    {
+      "names": [
+        "INITDLY"
+      ],
+      "variableName": "initialDelaySelection"
+    },
+    {
+      "names": [
+        "IPR"
+      ],
+      "variableName": "inputPolarityMode"
+    },
+    {
+      "names": [
+        "ADIDES"
+      ],
+      "variableName": "instantaneousDecimationRatioSelect"
+    },
+    {
+      "names": [
+        "XREFEN"
+      ],
+      "variableName": "internalVoltageReferenceOutputEnable"
+    },
+    {
+      "names": [
+        "MODE"
+      ],
+      "variableName": "mode"
+    },
+    {
+      "names": [
+        "PGABIASSEL"
+      ],
+      "variableName": "pgaBiasSelect"
+    },
+    {
+      "names": [
+        "PGAEN"
+      ],
+      "variableName": "pgaEnable"
+    },
+    {
+      "names": [
+        "REFEN"
+      ],
+      "variableName": "analogReferencePinEnable"
+    },
+    {
+      "names": [
+        "REFS0"
+      ],
+      "variableName": "referenceSelection"
+    },
+    {
+      "names": [
+        "REFS2"
+      ],
+      "variableName": "referenceSelection"
+    },
+    {
+      "names": [
+        "REFSEL"
+      ],
+      "variableName": "referenceSelection"
+    },
+    {
+      "names": [
+        "TIMEBASE"
+      ],
+      "variableName": "referenceSelection"
+    },
+    {
+      "names": [
+        "REFOK"
+      ],
+      "variableName": "referenceVoltageOk"
+    },
+    {
+      "names": [
+        "ADC11D"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "ADC12D"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "ADC13D"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "ADC14D"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "ADC15D"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "Res0"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "Res"
+      ],
+      "variableName": "reserved"
+    },
+    {
+      "names": [
+        "RESOVR"
+      ],
+      "variableName": "resultOverwrittenInterruptEnable"
+    },
+    {
+      "names": [
+        "RESRDY"
+      ],
+      "variableName": "resultReadyInterruptEnable"
+    },
+    {
+      "names": [
+        "RUNSTBY"
+      ],
+      "variableName": "runStandbyMode"
+    },
+    {
+      "names": [
+        "RUNSTDBY"
+      ],
+      "variableName": "runStandbyMode"
+    },
+    {
+      "names": [
+        "SAMPCAP"
+      ],
+      "variableName": "sampleCapacitanceSelection"
+    },
+    {
+      "names": [
+        "SAMPLEN"
+      ],
+      "variableName": "sampleLength"
+    },
+    {
+      "names": [
+        "SAMPOVR"
+      ],
+      "variableName": "sampleOverwrittenInterruptEnable"
+    },
+    {
+      "names": [
+        "SAMPRDY"
+      ],
+      "variableName": "sampleReadyInterruptEnable"
+    },
+    {
+      "names": [
+        "CKSEL"
+      ],
+      "variableName": "samplingClockSelect"
+    },
+    {
+      "names": [
+        "SAMPDLY"
+      ],
+      "variableName": "samplingDelaySelection"
+    },
+    {
+      "names": [
+        "SAMPDUR"
+      ],
+      "variableName": "samplingTime"
+    },
+    {
+      "names": [
+        "START"
+      ],
+      "variableName": "startCommand"
+    },
+    {
+      "names": [
+        "STCONV"
+      ],
+      "variableName": "startConversionOperation"
+    },
+    {
+      "names": [
+        "STARTEI"
+      ],
+      "variableName": "startEventInputEnable"
+    },
+    {
+      "names": [
+        "SBSY"
+      ],
+      "variableName": "synchronizationBusy"
+    },
+    {
+      "names": [
+        "SCMD"
+      ],
+      "variableName": "synchronizationCommand"
+    },
+    {
+      "names": [
+        "TEMP"
+      ],
+      "variableName": "temporary"
+    },
+    {
+      "names": [
+        "TRIGOVR"
+      ],
+      "variableName": "triggerOverrunInterruptEnable"
+    },
+    {
+      "names": [
+        "VADACRB"
+      ],
+      "variableName": "vadacDataReadOutBusy"
+    },
+    {
+      "names": [
+        "VADACIE"
+      ],
+      "variableName": "vAccumulatedVoltageInterruptEnable"
+    },
+    {
+      "names": [
+        "VADACIF"
+      ],
+      "variableName": "vAccumulatedVoltageInterruptFlag"
+    },
+    {
+      "names": [
+        "VADCCIE"
+      ],
+      "variableName": "vConversionCompleteInterruptEnable"
+    },
+    {
+      "names": [
+        "VADCCIF"
+      ],
+      "variableName": "vConversionCompleteInterruptFlag"
+    },
+    {
+      "names": [
+        "VADC"
+      ],
+      "variableName": "vData"
+    },
+    {
+      "names": [
+        "VADEN"
+      ],
+      "variableName": "vEnable"
+    },
+    {
+      "names": [
+        "VADICPS"
+      ],
+      "variableName": "vInstantaneousConversionPolarityStatus"
+    },
+    {
+      "names": [
+        "VADPDM"
+      ],
+      "variableName": "vPinDiagnosticsMode"
+    },
+    {
+      "names": [
+        "VADREFS"
+      ],
+      "variableName": "vReferenceSelect"
+    },
+    {
+      "names": [
+        "VADSC"
+      ],
+      "variableName": "vStartConversion"
+    },
+    {
+      "names": [
+        "VADICRB"
+      ],
+      "variableName": "vadicDataReadOutBusy"
+    },
+    {
+      "names": [
+        "VADICIE"
+      ],
+      "variableName": "vadicInstantaneousVoltageInterruptEnable"
+    },
+    {
+      "names": [
+        "VADICIF"
+      ],
+      "variableName": "vadicInstantaneousVoltageInterruptFlag"
+    },
+    {
+      "names": [
+        "VDEN"
+      ],
+      "variableName": "vadicEnabled"
+    },
+    {
+      "names": [
+        "VIA"
+      ],
+      "variableName": "via"
+    },
+    {
+      "names": [
+        "WCMP"
+      ],
+      "variableName": "windowComparatorInterruptEnable"
+    },
+    {
+      "names": [
+        "WINCM"
+      ],
+      "variableName": "windowComparatorMode"
+    },
+    {
+      "names": [
+        "WINSRC"
+      ],
+      "variableName": "windowModeSource"
+    },
+    {
+      "names": [
+        "VDPD"
+      ],
+      "variableName": "voltageDividerPowerDown"
+    },
+    {
+      "names": [
+        "SPIE"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "SPIE0"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "SPIE1"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "IE"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "SPE"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "names": [
+        "SPE0"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "names": [
+        "SPE1"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "names": [
+        "DORD"
+      ],
+      "variableName": "dataOrder"
+    },
+    {
+      "names": [
+        "DORD0"
+      ],
+      "variableName": "dataOrder"
+    },
+    {
+      "names": [
+        "DORD1"
+      ],
+      "variableName": "dataOrder"
+    },
+    {
+      "names": [
+        "UDORD0"
+      ],
+      "variableName": "dataOrder"
+    },
+    {
+      "names": [
+        "UDORD1"
+      ],
+      "variableName": "dataOrder"
+    },
+    {
+      "names": [
+        "MSTR"
+      ],
+      "variableName": "masterSlaveSelect"
+    },
+    {
+      "names": [
+        "MSTR0"
+      ],
+      "variableName": "masterSlaveSelect"
+    },
+    {
+      "names": [
+        "MSTR1"
+      ],
+      "variableName": "masterSlaveSelect"
+    },
+    {
+      "names": [
+        "MASTER"
+      ],
+      "variableName": "masterSlaveSelect"
+    },
+    {
+      "names": [
+        "CPOL"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "CPOL0"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "CPOL1"
+      ],
+      "variableName": "clockPolarity"
+    },
+    {
+      "names": [
+        "CPHA"
+      ],
+      "variableName": "clockPhase"
+    },
+    {
+      "names": [
+        "CPHA0"
+      ],
+      "variableName": "clockPhase"
+    },
+    {
+      "names": [
+        "CPHA1"
+      ],
+      "variableName": "clockPhase"
+    },
+    {
+      "names": [
+        "UCPHA0"
+      ],
+      "variableName": "clockPhase"
+    },
+    {
+      "names": [
+        "UCPHA1"
+      ],
+      "variableName": "clockPhase"
+    },
+    {
+      "names": [
+        "SPIF"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "SPIF0"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "SPIF1"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "IF"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "WCOL"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "WCOL0"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "WCOL1"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "WRCOL"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "SPI2X"
+      ],
+      "variableName": "doubleSPISpeedBit"
+    },
+    {
+      "names": [
+        "SPI2X0"
+      ],
+      "variableName": "doubleSPISpeedBit"
+    },
+    {
+      "names": [
+        "SPI2X1"
+      ],
+      "variableName": "doubleSPISpeedBit"
+    },
+    {
+      "names": [
+        "CLK2X"
+      ],
+      "variableName": "doubleSPISpeedBit"
+    },
+    {
+      "names": [
+        "SPR"
+      ],
+      "variableName": "clockRateSelectBits"
+    },
+    {
+      "names": [
+        "SPR0"
+      ],
+      "variableName": "clockRateSelectBits"
+    },
+    {
+      "names": [
+        "SPR1"
+      ],
+      "variableName": "clockRateSelectBits"
+    },
+    {
+      "names": [
+        "SPR00"
+      ],
+      "variableName": "clockRateSelectBits"
+    },
+    {
+      "names": [
+        "SPR10"
+      ],
+      "variableName": "clockRateSelectBits"
+    },
+    {
+      "names": [
+        "SPR01"
+      ],
+      "variableName": "clockRateSelectBits"
+    },
+    {
+      "names": [
+        "SPDR"
+      ],
+      "variableName": "dataBits"
+    },
+    {
+      "names": [
+        "SPDR0"
+      ],
+      "variableName": "dataBits"
+    },
+    {
+      "names": [
+        "SPDR1"
+      ],
+      "variableName": "dataBits"
+    },
+    {
+      "names": [
+        "SPD"
+      ],
+      "variableName": "dataBits"
+    },
+    {
+      "names": [
+        "BUFEN"
+      ],
+      "variableName": "bufferModeEnable"
+    },
+    {
+      "names": [
+        "BUFWR"
+      ],
+      "variableName": "bufferWriteMode"
+    },
+    {
+      "names": [
+        "SSD"
+      ],
+      "variableName": "clientSelectDisable"
+    },
+    {
+      "names": [
+        "SSIE"
+      ],
+      "variableName": "clientSelectTriggerInterruptEnable"
+    },
+    {
+      "names": [
+        "SSIF"
+      ],
+      "variableName": "clientSelectTriggerInterruptFlag"
+    },
+    {
+      "names": [
+        "SPIMAP"
+      ],
+      "variableName": "spiPinMapping"
+    },
+    {
+      "names": [
+        "BLBSET"
+      ],
+      "variableName": "bootLockBitSet"
+    },
+    {
+      "names": [
+        "BODS"
+      ],
+      "variableName": "bodSleep"
+    },
+    {
+      "names": [
+        "BODSE"
+      ],
+      "variableName": "bodSleepEnable"
+    },
+    {
+      "names": [
+        "BORF"
+      ],
+      "variableName": "brownOutResetFlag"
+    },
+    {
+      "names": [
+        "C"
+      ],
+      "variableName": "carryFlag"
+    },
+    {
+      "names": [
+        "CLKPCE"
+      ],
+      "variableName": "clockPrescalerChangeEnable"
+    },
+    {
+      "names": [
+        "CLKPS"
+      ],
+      "variableName": "clockPrescalerSelectBits"
+    },
+    {
+      "names": [
+        "EXTRF"
+      ],
+      "variableName": "externalResetFlag"
+    },
+    {
+      "names": [
+        "H"
+      ],
+      "variableName": "halfCarryFlag"
+    },
+    {
+      "names": [
+        "I"
+      ],
+      "variableName": "globalInterruptEnable"
+    },
+    {
+      "names": [
+        "IVCE"
+      ],
+      "variableName": "interruptVectorChangeEnable"
+    },
+    {
+      "names": [
+        "IVSEL"
+      ],
+      "variableName": "interruptVectorSelect"
+    },
+    {
+      "names": [
+        "N"
+      ],
+      "variableName": "negativeFlag"
+    },
+    {
+      "names": [
+        "OSCCAL"
+      ],
+      "variableName": "oscillatorCalibration"
+    },
+    {
+      "names": [
+        "PGERS"
+      ],
+      "variableName": "pageErase"
+    },
+    {
+      "names": [
+        "PGWRT"
+      ],
+      "variableName": "pageWrite"
+    },
+    {
+      "names": [
+        "PORF"
+      ],
+      "variableName": "powerOnResetFlag"
+    },
+    {
+      "names": [
+        "PRADC"
+      ],
+      "variableName": "powerReductionAnalogToDigitalConverter"
+    },
+    {
+      "names": [
+        "PRSPI"
+      ],
+      "variableName": "powerReductionSerialPeripheralInterface"
+    },
+    {
+      "names": [
+        "PRTIM0"
+      ],
+      "variableName": "powerReductionTimerCounter0"
+    },
+    {
+      "names": [
+        "PRTIM1"
+      ],
+      "variableName": "powerReductionTimerCounter1"
+    },
+    {
+      "names": [
+        "PRTIM2"
+      ],
+      "variableName": "powerReductionTimerCounter2"
+    },
+    {
+      "names": [
+        "PRTWI"
+      ],
+      "variableName": "powerReductionTwoWireInterface"
+    },
+    {
+      "names": [
+        "PRUSART0"
+      ],
+      "variableName": "powerReductionUSART0"
+    },
+    {
+      "names": [
+        "PUD"
+      ],
+      "variableName": "pullUpDisable"
+    },
+    {
+      "names": [
+        "RWWSB"
+      ],
+      "variableName": "readWhileWriteSectionBusy"
+    },
+    {
+      "names": [
+        "RWWSRE"
+      ],
+      "variableName": "readWhileWriteSectionReadEnable"
+    },
+    {
+      "names": [
+        "S"
+      ],
+      "variableName": "signBit"
+    },
+    {
+      "names": [
+        "SE"
+      ],
+      "variableName": "sleepEnable"
+    },
+    {
+      "names": [
+        "SIGRD"
+      ],
+      "variableName": "signatureRowRead"
+    },
+    {
+      "names": [
+        "SM"
+      ],
+      "variableName": "sleepModeSelectBits"
+    },
+    {
+      "names": [
+        "SPMEN"
+      ],
+      "variableName": "storeProgramMemory"
+    },
+    {
+      "names": [
+        "SPMIE"
+      ],
+      "variableName": "storeProgramMemoryInterruptEnable"
+    },
+    {
+      "names": [
+        "T"
+      ],
+      "variableName": "bitCopyStorage"
+    },
+    {
+      "names": [
+        "V"
+      ],
+      "variableName": "twosComplementOverflowFlag"
+    },
+    {
+      "names": [
+        "WDRF"
+      ],
+      "variableName": "watchdogResetFlag"
+    },
+    {
+      "names": [
+        "Z"
+      ],
+      "variableName": "zeroFlag"
+    },
+    {
+      "names": [
+        "TWINT"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "TWINT0"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "TWINT1"
+      ],
+      "variableName": "interruptFlag"
+    },
+    {
+      "names": [
+        "TWEA"
+      ],
+      "variableName": "enableAcknowledge"
+    },
+    {
+      "names": [
+        "TWEA0"
+      ],
+      "variableName": "enableAcknowledge"
+    },
+    {
+      "names": [
+        "TWEA1"
+      ],
+      "variableName": "enableAcknowledge"
+    },
+    {
+      "names": [
+        "TWSTA"
+      ],
+      "variableName": "startCondition"
+    },
+    {
+      "names": [
+        "TWSTA0"
+      ],
+      "variableName": "startCondition"
+    },
+    {
+      "names": [
+        "TWSTA1"
+      ],
+      "variableName": "startCondition"
+    },
+    {
+      "names": [
+        "TWSTO"
+      ],
+      "variableName": "stopCondition"
+    },
+    {
+      "names": [
+        "TWSTO0"
+      ],
+      "variableName": "stopCondition"
+    },
+    {
+      "names": [
+        "TWSTO1"
+      ],
+      "variableName": "stopCondition"
+    },
+    {
+      "names": [
+        "TWWC"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "TWWC0"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "TWWC1"
+      ],
+      "variableName": "writeCollisionFlag"
+    },
+    {
+      "names": [
+        "TWEN"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "names": [
+        "TWEN0"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "names": [
+        "TWEN1"
+      ],
+      "variableName": "enable"
+    },
+    {
+      "names": [
+        "TWIE"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "TWIE0"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "TWIE1"
+      ],
+      "variableName": "interruptEnable"
+    },
+    {
+      "names": [
+        "TWS"
+      ],
+      "variableName": "status"
+    },
+    {
+      "names": [
+        "TWS0"
+      ],
+      "variableName": "status"
+    },
+    {
+      "names": [
+        "TWS1"
+      ],
+      "variableName": "status"
+    },
+    {
+      "names": [
+        "TWPS"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "TWPS0"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "TWPS1"
+      ],
+      "variableName": "prescaler"
+    },
+    {
+      "names": [
+        "TWA"
+      ],
+      "variableName": "slaveAddress"
+    },
+    {
+      "names": [
+        "TWA0"
+      ],
+      "variableName": "slaveAddress"
+    },
+    {
+      "names": [
+        "TWA1"
+      ],
+      "variableName": "slaveAddress"
+    },
+    {
+      "names": [
+        "TWGCE"
+      ],
+      "variableName": "generalCallRecognitionEnable"
+    },
+    {
+      "names": [
+        "TWGCE0"
+      ],
+      "variableName": "generalCallRecognitionEnable"
+    },
+    {
+      "names": [
+        "TWGCE1"
+      ],
+      "variableName": "generalCallRecognitionEnable"
+    },
+    {
+      "names": [
+        "TWAM"
+      ],
+      "variableName": "slaveAddressMask"
+    },
+    {
+      "names": [
+        "TWAM0"
+      ],
+      "variableName": "slaveAddressMask"
+    },
+    {
+      "names": [
+        "TWAM1"
+      ],
+      "variableName": "slaveAddressMask"
+    },
+    {
+      "names": [
+        "ACKACT"
+      ],
+      "variableName": "acknowledgeAction"
+    },
+    {
+      "names": [
+        "ADDREN"
+      ],
+      "variableName": "addressEnable"
+    },
+    {
+      "names": [
+        "ADDRMASK"
+      ],
+      "variableName": "addressMask"
+    },
+    {
+      "names": [
+        "AP"
+      ],
+      "variableName": "clientAddressOrStop"
+    },
+    {
+      "names": [
+        "APIEN"
+      ],
+      "variableName": "addressStopInterruptEnable"
+    },
+    {
+      "names": [
+        "APIF"
+      ],
+      "variableName": "addressStopInterruptFlag"
+    },
+    {
+      "names": [
+        "ARBLOST"
+      ],
+      "variableName": "arbitrationLost"
+    },
+    {
+      "names": [
+        "BUSERR"
+      ],
+      "variableName": "busError"
+    },
+    {
+      "names": [
+        "BUSSTATE"
+      ],
+      "variableName": "busState"
+    },
+    {
+      "names": [
+        "CLKHOLD"
+      ],
+      "variableName": "clockHold"
+    },
+    {
+      "names": [
+        "COLL"
+      ],
+      "variableName": "collision"
+    },
+    {
+      "names": [
+        "DIEN"
+      ],
+      "variableName": "dataInterruptEnable"
+    },
+    {
+      "names": [
+        "DIF"
+      ],
+      "variableName": "dataInterruptFlag"
+    },
+    {
+      "names": [
+        "DIR"
+      ],
+      "variableName": "readWriteDirection"
+    },
+    {
+      "names": [
+        "FLUSH"
+      ],
+      "variableName": "flush"
+    },
+    {
+      "names": [
+        "FMPEN"
+      ],
+      "variableName": "fmPlusEnable"
+    },
+    {
+      "names": [
+        "MCMD"
+      ],
+      "variableName": "command"
+    },
+    {
+      "names": [
+        "PIEN"
+      ],
+      "variableName": "stopInterruptEnable"
+    },
+    {
+      "names": [
+        "PMEN"
+      ],
+      "variableName": "promiscuousModeEnable"
+    },
+    {
+      "names": [
+        "QCEN"
+      ],
+      "variableName": "quickCommandEnable"
+    },
+    {
+      "names": [
+        "RIEN"
+      ],
+      "variableName": "readInterruptEnable"
+    },
+    {
+      "names": [
+        "RIF"
+      ],
+      "variableName": "readInterruptFlag"
+    },
+    {
+      "names": [
+        "RXACK"
+      ],
+      "variableName": "receivedAcknowledge"
+    },
+    {
+      "names": [
+        "SDAHOLD"
+      ],
+      "variableName": "sdaHoldTime"
+    },
+    {
+      "names": [
+        "SDASETUP"
+      ],
+      "variableName": "sdaSetupTime"
+    },
+    {
+      "names": [
+        "SMEN"
+      ],
+      "variableName": "smartModeEnable"
+    },
+    {
+      "names": [
+        "TIMEOUT"
+      ],
+      "variableName": "inactiveBusTimeout"
+    },
+    {
+      "names": [
+        "TWAA"
+      ],
+      "variableName": "TWIAcknowledgeAction"
+    },
+    {
+      "names": [
+        "TWAE"
+      ],
+      "variableName": "TWIAddressEnable"
+    },
+    {
+      "names": [
+        "TWAS"
+      ],
+      "variableName": "TWIAddressOrStop"
+    },
+    {
+      "names": [
+        "TWASIE"
+      ],
+      "variableName": "TWIAddressStopInterruptEnable"
+    },
+    {
+      "names": [
+        "TWASIF"
+      ],
+      "variableName": "TWIAddressStopInterruptFlag"
+    },
+    {
+      "names": [
+        "TWBCIE"
+      ],
+      "variableName": "TWIBusConnectDisconnectInterruptEnable"
+    },
+    {
+      "names": [
+        "TWBCIF"
+      ],
+      "variableName": "TWIBusConnectDisconnectInterruptFlag"
+    },
+    {
+      "names": [
+        "TWBCIP"
+      ],
+      "variableName": "TWIBusConnectDisconnectInterruptPolarity"
+    },
+    {
+      "names": [
+        "TWBDT"
+      ],
+      "variableName": "TWIBusDisconnectTimeOutPeriod"
+    },
+    {
+      "names": [
+        "TWBE"
+      ],
+      "variableName": "TWIBusError"
+    },
+    {
+      "names": [
+        "TWBR"
+      ],
+      "variableName": "TWIBitRateBits"
+    },
+    {
+      "names": [
+        "TWC"
+      ],
+      "variableName": "TWICollision"
+    },
+    {
+      "names": [
+        "TWCH"
+      ],
+      "variableName": "TWIClockHold"
+    },
+    {
+      "names": [
+        "TWCMD"
+      ],
+      "variableName": "TWICommand"
+    },
+    {
+      "names": [
+        "TWD"
+      ],
+      "variableName": "TWIDataBits"
+    },
+    {
+      "names": [
+        "TWDR"
+      ],
+      "variableName": "TWIDataBits"
+    },
+    {
+      "names": [
+        "TWDIE"
+      ],
+      "variableName": "TWIDataInterruptEnable"
+    },
+    {
+      "names": [
+        "TWDIF"
+      ],
+      "variableName": "TWIDataInterruptFlag"
+    },
+    {
+      "names": [
+        "TWDIR"
+      ],
+      "variableName": "TWIReadWriteDirection"
+    },
+    {
+      "names": [
+        "TWHNM"
+      ],
+      "variableName": "TWIHighNoiseMode"
+    },
+    {
+      "names": [
+        "TWHS"
+      ],
+      "variableName": "TWIHighSpeed"
+    },
+    {
+      "names": [
+        "TWPME"
+      ],
+      "variableName": "TWIPromiscuousModeEnable"
+    },
+    {
+      "names": [
+        "TWRA"
+      ],
+      "variableName": "TWIReceiveAcknowledge"
+    },
+    {
+      "names": [
+        "TWSA"
+      ],
+      "variableName": "TWISlaveAddressBits"
+    },
+    {
+      "names": [
+        "TWSAM"
+      ],
+      "variableName": "TWIAddressMaskBits"
+    },
+    {
+      "names": [
+        "TWSD"
+      ],
+      "variableName": "TWISlaveDataBits"
+    },
+    {
+      "names": [
+        "TWSHE"
+      ],
+      "variableName": "TWISdaHoldTimeEnable"
+    },
+    {
+      "names": [
+        "TWSIE"
+      ],
+      "variableName": "TWIStopInterruptEnable"
+    },
+    {
+      "names": [
+        "TWSME"
+      ],
+      "variableName": "TWISmartModeEnable"
+    },
+    {
+      "names": [
+        "WIEN"
+      ],
+      "variableName": "writeInterruptEnable"
+    },
+    {
+      "names": [
+        "WIF"
+      ],
+      "variableName": "writeInterruptFlag"
+    },
+    {
+      "names": [
+        "EEMPE"
+      ],
+      "variableName": "masterWriteEnable"
+    },
+    {
+      "names": [
+        "EEPE"
+      ],
+      "variableName": "writeEnable"
+    },
+    {
+      "names": [
+        "EERE"
+      ],
+      "variableName": "readEnable"
+    },
+    {
+      "names": [
+        "EERIE"
+      ],
+      "variableName": "readyInterruptEnable"
+    },
+    {
+      "names": [
+        "EEPM"
+      ],
+      "variableName": "mode"
+    }
+  ]
+}

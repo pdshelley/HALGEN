@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # test.sh — HALGEN test entry point (used locally and by CI)
 #
-# 1. Runs the XCTest unit tests (SwiftAVRGeneratorTests).
+# 1. Runs the XCTest unit tests (SwiftAVRGeneratorTests and SwiftARMGeneratorTests).
 # 2. Runs Scripts/golden.sh (AVR golden baseline + ATmega328P host typecheck).
 # 3. Runs Scripts/golden-arm.sh (ARM golden baseline).
 # 4. Runs Scripts/check-arm-compile.sh (generated ARM output compiled for
@@ -22,9 +22,9 @@ ARM_GOLDEN_RC=0
 ARM_COMPILE_RC=0
 ARM_COMPILE_SKIPPED=0
 
-echo "== Unit tests (SwiftAVRGeneratorTests) =="
+echo "== Unit tests (SwiftAVRGeneratorTests, SwiftARMGeneratorTests) =="
 LOG="$(mktemp "${TMPDIR:-/tmp}/halgen-unit.XXXXXX")"
-swift test --filter SwiftAVRGeneratorTests > "$LOG" 2>&1 || UNIT_RC=$?
+swift test > "$LOG" 2>&1 || UNIT_RC=$?
 grep -E "Test Case '.*' (passed|failed|skipped)|error:" "$LOG" || true
 if [ "$UNIT_RC" != "0" ]; then
   echo "Unit tests FAILED (swift test exit $UNIT_RC). End of test log:"
@@ -39,8 +39,13 @@ echo "== AVR golden baseline =="
 Scripts/golden.sh || GOLDEN_RC=$?
 
 echo
-echo "== ARM golden baseline =="
+echo "== ARM golden baseline (curated) =="
 HALGEN_SKIP_BUILD=1 Scripts/golden-arm.sh || ARM_GOLDEN_RC=$?
+
+echo
+echo "== ARM golden baseline (generated-only) =="
+ARM_GEN_GOLDEN_RC=0
+HALGEN_SKIP_BUILD=1 Scripts/golden-arm.sh --generated-only || ARM_GEN_GOLDEN_RC=$?
 
 echo
 echo "== ARM Embedded Swift compile (armv6m) =="
@@ -49,6 +54,9 @@ if [ "${HALGEN_SKIP_ARM_COMPILE:-0}" = "1" ]; then
   ARM_COMPILE_SKIPPED=1
 else
   HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh || ARM_COMPILE_RC=$?
+  ARM_GEN_COMPILE_RC=0
+  HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh --generated-only || ARM_GEN_COMPILE_RC=$?
+  [ "$ARM_GEN_COMPILE_RC" = 0 ] || ARM_COMPILE_RC=$ARM_GEN_COMPILE_RC
 fi
 
 echo
@@ -56,9 +64,10 @@ echo "== Summary =="
 echo "  unit tests: $([ "$UNIT_RC" = 0 ] && echo PASS || echo FAIL)"
 echo "  AVR golden: $([ "$GOLDEN_RC" = 0 ] && echo PASS || echo FAIL)"
 echo "  ARM golden: $([ "$ARM_GOLDEN_RC" = 0 ] && echo PASS || echo FAIL)"
+echo "  ARM generated-only golden: $([ "$ARM_GEN_GOLDEN_RC" = 0 ] && echo PASS || echo FAIL)"
 if [ "$ARM_COMPILE_SKIPPED" = 1 ]; then
   echo "  ARM compile: SKIPPED"
 else
   echo "  ARM compile: $([ "$ARM_COMPILE_RC" = 0 ] && echo PASS || echo FAIL)"
 fi
-[ "$UNIT_RC" = 0 ] && [ "$GOLDEN_RC" = 0 ] && [ "$ARM_GOLDEN_RC" = 0 ] && [ "$ARM_COMPILE_RC" = 0 ]
+[ "$UNIT_RC" = 0 ] && [ "$GOLDEN_RC" = 0 ] && [ "$ARM_GOLDEN_RC" = 0 ] && [ "$ARM_GEN_GOLDEN_RC" = 0 ] && [ "$ARM_COMPILE_RC" = 0 ]

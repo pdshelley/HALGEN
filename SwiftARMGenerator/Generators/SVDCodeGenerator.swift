@@ -38,6 +38,7 @@ struct GeneratedDeviceOutput {
     let url: URL
     let device: SVDDevice
     let files: [GeneratedCodeFile]
+    var report: GenerationReportRecorder? = nil
 
     var moduleName: String {
         device.generatedSwiftModuleName
@@ -50,10 +51,18 @@ struct GeneratedDeviceOutput {
 
 struct SVDCodeGenerator {
     let documentationDirectory: URL?
+    /// Shared naming dictionary (`docs/naming.json`). Used by the generated-only tier.
+    var namingDictionary: NamingDictionary? = nil
+    var generatedOnly = false
 
     func generate(for decodedFile: DecodedSVDFile) -> GeneratedDeviceOutput {
         let loader = ChipDocumentationLoader()
         loader.directory = documentationDirectory
+        loader.generatedOnly = generatedOnly
+        loader.namingDictionary = generatedOnly ? namingDictionary : nil
+        let recorder = GenerationReportRecorder()
+        recorder.tier = generatedOnly ? "generated" : "curated"
+        loader.report = recorder
         loader.load(chipName: decodedFile.device.name)
         loader.loadGeneral()
 
@@ -61,13 +70,29 @@ struct SVDCodeGenerator {
         let generatedFiles = pipeline.run(device: decodedFile.device, documentation: loader)
         let moduleName = decodedFile.device.generatedSwiftModuleName
 
+        var files = staticSupportFiles(
+            moduleName: moduleName,
+            includeGPIO: generatedFiles.contains { $0.fileName == "GPIO.swift" }
+        ) + generatedFiles
+
+        if generatedOnly {
+            files = files.map { file in
+                let result = NameCollisionResolver.resolve(content: file.content, fileName: file.fileName)
+                recorder.collisions.append(contentsOf: result.collisions)
+                return GeneratedCodeFile(
+                    fileName: file.fileName,
+                    content: result.content,
+                    subdirectory: file.subdirectory,
+                    relativePathOverride: file.relativePathOverride
+                )
+            }
+        }
+
         return GeneratedDeviceOutput(
             url: decodedFile.url,
             device: decodedFile.device,
-            files: staticSupportFiles(
-                moduleName: moduleName,
-                includeGPIO: generatedFiles.contains { $0.fileName == "GPIO.swift" }
-            ) + generatedFiles
+            files: files,
+            report: recorder
         )
     }
 }

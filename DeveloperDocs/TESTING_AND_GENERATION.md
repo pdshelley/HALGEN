@@ -136,3 +136,59 @@ Use `ATmega328P` as the representative chip unless the change targets another de
 ## Generated Output Policy
 
 Do not fix generated code by editing `Output/`. Fix the source that produced it: generator code, supplemental JSON, boilerplate templates, or ATDF input.
+
+## Data pipeline: vendor, patch, supplemental (ARM)
+
+Each ARM chip is generated from three layers, applied in this order:
+
+1. **Vendor file.** `svds/<Device>.svd`, exactly as published and pinned in `svds/MANIFEST.md`. It is never edited.
+2. **Patches.** `patches/<Device>.json`, optional declarative corrections to vendor facts. If the file is missing, no patches are applied. If any patch does not apply, generation fails.
+3. **Supplemental data and names.**
+   - **Curated tier** (default, `halgen arm`): `docs/arm/<Device>.json` and `docs/arm/general.json`, as before.
+   - **Generated-only tier** (`halgen arm --generated-only`): the per-chip JSON is ignored. Names that `docs/arm/general.json` does not supply come from the shared naming dictionary `docs/naming.json`. Anything still unmapped keeps its datasheet name. Members declared more than once in the same type are then renamed automatically.
+
+Every run writes `<output>/<Device>.generation-report.json`. It records the tier, the vendor file, the patch file and the patches applied, and each register and bitfield name with its source: `supplemental`, `general`, `dictionary` or `raw`. It also lists the collisions that were resolved. The golden checks confirm the report is valid JSON but do not compare it.
+
+### Patch format
+
+```json
+{
+  "format": "halgen-svd-patch",
+  "version": 1,
+  "device": "ATSAMD21E18A",
+  "patches": [
+    { "path": "SERCOM1.SPI.CTRLB", "set": { "description": "..." }, "reason": "why" },
+    { "path": "PM.RCAUSE", "set": { "size": "8" }, "setAttributes": { "derivedFrom": "..." } },
+    { "path": "PM.RCAUSE", "addField": { "name": "X", "description": "...", "bitOffset": 7, "bitWidth": 1 } },
+    { "path": "PM.OLDREG", "delete": true }
+  ]
+}
+```
+
+- A path is made of SVD `<name>` values: `PERIPHERAL`, `PERIPHERAL.REGISTER`, `PERIPHERAL.REGISTER.FIELD`, or `PERIPHERAL.CLUSTER.REGISTER[.FIELD]`.
+- A peripheral declared with `derivedFrom` is patched through the peripheral it derives from. A patch on `SERCOM1.SPI.CTRLB` therefore changes `SERCOM0`'s register, which SERCOM1–3 share.
+- `set` can change these child elements:
+  - peripheral: `description`, `baseAddress`
+  - cluster: `description`, `addressOffset`
+  - register: `description`, `addressOffset`, `size`, `access`, `resetValue`, `resetMask`, `modifiedWriteValues`, `readAction`
+  - field: `description`, `bitOffset`, `bitWidth`, `access`, `modifiedWriteValues`, `readAction`
+- Generation fails if a path does not resolve, if a `set` key is not allowed, if an added field already exists, if the device does not match, or if the format or version is unknown.
+- `patches/ATSAMD21E18A.json` currently contains no patches.
+
+### Naming dictionary
+
+`docs/naming.json` has `registers` and `bitfields` lists. Each entry has `names` (datasheet tokens) and a `variableName`, plus an optional `peripheral` and, for bitfields, an optional `register`. The most specific match wins: peripheral and register, then register, then the bare token.
+
+The dictionary is seeded from `docs/arm/ATSAMD21E18A.json`, `docs/arm/general.json`, a few FortyEight SERCOM names, and `docs/general.json`. It is only used by the generated-only tier, so curated output stays byte-identical.
+
+### Collision rule
+
+This applies to the generated-only tier. If a name is declared more than once in the same type or extension, every declaration of that name becomes `<register><Name>`. `<register>` is the lowerCamel name of the register section the declaration is in. If the new name is still taken, a numeric suffix is added. With the current dictionary, ATSAMD21E18A only needs this for DMAC `FERR`, which becomes `intpendFrameError` and `chstatusFrameError`.
+
+### Goldens
+
+- `Tests/Golden/ARM`: curated tier, checked by `Scripts/golden-arm.sh`.
+- `Tests/Golden/ARM-generated`: generated-only tier, checked by `Scripts/golden-arm.sh --generated-only`.
+- `Scripts/check-arm-compile.sh` and `Scripts/check-arm-compile.sh --generated-only` compile each tier for armv6m.
+
+The AVR "skip if no docs" rule is unchanged.

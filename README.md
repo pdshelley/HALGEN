@@ -98,6 +98,7 @@ swift build -c release --product halgen
 .build/release/halgen arm                                  # every SVD in svds/ -> Output/
 .build/release/halgen arm --input svds/ATSAMD21E18A.svd --output /tmp/halgen-arm
 .build/release/halgen arm --help
+.build/release/halgen arm --generated-only --output /tmp/halgen-arm-generated   # no per-chip docs JSON
 ```
 
 Currently `svds/` contains `ATSAMD21E18A.svd`, and the generator emits PORT/GPIO,

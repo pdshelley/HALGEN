@@ -60,6 +60,11 @@ let package = Package(
             path: "SwiftAVRGenerator/CLI"
         ),
         .testTarget(
+            name: "SwiftARMGeneratorTests",
+            dependencies: ["SwiftARMGenerator"],
+            path: "SwiftARMGeneratorTests"
+        ),
+        .testTarget(
             name: "SwiftAVRGeneratorTests",
             dependencies: [
                 "SwiftAVRGenerator",
