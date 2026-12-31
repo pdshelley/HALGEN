@@ -18,13 +18,16 @@ jobs:
       - name: Build
         run: swift build -c release --product halgen
       - name: Run unit tests
-        run: swift test --filter SwiftAVRGeneratorTests
+        run: swift test
       - name: Check AVR golden baseline
         if: always()
         run: Scripts/golden.sh
       - name: Check ARM golden baseline
         if: always()
         run: Scripts/golden-arm.sh
+      - name: Check ARM generated-only golden baseline
+        if: always()
+        run: Scripts/golden-arm.sh --generated-only
 
   arm-embedded-compile:
     # Compiles the generated ARM output for armv6m-none-none-eabi. Xcode's Swift
@@ -50,3 +53,5 @@ jobs:
         run: swift build -c release --product halgen
       - name: Compile generated ARM output for armv6m
         run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh
+      - name: Compile generated-only ARM output for armv6m
+        run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh --generated-only

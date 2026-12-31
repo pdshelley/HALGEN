@@ -18,6 +18,7 @@ struct CLIOptions {
     var generateAll = false
     var inferValueTypes = false
     var showHelp = false
+    var generatedOnly = false
 }
 
 enum CLIError: Error {
@@ -25,6 +26,7 @@ enum CLIError: Error {
     case unknownArgument(String)
     case inputNotFound(String)
     case noSVDFilesFound(String)
+    case namingDictionaryMissing(String)
 
     var message: String {
         switch self {
@@ -36,6 +38,8 @@ enum CLIError: Error {
             return "error: input path not found at \(path)"
         case let .noSVDFilesFound(path):
             return "error: no .svd files found at \(path)"
+        case let .namingDictionaryMissing(path):
+            return "error: naming dictionary not found at \(path)"
         }
     }
 }
@@ -43,6 +47,8 @@ enum CLIError: Error {
 struct DecodedSVDFile {
     let url: URL
     let device: SVDDevice
+    var patchFile: String? = nil
+    var patches: [SVDPatchApplication] = []
 }
 
 func projectRoot() -> URL {
@@ -72,7 +78,17 @@ func printUsage(executableName: String) {
                                  (default: <project>/Output/)
           --all                  Legacy compatibility flag, currently a no-op
           --infer-value-types    Legacy compatibility flag, currently a no-op
+          --generated-only       Generated-only tier: ignore the per-chip docs JSON,
+                                 name members from docs/naming.json, and resolve
+                                 name collisions automatically
           --help, -h             Show this help message
+
+        Data pipeline:
+          svds/<Device>.svd (pinned vendor file)
+            -> patches/<Device>.json (optional corrections; a patch that does not apply fails)
+            -> docs/arm/<Device>.json + docs/arm/general.json (supplemental names, curated tier)
+               or docs/naming.json (shared naming dictionary, generated-only tier)
+          Each device also gets <output>/<Device>.generation-report.json.
 
         Status:
           HALGEN decodes CMSIS-SVD input and emits selected peripheral Swift files.
@@ -102,6 +118,8 @@ func parseArguments(_ arguments: [String]) throws -> CLIOptions {
             options.generateAll = true
         case "--infer-value-types":
             options.inferValueTypes = true
+        case "--generated-only":
+            options.generatedOnly = true
         case "--help", "-h":
             options.showHelp = true
         default:
@@ -157,12 +175,19 @@ func collectSVDURLs(from url: URL) throws -> [URL] {
     return svdURLs
 }
 
-func decodeSVDs(at urls: [URL]) throws -> [DecodedSVDFile] {
+func decodeSVDs(at urls: [URL], patchDirectory: URL) throws -> [DecodedSVDFile] {
     let decoder = SVDDecoder()
 
     return try urls.map { url in
-        let device = try decoder.decode(contentsOf: url)
-        return DecodedSVDFile(url: url, device: device)
+        let vendorData = try Data(contentsOf: url)
+        let vendorDevice = try decoder.decode(data: vendorData)
+        let patched = try SVDPatcher.apply(
+            svdData: vendorData,
+            device: vendorDevice.name,
+            patchDirectory: patchDirectory
+        )
+        let device = patched.applied.isEmpty ? vendorDevice : try decoder.decode(data: patched.data)
+        return DecodedSVDFile(url: url, device: device, patchFile: patched.fileName, patches: patched.applied)
     }
 }
 
@@ -226,13 +251,34 @@ func printReport(for generatedOutputs: [GeneratedDeviceOutput], inputURL: URL, o
     }
 }
 
-func generateOutputs(from decodedFiles: [DecodedSVDFile]) -> [GeneratedDeviceOutput] {
-    let generator = SVDCodeGenerator(
-        documentationDirectory: projectRoot().appendingPathComponent("docs/arm", isDirectory: true)
+func generateOutputs(from decodedFiles: [DecodedSVDFile], options: CLIOptions, root: URL) throws -> [GeneratedDeviceOutput] {
+    var generator = SVDCodeGenerator(
+        documentationDirectory: root.appendingPathComponent("docs/arm", isDirectory: true)
     )
+    generator.generatedOnly = options.generatedOnly
+
+    let dictionaryURL = root.appendingPathComponent("docs/naming.json")
+    if options.generatedOnly {
+        guard FileManager.default.fileExists(atPath: dictionaryURL.path) else {
+            throw CLIError.namingDictionaryMissing(dictionaryURL.path)
+        }
+        generator.namingDictionary = try NamingDictionary.load(from: dictionaryURL)
+    }
 
     return decodedFiles.map { decodedFile in
-        generator.generate(for: decodedFile)
+        var output = generator.generate(for: decodedFile)
+        output.report?.vendorFile = decodedFile.url.lastPathComponent
+        output.report?.patchFile = decodedFile.patchFile
+        output.report?.patches = decodedFile.patches
+        output.report?.dictionaryFile = options.generatedOnly ? "docs/naming.json" : nil
+        return output
+    }
+}
+
+func writeReports(_ generatedOutputs: [GeneratedDeviceOutput], to outputURL: URL) throws -> [URL] {
+    try generatedOutputs.compactMap { generatedOutput in
+        guard let report = generatedOutput.report else { return nil }
+        return try GenerationReportWriter.write(recorder: report, device: generatedOutput.device, outputDirectory: outputURL)
     }
 }
 
@@ -256,12 +302,16 @@ public func runARMCommand(arguments: [String]) {
         let inputURL = options.input ?? root.appendingPathComponent("svds", isDirectory: true)
         let outputURL = options.output ?? root.appendingPathComponent("Output", isDirectory: true)
         let svdURLs = try collectSVDURLs(from: inputURL)
-        let decodedFiles = try decodeSVDs(at: svdURLs)
-        let generatedOutputs = generateOutputs(from: decodedFiles)
+        let decodedFiles = try decodeSVDs(at: svdURLs, patchDirectory: root.appendingPathComponent("patches", isDirectory: true))
+        let generatedOutputs = try generateOutputs(from: decodedFiles, options: options, root: root)
 
         try exportOutputs(generatedOutputs, to: outputURL)
+        let reports = try writeReports(generatedOutputs, to: outputURL)
 
         printReport(for: generatedOutputs, inputURL: inputURL, outputURL: outputURL, options: options, root: root)
+        for report in reports {
+            print("Report      : \(report.path)")
+        }
     } catch let error as CLIError {
         fputs("\(error.message)\n", stderr)
         fputs("Run with --help to see the available options.\n", stderr)

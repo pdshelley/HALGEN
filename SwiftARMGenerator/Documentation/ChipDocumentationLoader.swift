@@ -55,6 +55,12 @@ class ChipDocumentationLoader {
     var directory: URL?
     var inferValueTypes: Bool = false
 
+    /// Generated-only tier: skip the per-chip supplemental JSON and use the
+    /// shared naming dictionary for names that supplemental data does not provide.
+    var generatedOnly = false
+    var namingDictionary: NamingDictionary?
+    var report: GenerationReportRecorder?
+
     var hasMissingSupplementalData: Bool {
         missingRegistersByPeripheral.values.contains { $0.isEmpty == false }
             || missingBitfieldsByPeripheral.values.contains { $0.isEmpty == false }
@@ -120,6 +126,17 @@ class ChipDocumentationLoader {
     /// - Note: The JSON file must be named `<chipName>.json` and located in the configured directory.
     @discardableResult
     func load(chipName: String) -> Bool {
+        if generatedOnly {
+            self.chipName = chipName
+            chipDocumentation = nil
+            currentPeripheralName = nil
+            missingRegistersByPeripheral.removeAll()
+            missingBitfieldsByPeripheral.removeAll()
+            registerCache.removeAll()
+            bitfieldCache.removeAll()
+            return false
+        }
+
         self.chipName = chipName
         chipDocumentation = nil
         currentPeripheralName = nil
@@ -154,7 +171,8 @@ class ChipDocumentationLoader {
         return supplementalData(
             for: register,
             candidateKeys: candidates,
-            cacheKey: candidates.first ?? register.name
+            cacheKey: candidates.first ?? register.name,
+            peripheral: peripheral
         )
     }
 
@@ -167,7 +185,9 @@ class ChipDocumentationLoader {
         return supplementalData(
             for: field,
             candidateKeys: candidates,
-            cacheKey: candidates.first ?? field.name
+            cacheKey: candidates.first ?? field.name,
+            register: register,
+            peripheral: peripheral
         )
     }
 
@@ -184,7 +204,7 @@ class ChipDocumentationLoader {
         return nil
     }
 
-    private func supplementalData(for register: SVDRegister, candidateKeys: [String], cacheKey: String) -> SupplementalRegisterData {
+    private func supplementalData(for register: SVDRegister, candidateKeys: [String], cacheKey: String, peripheral: SVDPeripheral? = nil) -> SupplementalRegisterData {
         if let cachedData = registerCache[cacheKey] {
             return cachedData
         }
@@ -193,14 +213,35 @@ class ChipDocumentationLoader {
         let generalDocs = firstGeneralRegister(for: candidateKeys)
 
         guard chipDocs != nil || generalDocs != nil else {
-            let fallbackData = missingSupplementalData(for: register)
+            var fallbackData = missingSupplementalData(for: register)
+            if generatedOnly, let dictionaryName = namingDictionary?.registerName(for: register, peripheral: peripheral) {
+                fallbackData = SupplementalRegisterData(
+                    variableName: dictionaryName,
+                    valueType: fallbackData.valueType,
+                    defaultValue: fallbackData.defaultValue,
+                    documentation: fallbackData.documentation,
+                    access: fallbackData.access,
+                    isMissing: false
+                )
+                report?.record(kind: "register", key: cacheKey, svdName: register.name, variableName: dictionaryName, source: "dictionary")
+            } else {
+                report?.record(kind: "register", key: cacheKey, svdName: register.name, variableName: fallbackData.variableName, source: "raw")
+            }
             registerCache[cacheKey] = fallbackData
             return fallbackData
         }
 
         let fallbackVariableName = swiftMemberIdentifier(from: register.displayName ?? register.name)
+        let resolvedName = preferredVariableName(chipDocs?.variableName, generalDocs?.variableName, fallback: fallbackVariableName)
+        report?.record(
+            kind: "register",
+            key: cacheKey,
+            svdName: register.name,
+            variableName: resolvedName,
+            source: chipDocs?.variableName?.isEmpty == false ? "supplemental" : (generalDocs?.variableName.isEmpty == false ? "general" : "raw")
+        )
         let resolvedData = SupplementalRegisterData(
-            variableName: preferredVariableName(chipDocs?.variableName, generalDocs?.variableName, fallback: fallbackVariableName),
+            variableName: resolvedName,
             valueType: chipDocs?.valueType ?? generalDocs?.valueType ?? "",
             defaultValue: chipDocs?.defaultValue ?? generalDocs?.defaultValue ?? "",
             documentation: formatDocumentation(chipDocs?.documentation),
@@ -217,7 +258,7 @@ class ChipDocumentationLoader {
         return resolvedData
     }
 
-    private func supplementalData(for field: SVDField, candidateKeys: [String], cacheKey: String) -> SupplementalBitfieldData {
+    private func supplementalData(for field: SVDField, candidateKeys: [String], cacheKey: String, register: SVDRegister? = nil, peripheral: SVDPeripheral? = nil) -> SupplementalBitfieldData {
         if let cachedData = bitfieldCache[cacheKey] {
             return cachedData
         }
@@ -226,7 +267,20 @@ class ChipDocumentationLoader {
         let generalDocs = firstGeneralBitfield(for: candidateKeys)
 
         guard chipDocs != nil || generalDocs != nil else {
-            let fallbackData = missingSupplementalData(for: field)
+            var fallbackData = missingSupplementalData(for: field)
+            if generatedOnly, let dictionaryName = namingDictionary?.bitfieldName(for: field, register: register, peripheral: peripheral) {
+                fallbackData = SupplementalBitfieldData(
+                    variableName: dictionaryName,
+                    valueType: fallbackData.valueType,
+                    defaultValue: fallbackData.defaultValue,
+                    documentation: fallbackData.documentation,
+                    access: fallbackData.access,
+                    isMissing: false
+                )
+                report?.record(kind: "bitfield", key: cacheKey, svdName: field.name, variableName: dictionaryName, source: "dictionary")
+            } else {
+                report?.record(kind: "bitfield", key: cacheKey, svdName: field.name, variableName: fallbackData.variableName, source: "raw")
+            }
             bitfieldCache[cacheKey] = fallbackData
             return fallbackData
         }
@@ -234,8 +288,16 @@ class ChipDocumentationLoader {
         let fallbackVariableName = swiftMemberIdentifier(from: field.name)
         let rawValueType = chipDocs?.valueType ?? generalDocs?.valueType ?? ""
         let inferredValueType = inferValueTypeIfNeeded(rawValueType, field: field)
+        let resolvedName = preferredVariableName(chipDocs?.variableName, generalDocs?.variableName, fallback: fallbackVariableName)
+        report?.record(
+            kind: "bitfield",
+            key: cacheKey,
+            svdName: field.name,
+            variableName: resolvedName,
+            source: chipDocs?.variableName?.isEmpty == false ? "supplemental" : (generalDocs?.variableName.isEmpty == false ? "general" : "raw")
+        )
         let resolvedData = SupplementalBitfieldData(
-            variableName: preferredVariableName(chipDocs?.variableName, generalDocs?.variableName, fallback: fallbackVariableName),
+            variableName: resolvedName,
             valueType: inferredValueType,
             defaultValue: chipDocs?.defaultValue ?? generalDocs?.defaultValue ?? "",
             documentation: formatDocumentation(chipDocs?.documentation),

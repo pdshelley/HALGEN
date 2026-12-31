@@ -1,0 +1,6 @@
+{
+  "format": "halgen-svd-patch",
+  "version": 1,
+  "device": "ATSAMD21E18A",
+  "patches": []
+}
