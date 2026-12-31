@@ -265,8 +265,8 @@ func generateOutputs(from decodedFiles: [DecodedSVDFile], options: CLIOptions, r
         generator.namingDictionary = try NamingDictionary.load(from: dictionaryURL)
     }
 
-    return decodedFiles.map { decodedFile in
-        var output = generator.generate(for: decodedFile)
+    return try decodedFiles.map { decodedFile in
+        var output = try generator.generate(for: decodedFile)
         output.report?.vendorFile = decodedFile.url.lastPathComponent
         output.report?.patchFile = decodedFile.patchFile
         output.report?.patches = decodedFile.patches

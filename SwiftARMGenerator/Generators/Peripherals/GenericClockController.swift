@@ -361,7 +361,7 @@ private func gclkRouteGeneratorHelper() -> String {
             let genVal = generator.rawValue << 8
             let enableVal: UInt32 = enable ? (UInt32(1) << 14) : 0
             let value = id.rawValue | genVal | enableVal
-            _volatileRegisterWriteUInt16(GCLK_BASE + 0x02, UInt16(value & 0xFFFF))
+            halgenMMIOWriteUInt16(GCLK_BASE + 0x02, UInt16(value & 0xFFFF))
             while synchronizationBusy {}
         }
 

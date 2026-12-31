@@ -71,15 +71,28 @@ func generateSVDBitfieldAccessors(
             bitOffset: bitOffset,
             bitWidth: bitWidth
         )
-        let setterExpr = supplementalBitfieldData.access == .read || svdAccessIsReadOnly(register.access)
-            ? nil
-            : svdBitfieldSetterSource(
+        let fieldIsWriteOnly = svdAccessIsWriteOnly(field.access) || svdAccessIsWriteOnly(register.access)
+        let fieldSemantics = svdFieldWriteSemantics(field, register: register)
+        let setterExpr: String?
+        if supplementalBitfieldData.access == .read || svdAccessIsReadOnly(register.access) || svdAccessIsReadOnly(field.access) || fieldIsWriteOnly {
+            setterExpr = nil
+        } else if fieldSemantics == .writeOne || writeBehavior == .writeOneToClear {
+            setterExpr = svdDirectBitfieldSetterSource(
+                fieldType: fieldType,
+                parentExpression: parentExpression,
+                bitOffset: bitOffset,
+                bitWidth: bitWidth
+            )
+        } else {
+            setterExpr = svdBitfieldSetterSource(
                 fieldType: fieldType,
                 parentExpression: parentExpression,
                 bitOffset: bitOffset,
                 bitWidth: bitWidth,
-                writeBehavior: writeBehavior
+                writeBehavior: .normal,
+                preserveMask: svdWriteOneFieldMask(register)
             )
+        }
         let getterBody = svdIndent(getterExpr, by: indentation + 8)
         let setterBody = setterExpr.map { svdIndent($0, by: indentation + 8) }
 
@@ -152,12 +165,18 @@ private func svdBitfieldGetterSource(
     }
 }
 
+/// True if any field declares its own modifiedWriteValues.
+func registerHasFieldWriteSemantics(_ register: SVDRegister) -> Bool {
+    register.fields.contains { svdWriteSemantics(modifiedWriteValues: $0.modifiedWriteValues) != nil }
+}
+
 private func svdBitfieldSetterSource(
     fieldType: String,
     parentExpression: String,
     bitOffset: Int,
     bitWidth: Int,
-    writeBehavior: SVDRegisterWriteBehavior
+    writeBehavior: SVDRegisterWriteBehavior,
+    preserveMask: UInt32 = 0
 ) -> String {
     if writeBehavior == .writeOneToClear {
         return svdDirectBitfieldSetterSource(
@@ -168,18 +187,22 @@ private func svdBitfieldSetterSource(
         )
     }
 
+    // When the register has write-one fields, never write back the 1s read from
+    // those bits: writing 1 would clear or set them as a side effect.
+    let keep = preserveMask == 0 ? "" : " & ~\(hexLiteral(UInt64(preserveMask), minimumDigits: 2))"
+
     switch fieldType {
     case "Bool":
-        return "\(parentExpression) = newValue ? (\(parentExpression) | (UInt32(1) << \(bitOffset))) : (\(parentExpression) & ~(UInt32(1) << \(bitOffset)))"
+        return "\(parentExpression) = (newValue ? (\(parentExpression) | (UInt32(1) << \(bitOffset))) : (\(parentExpression) & ~(UInt32(1) << \(bitOffset))))\(keep)"
     case "UInt32":
         let mask = hexLiteral(svdBitfieldMask(bitWidth: bitWidth))
-        return "\(parentExpression) = (\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue & \(mask)) << \(bitOffset))"
+        return "\(parentExpression) = ((\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue & \(mask)) << \(bitOffset)))\(keep)"
     case "UInt8", "UInt16":
         let mask = hexLiteral(svdBitfieldMask(bitWidth: bitWidth))
-        return "\(parentExpression) = (\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((UInt32(newValue) & \(mask)) << \(bitOffset))"
+        return "\(parentExpression) = ((\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((UInt32(newValue) & \(mask)) << \(bitOffset)))\(keep)"
     default:
         let mask = hexLiteral(svdBitfieldMask(bitWidth: bitWidth))
-        return "\(parentExpression) = (\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue.rawValue & \(mask)) << \(bitOffset))"
+        return "\(parentExpression) = ((\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue.rawValue & \(mask)) << \(bitOffset)))\(keep)"
     }
 }
 

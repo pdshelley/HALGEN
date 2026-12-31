@@ -192,7 +192,7 @@ From `SAMD21E` `neopixel-dmac-swift` `DMAC_DEBUG_LOG.md` and the two ARM registe
 - `_volatileRegisterWriteUInt32` hard-faulted on some DMAC/SRAM writes under Embedded Swift WMO/`-Osize`; direct `UnsafeMutablePointer.pointee` stores worked. Treat the MMIO primitive as part of the ABI and golden-test it.
 - Write-one-to-clear and `INTFLAG` must not use read-modify-write.
 - USB and SERCOM reuse offsets by mode; generators must emit mode namespaces, as FortyEight and HALGEN-ARM already do.
-- AVR 16-bit registers need `atomic {}`; ARM `Utilities.swift` currently makes `atomic` a no-op.
+- AVR 16-bit registers need `atomic {}`. The unused no-op `atomic` in the ARM `Utilities.swift` template was removed; ARM registers are at most 32 bits, so no critical section is needed.
 
 ### Gaps for FortyEight / SAMD21
 

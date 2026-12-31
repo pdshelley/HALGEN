@@ -130,6 +130,7 @@ struct SVDDecoder {
             dim: node.int(named: "dim"),
             dimIncrement: node.uint64(named: "dimIncrement"),
             dimIndex: node.string(named: "dimIndex"),
+            modifiedWriteValues: node.string(named: "modifiedWriteValues"),
             fields: try fieldsNode?.children(named: "field").map(decodeField(from:)) ?? []
         )
     }

@@ -55,3 +55,7 @@ jobs:
         run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh
       - name: Compile generated-only ARM output for armv6m
         run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-compile.sh --generated-only
+      - name: Check ARM MMIO access widths
+        run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-mmio-widths.sh
+      - name: Check generated-only ARM MMIO access widths
+        run: SWIFTC="$HOME/Library/Developer/Toolchains/swift-6.4.4-RELEASE.xctoolchain/usr/bin/swiftc" HALGEN_SKIP_BUILD=1 Scripts/check-arm-mmio-widths.sh --generated-only
