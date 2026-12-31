@@ -653,6 +653,48 @@
         "modifiedWriteValues": "oneToSet"
       },
       "reason": "DMAC SWTRIGCTRL channels are triggered by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.EPINTFLAG%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "EPINTFLAG bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.EPINTENCLR%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "EPINTENCLR bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.EPINTENSET%s",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "EPINTENSET bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.PINTFLAG%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "PINTFLAG bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.PINTENCLR%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "PINTENCLR bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.PINTENSET%s",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "PINTENSET bits are changed by writing 1; writing 0 has no effect"
     }
   ]
 }
