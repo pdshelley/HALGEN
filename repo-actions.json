@@ -10,8 +10,7 @@
   "test": {
     "commands": [
       [
-        "swift",
-        "test"
+        "Scripts/test.sh"
       ]
     ],
     "timeoutSeconds": 900
@@ -27,6 +26,16 @@
             "log",
             "-1",
             "--oneline"
+          ]
+        ],
+        "build": [
+          [
+            "swift",
+            "build",
+            "-c",
+            "release",
+            "--product",
+            "halgen"
           ]
         ]
       },
