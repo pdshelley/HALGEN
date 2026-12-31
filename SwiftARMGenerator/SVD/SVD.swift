@@ -98,6 +98,7 @@ struct SVDRegister {
     let dim: Int?
     let dimIncrement: UInt64?
     let dimIndex: String?
+    let modifiedWriteValues: String?
     let fields: [SVDField]
 }
 

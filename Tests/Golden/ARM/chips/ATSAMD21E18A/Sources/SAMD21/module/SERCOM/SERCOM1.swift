@@ -29,10 +29,10 @@ struct SERCOM1 {
         @inline(__always)
         static var controlA: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE)
+                halgenMMIOReadUInt32(SERCOM1_BASE)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE, newValue)
             }
         }
 
@@ -40,73 +40,73 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var swrst: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
         /// Enable
         @inlinable @inline(__always)
         static var enable: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0)) }
         }
         /// Operating Mode
         @inlinable @inline(__always)
         static var mode: UInt32 {
             get { (SERCOM1.I2CM.controlA >> 2) & 0x07 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2)) }
         }
         /// Run in Standby
         @inlinable @inline(__always)
         static var runStdby: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0)) }
         }
         /// Pin Usage
         @inlinable @inline(__always)
         static var pinout: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 16)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 16)) | (newValue ? UInt32(1) << 16 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 16)) | (newValue ? UInt32(1) << 16 : 0)) }
         }
         /// SDA Hold Time
         @inlinable @inline(__always)
         static var sdahold: UInt32 {
             get { (SERCOM1.I2CM.controlA >> 20) & 0x03 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20)) }
         }
         /// Master SCL Low Extend Timeout
         @inlinable @inline(__always)
         static var mexttoen: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 22)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 22)) | (newValue ? UInt32(1) << 22 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 22)) | (newValue ? UInt32(1) << 22 : 0)) }
         }
         /// Slave SCL Low Extend Timeout
         @inlinable @inline(__always)
         static var sexttoen: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 23)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 23)) | (newValue ? UInt32(1) << 23 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 23)) | (newValue ? UInt32(1) << 23 : 0)) }
         }
         /// Transfer Speed
         @inlinable @inline(__always)
         static var speed: UInt32 {
             get { (SERCOM1.I2CM.controlA >> 24) & 0x03 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(0x03) << 24)) | ((newValue & 0x03) << 24) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(0x03) << 24)) | ((newValue & 0x03) << 24)) }
         }
         /// SCL Clock Stretch Mode
         @inlinable @inline(__always)
         static var sclsm: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 27)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 27)) | (newValue ? UInt32(1) << 27 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 27)) | (newValue ? UInt32(1) << 27 : 0)) }
         }
         /// Inactive Time-Out
         @inlinable @inline(__always)
         static var inactout: UInt32 {
             get { (SERCOM1.I2CM.controlA >> 28) & 0x03 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(0x03) << 28)) | ((newValue & 0x03) << 28) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(0x03) << 28)) | ((newValue & 0x03) << 28)) }
         }
         /// SCL Low Timeout Enable
         @inlinable @inline(__always)
         static var lowtouten: Bool {
             get { (SERCOM1.I2CM.controlA & (UInt32(1) << 30)) != 0 }
-            set { SERCOM1.I2CM.controlA = (SERCOM1.I2CM.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0) }
+            set { SERCOM1.I2CM.controlA = ((SERCOM1.I2CM.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0)) }
         }
         /// I2CM Control B - CTRLB
         /// SMEN: Smart Mode Enable
@@ -116,10 +116,10 @@ struct SERCOM1 {
         @inline(__always)
         static var ctrlb: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x04)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x04)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x04, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x04, newValue)
             }
         }
 
@@ -127,24 +127,24 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var smen: Bool {
             get { (SERCOM1.I2CM.ctrlb & (UInt32(1) << 8)) != 0 }
-            set { SERCOM1.I2CM.ctrlb = (SERCOM1.I2CM.ctrlb & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0) }
+            set { SERCOM1.I2CM.ctrlb = ((SERCOM1.I2CM.ctrlb & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0)) }
         }
         /// Quick Command Enable
         @inlinable @inline(__always)
         static var qcen: Bool {
             get { (SERCOM1.I2CM.ctrlb & (UInt32(1) << 9)) != 0 }
-            set { SERCOM1.I2CM.ctrlb = (SERCOM1.I2CM.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0) }
+            set { SERCOM1.I2CM.ctrlb = ((SERCOM1.I2CM.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0)) }
         }
         /// Command
         @inlinable @inline(__always)
         static func writeCmd(_ value: UInt32) {
-                SERCOM1.I2CM.ctrlb = (SERCOM1.I2CM.ctrlb & ~(UInt32(0x03) << 16)) | ((value & 0x03) << 16)
+                SERCOM1.I2CM.ctrlb = ((SERCOM1.I2CM.ctrlb & ~(UInt32(0x03) << 16)) | ((value & 0x03) << 16))
         }
         /// Acknowledge Action
         @inlinable @inline(__always)
         static var ackact: Bool {
             get { (SERCOM1.I2CM.ctrlb & (UInt32(1) << 18)) != 0 }
-            set { SERCOM1.I2CM.ctrlb = (SERCOM1.I2CM.ctrlb & ~(UInt32(1) << 18)) | (newValue ? UInt32(1) << 18 : 0) }
+            set { SERCOM1.I2CM.ctrlb = ((SERCOM1.I2CM.ctrlb & ~(UInt32(1) << 18)) | (newValue ? UInt32(1) << 18 : 0)) }
         }
         /// I2CM Baud Rate - BAUD
         /// BAUD: Baud Rate Value
@@ -154,10 +154,10 @@ struct SERCOM1 {
         @inline(__always)
         static var baud: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x0C)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x0C)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x0C, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x0C, newValue)
             }
         }
 
@@ -165,25 +165,25 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var baudBAUD: UInt32 {
             get { (SERCOM1.I2CM.baud >> 0) & 0xFF }
-            set { SERCOM1.I2CM.baud = (SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 0)) | ((newValue & 0xFF) << 0) }
+            set { SERCOM1.I2CM.baud = ((SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 0)) | ((newValue & 0xFF) << 0)) }
         }
         /// Baud Rate Value Low
         @inlinable @inline(__always)
         static var baudlow: UInt32 {
             get { (SERCOM1.I2CM.baud >> 8) & 0xFF }
-            set { SERCOM1.I2CM.baud = (SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 8)) | ((newValue & 0xFF) << 8) }
+            set { SERCOM1.I2CM.baud = ((SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 8)) | ((newValue & 0xFF) << 8)) }
         }
         /// High Speed Baud Rate Value
         @inlinable @inline(__always)
         static var hsbaud: UInt32 {
             get { (SERCOM1.I2CM.baud >> 16) & 0xFF }
-            set { SERCOM1.I2CM.baud = (SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 16)) | ((newValue & 0xFF) << 16) }
+            set { SERCOM1.I2CM.baud = ((SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 16)) | ((newValue & 0xFF) << 16)) }
         }
         /// High Speed Baud Rate Value Low
         @inlinable @inline(__always)
         static var hsbaudlow: UInt32 {
             get { (SERCOM1.I2CM.baud >> 24) & 0xFF }
-            set { SERCOM1.I2CM.baud = (SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 24)) | ((newValue & 0xFF) << 24) }
+            set { SERCOM1.I2CM.baud = ((SERCOM1.I2CM.baud & ~(UInt32(0xFF) << 24)) | ((newValue & 0xFF) << 24)) }
         }
         /// I2CM Interrupt Enable Clear - INTENCLR
         /// MB: Master On Bus Interrupt Disable
@@ -192,10 +192,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenclr: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x14))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -203,19 +203,19 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intenclrMB: Bool {
             get { (SERCOM1.I2CM.intenclr & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CM.intenclr = (SERCOM1.I2CM.intenclr & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Slave On Bus Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrSB: Bool {
             get { (SERCOM1.I2CM.intenclr & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CM.intenclr = (SERCOM1.I2CM.intenclr & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Combined Error Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrERROR: Bool {
             get { (SERCOM1.I2CM.intenclr & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.I2CM.intenclr = (SERCOM1.I2CM.intenclr & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// I2CM Interrupt Enable Set - INTENSET
         /// MB: Master On Bus Interrupt Enable
@@ -224,10 +224,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenset: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x16))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -235,19 +235,19 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intensetMB: Bool {
             get { (SERCOM1.I2CM.intenset & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CM.intenset = (SERCOM1.I2CM.intenset & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Slave On Bus Interrupt Enable
         @inlinable @inline(__always)
         static var intensetSB: Bool {
             get { (SERCOM1.I2CM.intenset & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CM.intenset = (SERCOM1.I2CM.intenset & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Combined Error Interrupt Enable
         @inlinable @inline(__always)
         static var intensetERROR: Bool {
             get { (SERCOM1.I2CM.intenset & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.I2CM.intenset = (SERCOM1.I2CM.intenset & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// I2CM Interrupt Flag Status and Clear - INTFLAG
         /// MB: Master On Bus Interrupt
@@ -256,10 +256,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intflag: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x18))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -267,19 +267,19 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intflagMB: Bool {
             get { (SERCOM1.I2CM.intflag & (UInt32(1) << 0)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 0) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Slave On Bus Interrupt
         @inlinable @inline(__always)
         static var intflagSB: Bool {
             get { (SERCOM1.I2CM.intflag & (UInt32(1) << 1)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 1) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Combined Error Interrupt
         @inlinable @inline(__always)
         static var intflagERROR: Bool {
             get { (SERCOM1.I2CM.intflag & (UInt32(1) << 7)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 7) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// I2CM Status - STATUS
         /// BUSERR: Bus Error
@@ -294,10 +294,10 @@ struct SERCOM1 {
         @inline(__always)
         static var status: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x1A))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -305,13 +305,13 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var buserr: Bool {
             get { (SERCOM1.I2CM.status & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Arbitration Lost
         @inlinable @inline(__always)
         static var arblost: Bool {
             get { (SERCOM1.I2CM.status & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Received Not Acknowledge
         @inlinable @inline(__always)
@@ -322,13 +322,13 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var busstate: UInt32 {
             get { (SERCOM1.I2CM.status >> 4) & 0x03 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(0x03) << 4)) | ((newValue & 0x03) << 4) }
+            set { SERCOM1.I2CM.status = ((SERCOM1.I2CM.status & ~(UInt32(0x03) << 4)) | ((newValue & 0x03) << 4)) & ~0x743 }
         }
         /// SCL Low Timeout
         @inlinable @inline(__always)
         static var lowtout: Bool {
             get { (SERCOM1.I2CM.status & (UInt32(1) << 6)) != 0 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(1) << 6)) | (newValue ? UInt32(1) << 6 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 6)) } }
         }
         /// Clock Hold
         @inlinable @inline(__always)
@@ -339,19 +339,19 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var mexttout: Bool {
             get { (SERCOM1.I2CM.status & (UInt32(1) << 8)) != 0 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 8)) } }
         }
         /// Slave SCL Low Extend Timeout
         @inlinable @inline(__always)
         static var sexttout: Bool {
             get { (SERCOM1.I2CM.status & (UInt32(1) << 9)) != 0 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 9)) } }
         }
         /// Length Error
         @inlinable @inline(__always)
         static var lenerr: Bool {
             get { (SERCOM1.I2CM.status & (UInt32(1) << 10)) != 0 }
-            set { SERCOM1.I2CM.status = (SERCOM1.I2CM.status & ~(UInt32(1) << 10)) | (newValue ? UInt32(1) << 10 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 10)) } }
         }
         /// I2CM Syncbusy - SYNCBUSY
         /// SWRST: Software Reset Synchronization Busy
@@ -360,7 +360,7 @@ struct SERCOM1 {
         @inline(__always)
         static var syncbusy: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x1C)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x1C)
             }
 
         }
@@ -389,10 +389,10 @@ struct SERCOM1 {
         @inline(__always)
         static var addr: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x24)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x24)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x24, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x24, newValue)
             }
         }
 
@@ -400,41 +400,41 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var addrADDR: UInt32 {
             get { (SERCOM1.I2CM.addr >> 0) & 0x7FF }
-            set { SERCOM1.I2CM.addr = (SERCOM1.I2CM.addr & ~(UInt32(0x7FF) << 0)) | ((newValue & 0x7FF) << 0) }
+            set { SERCOM1.I2CM.addr = ((SERCOM1.I2CM.addr & ~(UInt32(0x7FF) << 0)) | ((newValue & 0x7FF) << 0)) }
         }
         /// Length Enable
         @inlinable @inline(__always)
         static var lenen: Bool {
             get { (SERCOM1.I2CM.addr & (UInt32(1) << 13)) != 0 }
-            set { SERCOM1.I2CM.addr = (SERCOM1.I2CM.addr & ~(UInt32(1) << 13)) | (newValue ? UInt32(1) << 13 : 0) }
+            set { SERCOM1.I2CM.addr = ((SERCOM1.I2CM.addr & ~(UInt32(1) << 13)) | (newValue ? UInt32(1) << 13 : 0)) }
         }
         /// High Speed Mode
         @inlinable @inline(__always)
         static var hs: Bool {
             get { (SERCOM1.I2CM.addr & (UInt32(1) << 14)) != 0 }
-            set { SERCOM1.I2CM.addr = (SERCOM1.I2CM.addr & ~(UInt32(1) << 14)) | (newValue ? UInt32(1) << 14 : 0) }
+            set { SERCOM1.I2CM.addr = ((SERCOM1.I2CM.addr & ~(UInt32(1) << 14)) | (newValue ? UInt32(1) << 14 : 0)) }
         }
         /// Ten Bit Addressing Enable
         @inlinable @inline(__always)
         static var tenbiten: Bool {
             get { (SERCOM1.I2CM.addr & (UInt32(1) << 15)) != 0 }
-            set { SERCOM1.I2CM.addr = (SERCOM1.I2CM.addr & ~(UInt32(1) << 15)) | (newValue ? UInt32(1) << 15 : 0) }
+            set { SERCOM1.I2CM.addr = ((SERCOM1.I2CM.addr & ~(UInt32(1) << 15)) | (newValue ? UInt32(1) << 15 : 0)) }
         }
         /// Length
         @inlinable @inline(__always)
         static var len: UInt32 {
             get { (SERCOM1.I2CM.addr >> 16) & 0xFF }
-            set { SERCOM1.I2CM.addr = (SERCOM1.I2CM.addr & ~(UInt32(0xFF) << 16)) | ((newValue & 0xFF) << 16) }
+            set { SERCOM1.I2CM.addr = ((SERCOM1.I2CM.addr & ~(UInt32(0xFF) << 16)) | ((newValue & 0xFF) << 16)) }
         }
         /// I2CM Data - DATA
         /// DATA: Data Value
         @inline(__always)
         static var data: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x28)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x28))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x28)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x28, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -443,10 +443,10 @@ struct SERCOM1 {
         @inline(__always)
         static var dbgctrl: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x30)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x30))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x30)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x30, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -454,7 +454,7 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var dbgstop: Bool {
             get { (SERCOM1.I2CM.dbgctrl & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CM.dbgctrl = (SERCOM1.I2CM.dbgctrl & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.I2CM.dbgctrl = ((SERCOM1.I2CM.dbgctrl & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
     }
 
@@ -475,10 +475,10 @@ struct SERCOM1 {
         @inline(__always)
         static var controlA: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE)
+                halgenMMIOReadUInt32(SERCOM1_BASE)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE, newValue)
             }
         }
 
@@ -486,61 +486,61 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var swrst: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
         /// Enable
         @inlinable @inline(__always)
         static var enable: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0)) }
         }
         /// Operating Mode
         @inlinable @inline(__always)
         static var mode: UInt32 {
             get { (SERCOM1.I2CS.controlA >> 2) & 0x07 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2)) }
         }
         /// Run during Standby
         @inlinable @inline(__always)
         static var runStdby: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0)) }
         }
         /// Pin Usage
         @inlinable @inline(__always)
         static var pinout: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 16)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 16)) | (newValue ? UInt32(1) << 16 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 16)) | (newValue ? UInt32(1) << 16 : 0)) }
         }
         /// SDA Hold Time
         @inlinable @inline(__always)
         static var sdahold: UInt32 {
             get { (SERCOM1.I2CS.controlA >> 20) & 0x03 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20)) }
         }
         /// Slave SCL Low Extend Timeout
         @inlinable @inline(__always)
         static var sexttoen: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 23)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 23)) | (newValue ? UInt32(1) << 23 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 23)) | (newValue ? UInt32(1) << 23 : 0)) }
         }
         /// Transfer Speed
         @inlinable @inline(__always)
         static var speed: UInt32 {
             get { (SERCOM1.I2CS.controlA >> 24) & 0x03 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(0x03) << 24)) | ((newValue & 0x03) << 24) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(0x03) << 24)) | ((newValue & 0x03) << 24)) }
         }
         /// SCL Clock Stretch Mode
         @inlinable @inline(__always)
         static var sclsm: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 27)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 27)) | (newValue ? UInt32(1) << 27 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 27)) | (newValue ? UInt32(1) << 27 : 0)) }
         }
         /// SCL Low Timeout Enable
         @inlinable @inline(__always)
         static var lowtouten: Bool {
             get { (SERCOM1.I2CS.controlA & (UInt32(1) << 30)) != 0 }
-            set { SERCOM1.I2CS.controlA = (SERCOM1.I2CS.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0) }
+            set { SERCOM1.I2CS.controlA = ((SERCOM1.I2CS.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0)) }
         }
         /// I2CS Control B - CTRLB
         /// SMEN: Smart Mode Enable
@@ -552,10 +552,10 @@ struct SERCOM1 {
         @inline(__always)
         static var ctrlb: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x04)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x04)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x04, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x04, newValue)
             }
         }
 
@@ -563,36 +563,36 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var smen: Bool {
             get { (SERCOM1.I2CS.ctrlb & (UInt32(1) << 8)) != 0 }
-            set { SERCOM1.I2CS.ctrlb = (SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0) }
+            set { SERCOM1.I2CS.ctrlb = ((SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0)) }
         }
         /// PMBus Group Command
         @inlinable @inline(__always)
         static var gcmd: Bool {
             get { (SERCOM1.I2CS.ctrlb & (UInt32(1) << 9)) != 0 }
-            set { SERCOM1.I2CS.ctrlb = (SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0) }
+            set { SERCOM1.I2CS.ctrlb = ((SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0)) }
         }
         /// Automatic Address Acknowledge
         @inlinable @inline(__always)
         static var aacken: Bool {
             get { (SERCOM1.I2CS.ctrlb & (UInt32(1) << 10)) != 0 }
-            set { SERCOM1.I2CS.ctrlb = (SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 10)) | (newValue ? UInt32(1) << 10 : 0) }
+            set { SERCOM1.I2CS.ctrlb = ((SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 10)) | (newValue ? UInt32(1) << 10 : 0)) }
         }
         /// Address Mode
         @inlinable @inline(__always)
         static var amode: UInt32 {
             get { (SERCOM1.I2CS.ctrlb >> 14) & 0x03 }
-            set { SERCOM1.I2CS.ctrlb = (SERCOM1.I2CS.ctrlb & ~(UInt32(0x03) << 14)) | ((newValue & 0x03) << 14) }
+            set { SERCOM1.I2CS.ctrlb = ((SERCOM1.I2CS.ctrlb & ~(UInt32(0x03) << 14)) | ((newValue & 0x03) << 14)) }
         }
         /// Command
         @inlinable @inline(__always)
         static func writeCmd(_ value: UInt32) {
-                SERCOM1.I2CS.ctrlb = (SERCOM1.I2CS.ctrlb & ~(UInt32(0x03) << 16)) | ((value & 0x03) << 16)
+                SERCOM1.I2CS.ctrlb = ((SERCOM1.I2CS.ctrlb & ~(UInt32(0x03) << 16)) | ((value & 0x03) << 16))
         }
         /// Acknowledge Action
         @inlinable @inline(__always)
         static var ackact: Bool {
             get { (SERCOM1.I2CS.ctrlb & (UInt32(1) << 18)) != 0 }
-            set { SERCOM1.I2CS.ctrlb = (SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 18)) | (newValue ? UInt32(1) << 18 : 0) }
+            set { SERCOM1.I2CS.ctrlb = ((SERCOM1.I2CS.ctrlb & ~(UInt32(1) << 18)) | (newValue ? UInt32(1) << 18 : 0)) }
         }
         /// I2CS Interrupt Enable Clear - INTENCLR
         /// PREC: Stop Received Interrupt Disable
@@ -602,10 +602,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenclr: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x14))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -613,25 +613,25 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intenclrPREC: Bool {
             get { (SERCOM1.I2CS.intenclr & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CS.intenclr = (SERCOM1.I2CS.intenclr & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Address Match Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrAMATCH: Bool {
             get { (SERCOM1.I2CS.intenclr & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CS.intenclr = (SERCOM1.I2CS.intenclr & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Data Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrDRDY: Bool {
             get { (SERCOM1.I2CS.intenclr & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.I2CS.intenclr = (SERCOM1.I2CS.intenclr & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Combined Error Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrERROR: Bool {
             get { (SERCOM1.I2CS.intenclr & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.I2CS.intenclr = (SERCOM1.I2CS.intenclr & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// I2CS Interrupt Enable Set - INTENSET
         /// PREC: Stop Received Interrupt Enable
@@ -641,10 +641,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenset: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x16))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -652,25 +652,25 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intensetPREC: Bool {
             get { (SERCOM1.I2CS.intenset & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CS.intenset = (SERCOM1.I2CS.intenset & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Address Match Interrupt Enable
         @inlinable @inline(__always)
         static var intensetAMATCH: Bool {
             get { (SERCOM1.I2CS.intenset & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CS.intenset = (SERCOM1.I2CS.intenset & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Data Interrupt Enable
         @inlinable @inline(__always)
         static var intensetDRDY: Bool {
             get { (SERCOM1.I2CS.intenset & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.I2CS.intenset = (SERCOM1.I2CS.intenset & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Combined Error Interrupt Enable
         @inlinable @inline(__always)
         static var intensetERROR: Bool {
             get { (SERCOM1.I2CS.intenset & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.I2CS.intenset = (SERCOM1.I2CS.intenset & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// I2CS Interrupt Flag Status and Clear - INTFLAG
         /// PREC: Stop Received Interrupt
@@ -680,10 +680,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intflag: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x18))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -691,25 +691,25 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intflagPREC: Bool {
             get { (SERCOM1.I2CS.intflag & (UInt32(1) << 0)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 0) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Address Match Interrupt
         @inlinable @inline(__always)
         static var intflagAMATCH: Bool {
             get { (SERCOM1.I2CS.intflag & (UInt32(1) << 1)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 1) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Data Interrupt
         @inlinable @inline(__always)
         static var intflagDRDY: Bool {
             get { (SERCOM1.I2CS.intflag & (UInt32(1) << 2)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 2) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Combined Error Interrupt
         @inlinable @inline(__always)
         static var intflagERROR: Bool {
             get { (SERCOM1.I2CS.intflag & (UInt32(1) << 7)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 7) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// I2CS Status - STATUS
         /// BUSERR: Bus Error
@@ -724,10 +724,10 @@ struct SERCOM1 {
         @inline(__always)
         static var status: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x1A))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -735,13 +735,13 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var buserr: Bool {
             get { (SERCOM1.I2CS.status & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CS.status = (SERCOM1.I2CS.status & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Transmit Collision
         @inlinable @inline(__always)
         static var coll: Bool {
             get { (SERCOM1.I2CS.status & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.I2CS.status = (SERCOM1.I2CS.status & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Received Not Acknowledge
         @inlinable @inline(__always)
@@ -762,7 +762,7 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var lowtout: Bool {
             get { (SERCOM1.I2CS.status & (UInt32(1) << 6)) != 0 }
-            set { SERCOM1.I2CS.status = (SERCOM1.I2CS.status & ~(UInt32(1) << 6)) | (newValue ? UInt32(1) << 6 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 6)) } }
         }
         /// Clock Hold
         @inlinable @inline(__always)
@@ -773,13 +773,13 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var sexttout: Bool {
             get { (SERCOM1.I2CS.status & (UInt32(1) << 9)) != 0 }
-            set { SERCOM1.I2CS.status = (SERCOM1.I2CS.status & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 9)) } }
         }
         /// High Speed
         @inlinable @inline(__always)
         static var hs: Bool {
             get { (SERCOM1.I2CS.status & (UInt32(1) << 10)) != 0 }
-            set { SERCOM1.I2CS.status = (SERCOM1.I2CS.status & ~(UInt32(1) << 10)) | (newValue ? UInt32(1) << 10 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 10)) } }
         }
         /// I2CS Syncbusy - SYNCBUSY
         /// SWRST: Software Reset Synchronization Busy
@@ -787,7 +787,7 @@ struct SERCOM1 {
         @inline(__always)
         static var syncbusy: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x1C)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x1C)
             }
 
         }
@@ -810,10 +810,10 @@ struct SERCOM1 {
         @inline(__always)
         static var addr: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x24)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x24)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x24, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x24, newValue)
             }
         }
 
@@ -821,35 +821,35 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var gencen: Bool {
             get { (SERCOM1.I2CS.addr & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.I2CS.addr = (SERCOM1.I2CS.addr & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.I2CS.addr = ((SERCOM1.I2CS.addr & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
         /// Address Value
         @inlinable @inline(__always)
         static var addrADDR: UInt32 {
             get { (SERCOM1.I2CS.addr >> 1) & 0x3FF }
-            set { SERCOM1.I2CS.addr = (SERCOM1.I2CS.addr & ~(UInt32(0x3FF) << 1)) | ((newValue & 0x3FF) << 1) }
+            set { SERCOM1.I2CS.addr = ((SERCOM1.I2CS.addr & ~(UInt32(0x3FF) << 1)) | ((newValue & 0x3FF) << 1)) }
         }
         /// Ten Bit Addressing Enable
         @inlinable @inline(__always)
         static var tenbiten: Bool {
             get { (SERCOM1.I2CS.addr & (UInt32(1) << 15)) != 0 }
-            set { SERCOM1.I2CS.addr = (SERCOM1.I2CS.addr & ~(UInt32(1) << 15)) | (newValue ? UInt32(1) << 15 : 0) }
+            set { SERCOM1.I2CS.addr = ((SERCOM1.I2CS.addr & ~(UInt32(1) << 15)) | (newValue ? UInt32(1) << 15 : 0)) }
         }
         /// Address Mask
         @inlinable @inline(__always)
         static var addrmask: UInt32 {
             get { (SERCOM1.I2CS.addr >> 17) & 0x3FF }
-            set { SERCOM1.I2CS.addr = (SERCOM1.I2CS.addr & ~(UInt32(0x3FF) << 17)) | ((newValue & 0x3FF) << 17) }
+            set { SERCOM1.I2CS.addr = ((SERCOM1.I2CS.addr & ~(UInt32(0x3FF) << 17)) | ((newValue & 0x3FF) << 17)) }
         }
         /// I2CS Data - DATA
         /// DATA: Data Value
         @inline(__always)
         static var data: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x28)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x28))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x28)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x28, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -873,10 +873,10 @@ struct SERCOM1 {
         @inline(__always)
         static var controlA: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE)
+                halgenMMIOReadUInt32(SERCOM1_BASE)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE, newValue)
             }
         }
 
@@ -884,67 +884,67 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var swrst: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
         /// Enable
         @inlinable @inline(__always)
         static var enable: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0)) }
         }
         /// Operating Mode
         @inlinable @inline(__always)
         static var mode: UInt32 {
             get { (SERCOM1.SPI.controlA >> 2) & 0x07 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2)) }
         }
         /// Run during Standby
         @inlinable @inline(__always)
         static var runStdby: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0)) }
         }
         /// Immediate Buffer Overflow Notification
         @inlinable @inline(__always)
         static var ibon: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 8)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0)) }
         }
         /// Data Out Pinout
         @inlinable @inline(__always)
         static var dopo: UInt32 {
             get { (SERCOM1.SPI.controlA >> 16) & 0x03 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(0x03) << 16)) | ((newValue & 0x03) << 16) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(0x03) << 16)) | ((newValue & 0x03) << 16)) }
         }
         /// Data In Pinout
         @inlinable @inline(__always)
         static var dipo: UInt32 {
             get { (SERCOM1.SPI.controlA >> 20) & 0x03 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20)) }
         }
         /// Frame Format
         @inlinable @inline(__always)
         static var form: UInt32 {
             get { (SERCOM1.SPI.controlA >> 24) & 0x0F }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(0x0F) << 24)) | ((newValue & 0x0F) << 24) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(0x0F) << 24)) | ((newValue & 0x0F) << 24)) }
         }
         /// Clock Phase
         @inlinable @inline(__always)
         static var cpha: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 28)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 28)) | (newValue ? UInt32(1) << 28 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 28)) | (newValue ? UInt32(1) << 28 : 0)) }
         }
         /// Clock Polarity
         @inlinable @inline(__always)
         static var cpol: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 29)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 29)) | (newValue ? UInt32(1) << 29 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 29)) | (newValue ? UInt32(1) << 29 : 0)) }
         }
         /// Data Order
         @inlinable @inline(__always)
         static var dord: Bool {
             get { (SERCOM1.SPI.controlA & (UInt32(1) << 30)) != 0 }
-            set { SERCOM1.SPI.controlA = (SERCOM1.SPI.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0) }
+            set { SERCOM1.SPI.controlA = ((SERCOM1.SPI.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0)) }
         }
         /// SPI Control B - CTRLB
         /// CHSIZE: Character Size
@@ -956,10 +956,10 @@ struct SERCOM1 {
         @inline(__always)
         static var ctrlb: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x04)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x04)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x04, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x04, newValue)
             }
         }
 
@@ -967,47 +967,47 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var chsize: UInt32 {
             get { (SERCOM1.SPI.ctrlb >> 0) & 0x07 }
-            set { SERCOM1.SPI.ctrlb = (SERCOM1.SPI.ctrlb & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0) }
+            set { SERCOM1.SPI.ctrlb = ((SERCOM1.SPI.ctrlb & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)) }
         }
         /// Data Preload Enable
         @inlinable @inline(__always)
         static var ploaden: Bool {
             get { (SERCOM1.SPI.ctrlb & (UInt32(1) << 6)) != 0 }
-            set { SERCOM1.SPI.ctrlb = (SERCOM1.SPI.ctrlb & ~(UInt32(1) << 6)) | (newValue ? UInt32(1) << 6 : 0) }
+            set { SERCOM1.SPI.ctrlb = ((SERCOM1.SPI.ctrlb & ~(UInt32(1) << 6)) | (newValue ? UInt32(1) << 6 : 0)) }
         }
         /// Slave Select Low Detect Enable
         @inlinable @inline(__always)
         static var ssde: Bool {
             get { (SERCOM1.SPI.ctrlb & (UInt32(1) << 9)) != 0 }
-            set { SERCOM1.SPI.ctrlb = (SERCOM1.SPI.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0) }
+            set { SERCOM1.SPI.ctrlb = ((SERCOM1.SPI.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0)) }
         }
         /// Master Slave Select Enable
         @inlinable @inline(__always)
         static var mssen: Bool {
             get { (SERCOM1.SPI.ctrlb & (UInt32(1) << 13)) != 0 }
-            set { SERCOM1.SPI.ctrlb = (SERCOM1.SPI.ctrlb & ~(UInt32(1) << 13)) | (newValue ? UInt32(1) << 13 : 0) }
+            set { SERCOM1.SPI.ctrlb = ((SERCOM1.SPI.ctrlb & ~(UInt32(1) << 13)) | (newValue ? UInt32(1) << 13 : 0)) }
         }
         /// Address Mode
         @inlinable @inline(__always)
         static var amode: UInt32 {
             get { (SERCOM1.SPI.ctrlb >> 14) & 0x03 }
-            set { SERCOM1.SPI.ctrlb = (SERCOM1.SPI.ctrlb & ~(UInt32(0x03) << 14)) | ((newValue & 0x03) << 14) }
+            set { SERCOM1.SPI.ctrlb = ((SERCOM1.SPI.ctrlb & ~(UInt32(0x03) << 14)) | ((newValue & 0x03) << 14)) }
         }
         /// Receiver Enable
         @inlinable @inline(__always)
         static var rxen: Bool {
             get { (SERCOM1.SPI.ctrlb & (UInt32(1) << 17)) != 0 }
-            set { SERCOM1.SPI.ctrlb = (SERCOM1.SPI.ctrlb & ~(UInt32(1) << 17)) | (newValue ? UInt32(1) << 17 : 0) }
+            set { SERCOM1.SPI.ctrlb = ((SERCOM1.SPI.ctrlb & ~(UInt32(1) << 17)) | (newValue ? UInt32(1) << 17 : 0)) }
         }
         /// SPI Baud Rate - BAUD
         /// BAUD: Baud Rate Value
         @inline(__always)
         static var baud: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x0C))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x0C, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1020,10 +1020,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenclr: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x14))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1031,31 +1031,31 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intenclrDRE: Bool {
             get { (SERCOM1.SPI.intenclr & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.SPI.intenclr = (SERCOM1.SPI.intenclr & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Transmit Complete Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrTXC: Bool {
             get { (SERCOM1.SPI.intenclr & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.SPI.intenclr = (SERCOM1.SPI.intenclr & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Receive Complete Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrRXC: Bool {
             get { (SERCOM1.SPI.intenclr & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.SPI.intenclr = (SERCOM1.SPI.intenclr & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Slave Select Low Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrSSL: Bool {
             get { (SERCOM1.SPI.intenclr & (UInt32(1) << 3)) != 0 }
-            set { SERCOM1.SPI.intenclr = (SERCOM1.SPI.intenclr & ~(UInt32(1) << 3)) | (newValue ? UInt32(1) << 3 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 3)) } }
         }
         /// Combined Error Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrERROR: Bool {
             get { (SERCOM1.SPI.intenclr & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.SPI.intenclr = (SERCOM1.SPI.intenclr & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// SPI Interrupt Enable Set - INTENSET
         /// DRE: Data Register Empty Interrupt Enable
@@ -1066,10 +1066,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenset: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x16))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1077,31 +1077,31 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intensetDRE: Bool {
             get { (SERCOM1.SPI.intenset & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.SPI.intenset = (SERCOM1.SPI.intenset & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Transmit Complete Interrupt Enable
         @inlinable @inline(__always)
         static var intensetTXC: Bool {
             get { (SERCOM1.SPI.intenset & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.SPI.intenset = (SERCOM1.SPI.intenset & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Receive Complete Interrupt Enable
         @inlinable @inline(__always)
         static var intensetRXC: Bool {
             get { (SERCOM1.SPI.intenset & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.SPI.intenset = (SERCOM1.SPI.intenset & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Slave Select Low Interrupt Enable
         @inlinable @inline(__always)
         static var intensetSSL: Bool {
             get { (SERCOM1.SPI.intenset & (UInt32(1) << 3)) != 0 }
-            set { SERCOM1.SPI.intenset = (SERCOM1.SPI.intenset & ~(UInt32(1) << 3)) | (newValue ? UInt32(1) << 3 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 3)) } }
         }
         /// Combined Error Interrupt Enable
         @inlinable @inline(__always)
         static var intensetERROR: Bool {
             get { (SERCOM1.SPI.intenset & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.SPI.intenset = (SERCOM1.SPI.intenset & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// SPI Interrupt Flag Status and Clear - INTFLAG
         /// DRE: Data Register Empty Interrupt
@@ -1112,10 +1112,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intflag: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x18))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1123,41 +1123,39 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intflagDRE: Bool {
             get { (SERCOM1.SPI.intflag & (UInt32(1) << 0)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 0) } }
         }
         /// Transmit Complete Interrupt
         @inlinable @inline(__always)
         static var intflagTXC: Bool {
             get { (SERCOM1.SPI.intflag & (UInt32(1) << 1)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 1) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Receive Complete Interrupt
         @inlinable @inline(__always)
         static var intflagRXC: Bool {
             get { (SERCOM1.SPI.intflag & (UInt32(1) << 2)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 2) } }
         }
         /// Slave Select Low Interrupt Flag
         @inlinable @inline(__always)
         static var intflagSSL: Bool {
             get { (SERCOM1.SPI.intflag & (UInt32(1) << 3)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 3) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 3)) } }
         }
         /// Combined Error Interrupt
         @inlinable @inline(__always)
         static var intflagERROR: Bool {
             get { (SERCOM1.SPI.intflag & (UInt32(1) << 7)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 7) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// SPI Status - STATUS
         /// BUFOVF: Buffer Overflow
         @inline(__always)
         static var status: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x1A))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1165,7 +1163,7 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var bufovf: Bool {
             get { (SERCOM1.SPI.status & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.SPI.status = (SERCOM1.SPI.status & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// SPI Syncbusy - SYNCBUSY
         /// SWRST: Software Reset Synchronization Busy
@@ -1174,7 +1172,7 @@ struct SERCOM1 {
         @inline(__always)
         static var syncbusy: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x1C)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x1C)
             }
 
         }
@@ -1200,10 +1198,10 @@ struct SERCOM1 {
         @inline(__always)
         static var addr: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x24)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x24)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x24, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x24, newValue)
             }
         }
 
@@ -1211,23 +1209,23 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var addrADDR: UInt32 {
             get { (SERCOM1.SPI.addr >> 0) & 0xFF }
-            set { SERCOM1.SPI.addr = (SERCOM1.SPI.addr & ~(UInt32(0xFF) << 0)) | ((newValue & 0xFF) << 0) }
+            set { SERCOM1.SPI.addr = ((SERCOM1.SPI.addr & ~(UInt32(0xFF) << 0)) | ((newValue & 0xFF) << 0)) }
         }
         /// Address Mask
         @inlinable @inline(__always)
         static var addrmask: UInt32 {
             get { (SERCOM1.SPI.addr >> 16) & 0xFF }
-            set { SERCOM1.SPI.addr = (SERCOM1.SPI.addr & ~(UInt32(0xFF) << 16)) | ((newValue & 0xFF) << 16) }
+            set { SERCOM1.SPI.addr = ((SERCOM1.SPI.addr & ~(UInt32(0xFF) << 16)) | ((newValue & 0xFF) << 16)) }
         }
         /// SPI Data - DATA
         /// DATA: Data Value
         @inline(__always)
         static var data: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x28)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x28)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x28, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x28, newValue)
             }
         }
 
@@ -1236,10 +1234,10 @@ struct SERCOM1 {
         @inline(__always)
         static var dbgctrl: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x30)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x30))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x30)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x30, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1247,7 +1245,7 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var dbgstop: Bool {
             get { (SERCOM1.SPI.dbgctrl & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.SPI.dbgctrl = (SERCOM1.SPI.dbgctrl & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.SPI.dbgctrl = ((SERCOM1.SPI.dbgctrl & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
     }
 
@@ -1271,10 +1269,10 @@ struct SERCOM1 {
         @inline(__always)
         static var controlA: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE)
+                halgenMMIOReadUInt32(SERCOM1_BASE)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE, newValue)
             }
         }
 
@@ -1282,79 +1280,79 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var swrst: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
         /// Enable
         @inlinable @inline(__always)
         static var enable: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0)) }
         }
         /// Operating Mode
         @inlinable @inline(__always)
         static var mode: UInt32 {
             get { (SERCOM1.USART.controlA >> 2) & 0x07 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(0x07) << 2)) | ((newValue & 0x07) << 2)) }
         }
         /// Run during Standby
         @inlinable @inline(__always)
         static var runStdby: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0)) }
         }
         /// Immediate Buffer Overflow Notification
         @inlinable @inline(__always)
         static var ibon: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 8)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0)) }
         }
         /// Sample
         @inlinable @inline(__always)
         static var sampr: UInt32 {
             get { (SERCOM1.USART.controlA >> 13) & 0x07 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(0x07) << 13)) | ((newValue & 0x07) << 13) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(0x07) << 13)) | ((newValue & 0x07) << 13)) }
         }
         /// Transmit Data Pinout
         @inlinable @inline(__always)
         static var txpo: UInt32 {
             get { (SERCOM1.USART.controlA >> 16) & 0x03 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(0x03) << 16)) | ((newValue & 0x03) << 16) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(0x03) << 16)) | ((newValue & 0x03) << 16)) }
         }
         /// Receive Data Pinout
         @inlinable @inline(__always)
         static var rxpo: UInt32 {
             get { (SERCOM1.USART.controlA >> 20) & 0x03 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(0x03) << 20)) | ((newValue & 0x03) << 20)) }
         }
         /// Sample Adjustment
         @inlinable @inline(__always)
         static var sampa: UInt32 {
             get { (SERCOM1.USART.controlA >> 22) & 0x03 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(0x03) << 22)) | ((newValue & 0x03) << 22) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(0x03) << 22)) | ((newValue & 0x03) << 22)) }
         }
         /// Frame Format
         @inlinable @inline(__always)
         static var form: UInt32 {
             get { (SERCOM1.USART.controlA >> 24) & 0x0F }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(0x0F) << 24)) | ((newValue & 0x0F) << 24) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(0x0F) << 24)) | ((newValue & 0x0F) << 24)) }
         }
         /// Communication Mode
         @inlinable @inline(__always)
         static var cmode: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 28)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 28)) | (newValue ? UInt32(1) << 28 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 28)) | (newValue ? UInt32(1) << 28 : 0)) }
         }
         /// Clock Polarity
         @inlinable @inline(__always)
         static var cpol: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 29)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 29)) | (newValue ? UInt32(1) << 29 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 29)) | (newValue ? UInt32(1) << 29 : 0)) }
         }
         /// Data Order
         @inlinable @inline(__always)
         static var dord: Bool {
             get { (SERCOM1.USART.controlA & (UInt32(1) << 30)) != 0 }
-            set { SERCOM1.USART.controlA = (SERCOM1.USART.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0) }
+            set { SERCOM1.USART.controlA = ((SERCOM1.USART.controlA & ~(UInt32(1) << 30)) | (newValue ? UInt32(1) << 30 : 0)) }
         }
         /// USART Control B - CTRLB
         /// CHSIZE: Character Size
@@ -1368,10 +1366,10 @@ struct SERCOM1 {
         @inline(__always)
         static var ctrlb: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x04)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x04)
             }
             set {
-                _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x04, newValue)
+                halgenMMIOWriteUInt32(SERCOM1_BASE + 0x04, newValue)
             }
         }
 
@@ -1379,59 +1377,59 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var chsize: UInt32 {
             get { (SERCOM1.USART.ctrlb >> 0) & 0x07 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)) }
         }
         /// Stop Bit Mode
         @inlinable @inline(__always)
         static var sbmode: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 6)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 6)) | (newValue ? UInt32(1) << 6 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 6)) | (newValue ? UInt32(1) << 6 : 0)) }
         }
         /// Collision Detection Enable
         @inlinable @inline(__always)
         static var colden: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 8)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 8)) | (newValue ? UInt32(1) << 8 : 0)) }
         }
         /// Start of Frame Detection Enable
         @inlinable @inline(__always)
         static var sfde: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 9)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 9)) | (newValue ? UInt32(1) << 9 : 0)) }
         }
         /// Encoding Format
         @inlinable @inline(__always)
         static var enc: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 10)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 10)) | (newValue ? UInt32(1) << 10 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 10)) | (newValue ? UInt32(1) << 10 : 0)) }
         }
         /// Parity Mode
         @inlinable @inline(__always)
         static var pmode: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 13)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 13)) | (newValue ? UInt32(1) << 13 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 13)) | (newValue ? UInt32(1) << 13 : 0)) }
         }
         /// Transmitter Enable
         @inlinable @inline(__always)
         static var txen: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 16)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 16)) | (newValue ? UInt32(1) << 16 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 16)) | (newValue ? UInt32(1) << 16 : 0)) }
         }
         /// Receiver Enable
         @inlinable @inline(__always)
         static var rxen: Bool {
             get { (SERCOM1.USART.ctrlb & (UInt32(1) << 17)) != 0 }
-            set { SERCOM1.USART.ctrlb = (SERCOM1.USART.ctrlb & ~(UInt32(1) << 17)) | (newValue ? UInt32(1) << 17 : 0) }
+            set { SERCOM1.USART.ctrlb = ((SERCOM1.USART.ctrlb & ~(UInt32(1) << 17)) | (newValue ? UInt32(1) << 17 : 0)) }
         }
         /// USART Baud Rate - BAUD
         /// BAUD: Baud Rate Value
         @inline(__always)
         static var baud: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x0C))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x0C, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1441,10 +1439,10 @@ struct SERCOM1 {
         @inline(__always)
         static var baudFRACMODE: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x0C))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x0C, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1452,13 +1450,13 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var baudFRACMODEBAUD: UInt32 {
             get { (SERCOM1.USART.baudFRACMODE >> 0) & 0x1FFF }
-            set { SERCOM1.USART.baudFRACMODE = (SERCOM1.USART.baudFRACMODE & ~(UInt32(0x1FFF) << 0)) | ((newValue & 0x1FFF) << 0) }
+            set { SERCOM1.USART.baudFRACMODE = ((SERCOM1.USART.baudFRACMODE & ~(UInt32(0x1FFF) << 0)) | ((newValue & 0x1FFF) << 0)) }
         }
         /// Fractional Part
         @inlinable @inline(__always)
         static var baudFRACMODEFP: UInt32 {
             get { (SERCOM1.USART.baudFRACMODE >> 13) & 0x07 }
-            set { SERCOM1.USART.baudFRACMODE = (SERCOM1.USART.baudFRACMODE & ~(UInt32(0x07) << 13)) | ((newValue & 0x07) << 13) }
+            set { SERCOM1.USART.baudFRACMODE = ((SERCOM1.USART.baudFRACMODE & ~(UInt32(0x07) << 13)) | ((newValue & 0x07) << 13)) }
         }
         /// USART Baud Rate - BAUD_FRACFP_MODE
         /// BAUD: Baud Rate Value
@@ -1466,10 +1464,10 @@ struct SERCOM1 {
         @inline(__always)
         static var baudFRACFPMODE: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x0C))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x0C, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1477,23 +1475,23 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var baudFRACFPMODEBAUD: UInt32 {
             get { (SERCOM1.USART.baudFRACFPMODE >> 0) & 0x1FFF }
-            set { SERCOM1.USART.baudFRACFPMODE = (SERCOM1.USART.baudFRACFPMODE & ~(UInt32(0x1FFF) << 0)) | ((newValue & 0x1FFF) << 0) }
+            set { SERCOM1.USART.baudFRACFPMODE = ((SERCOM1.USART.baudFRACFPMODE & ~(UInt32(0x1FFF) << 0)) | ((newValue & 0x1FFF) << 0)) }
         }
         /// Fractional Part
         @inlinable @inline(__always)
         static var baudFRACFPMODEFP: UInt32 {
             get { (SERCOM1.USART.baudFRACFPMODE >> 13) & 0x07 }
-            set { SERCOM1.USART.baudFRACFPMODE = (SERCOM1.USART.baudFRACFPMODE & ~(UInt32(0x07) << 13)) | ((newValue & 0x07) << 13) }
+            set { SERCOM1.USART.baudFRACFPMODE = ((SERCOM1.USART.baudFRACFPMODE & ~(UInt32(0x07) << 13)) | ((newValue & 0x07) << 13)) }
         }
         /// USART Baud Rate - BAUD_USARTFP_MODE
         /// BAUD: Baud Rate Value
         @inline(__always)
         static var baudUSARTFPMODE: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x0C))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x0C)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x0C, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1501,17 +1499,17 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var baudUSARTFPMODEBAUD: UInt32 {
             get { (SERCOM1.USART.baudUSARTFPMODE >> 0) & 0xFFFF }
-            set { SERCOM1.USART.baudUSARTFPMODE = (SERCOM1.USART.baudUSARTFPMODE & ~(UInt32(0xFFFF) << 0)) | ((newValue & 0xFFFF) << 0) }
+            set { SERCOM1.USART.baudUSARTFPMODE = ((SERCOM1.USART.baudUSARTFPMODE & ~(UInt32(0xFFFF) << 0)) | ((newValue & 0xFFFF) << 0)) }
         }
         /// USART Receive Pulse Length - RXPL
         /// RXPL: Receive Pulse Length
         @inline(__always)
         static var rxpl: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x0E)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x0E))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x0E)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x0E, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1526,10 +1524,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenclr: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x14))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x14)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1537,43 +1535,43 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intenclrDRE: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Transmit Complete Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrTXC: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Receive Complete Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrRXC: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Receive Start Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrRXS: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 3)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 3)) | (newValue ? UInt32(1) << 3 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 3)) } }
         }
         /// Clear To Send Input Change Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrCTSIC: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 4)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 4)) | (newValue ? UInt32(1) << 4 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 4)) } }
         }
         /// Break Received Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrRXBRK: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 5)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 5)) | (newValue ? UInt32(1) << 5 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 5)) } }
         }
         /// Combined Error Interrupt Disable
         @inlinable @inline(__always)
         static var intenclrERROR: Bool {
             get { (SERCOM1.USART.intenclr & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.USART.intenclr = (SERCOM1.USART.intenclr & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x14, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// USART Interrupt Enable Set - INTENSET
         /// DRE: Data Register Empty Interrupt Enable
@@ -1586,10 +1584,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intenset: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x16))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x16)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1597,43 +1595,43 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intensetDRE: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Transmit Complete Interrupt Enable
         @inlinable @inline(__always)
         static var intensetTXC: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Receive Complete Interrupt Enable
         @inlinable @inline(__always)
         static var intensetRXC: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Receive Start Interrupt Enable
         @inlinable @inline(__always)
         static var intensetRXS: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 3)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 3)) | (newValue ? UInt32(1) << 3 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 3)) } }
         }
         /// Clear To Send Input Change Interrupt Enable
         @inlinable @inline(__always)
         static var intensetCTSIC: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 4)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 4)) | (newValue ? UInt32(1) << 4 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 4)) } }
         }
         /// Break Received Interrupt Enable
         @inlinable @inline(__always)
         static var intensetRXBRK: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 5)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 5)) | (newValue ? UInt32(1) << 5 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 5)) } }
         }
         /// Combined Error Interrupt Enable
         @inlinable @inline(__always)
         static var intensetERROR: Bool {
             get { (SERCOM1.USART.intenset & (UInt32(1) << 7)) != 0 }
-            set { SERCOM1.USART.intenset = (SERCOM1.USART.intenset & ~(UInt32(1) << 7)) | (newValue ? UInt32(1) << 7 : 0) }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x16, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// USART Interrupt Flag Status and Clear - INTFLAG
         /// DRE: Data Register Empty Interrupt
@@ -1646,10 +1644,10 @@ struct SERCOM1 {
         @inline(__always)
         static var intflag: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x18))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x18)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1657,42 +1655,40 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var intflagDRE: Bool {
             get { (SERCOM1.USART.intflag & (UInt32(1) << 0)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 0) } }
         }
         /// Transmit Complete Interrupt
         @inlinable @inline(__always)
         static var intflagTXC: Bool {
             get { (SERCOM1.USART.intflag & (UInt32(1) << 1)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 1) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Receive Complete Interrupt
         @inlinable @inline(__always)
         static var intflagRXC: Bool {
             get { (SERCOM1.USART.intflag & (UInt32(1) << 2)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 2) } }
         }
         /// Receive Start Interrupt
         @inlinable @inline(__always)
         static func writeIntflagRXS(_ value: Bool) {
-                if value { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 3) }
+                if value { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 3)) }
         }
         /// Clear To Send Input Change Interrupt
         @inlinable @inline(__always)
         static var intflagCTSIC: Bool {
             get { (SERCOM1.USART.intflag & (UInt32(1) << 4)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 4) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 4)) } }
         }
         /// Break Received Interrupt
         @inlinable @inline(__always)
         static var intflagRXBRK: Bool {
             get { (SERCOM1.USART.intflag & (UInt32(1) << 5)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 5) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 5)) } }
         }
         /// Combined Error Interrupt
         @inlinable @inline(__always)
         static var intflagERROR: Bool {
             get { (SERCOM1.USART.intflag & (UInt32(1) << 7)) != 0 }
-            set { if newValue { _volatileRegisterWriteUInt32(SERCOM1_BASE + 0x18, UInt32(1) << 7) } }
+            set { if newValue { halgenMMIOWriteUInt8(SERCOM1_BASE + 0x18, UInt8(truncatingIfNeeded: UInt32(1) << 7)) } }
         }
         /// USART Status - STATUS
         /// PERR: Parity Error
@@ -1704,10 +1700,10 @@ struct SERCOM1 {
         @inline(__always)
         static var status: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x1A))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x1A)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1715,19 +1711,19 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var perr: Bool {
             get { (SERCOM1.USART.status & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.USART.status = (SERCOM1.USART.status & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 0)) } }
         }
         /// Frame Error
         @inlinable @inline(__always)
         static var ferr: Bool {
             get { (SERCOM1.USART.status & (UInt32(1) << 1)) != 0 }
-            set { SERCOM1.USART.status = (SERCOM1.USART.status & ~(UInt32(1) << 1)) | (newValue ? UInt32(1) << 1 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 1)) } }
         }
         /// Buffer Overflow
         @inlinable @inline(__always)
         static var bufovf: Bool {
             get { (SERCOM1.USART.status & (UInt32(1) << 2)) != 0 }
-            set { SERCOM1.USART.status = (SERCOM1.USART.status & ~(UInt32(1) << 2)) | (newValue ? UInt32(1) << 2 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 2)) } }
         }
         /// Clear To Send
         @inlinable @inline(__always)
@@ -1738,13 +1734,13 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var isf: Bool {
             get { (SERCOM1.USART.status & (UInt32(1) << 4)) != 0 }
-            set { SERCOM1.USART.status = (SERCOM1.USART.status & ~(UInt32(1) << 4)) | (newValue ? UInt32(1) << 4 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 4)) } }
         }
         /// Collision Detected
         @inlinable @inline(__always)
         static var coll: Bool {
             get { (SERCOM1.USART.status & (UInt32(1) << 5)) != 0 }
-            set { SERCOM1.USART.status = (SERCOM1.USART.status & ~(UInt32(1) << 5)) | (newValue ? UInt32(1) << 5 : 0) }
+            set { if newValue { halgenMMIOWriteUInt16(SERCOM1_BASE + 0x1A, UInt16(truncatingIfNeeded: UInt32(1) << 5)) } }
         }
         /// USART Syncbusy - SYNCBUSY
         /// SWRST: Software Reset Synchronization Busy
@@ -1753,7 +1749,7 @@ struct SERCOM1 {
         @inline(__always)
         static var syncbusy: UInt32 {
             get {
-                _volatileRegisterReadUInt32(SERCOM1_BASE + 0x1C)
+                halgenMMIOReadUInt32(SERCOM1_BASE + 0x1C)
             }
 
         }
@@ -1778,10 +1774,10 @@ struct SERCOM1 {
         @inline(__always)
         static var data: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x28)!.pointee)
+                UInt32(halgenMMIOReadUInt16(SERCOM1_BASE + 0x28))
             }
             set {
-                UnsafeMutablePointer<UInt16>(bitPattern: SERCOM1_BASE + 0x28)!.pointee = UInt16(newValue & 0xFFFF)
+                halgenMMIOWriteUInt16(SERCOM1_BASE + 0x28, UInt16(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1790,10 +1786,10 @@ struct SERCOM1 {
         @inline(__always)
         static var dbgctrl: UInt32 {
             get {
-                UInt32(UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x30)!.pointee)
+                UInt32(halgenMMIOReadUInt8(SERCOM1_BASE + 0x30))
             }
             set {
-                UnsafeMutablePointer<UInt8>(bitPattern: SERCOM1_BASE + 0x30)!.pointee = UInt8(newValue & 0xFF)
+                halgenMMIOWriteUInt8(SERCOM1_BASE + 0x30, UInt8(truncatingIfNeeded: newValue))
             }
         }
 
@@ -1801,7 +1797,7 @@ struct SERCOM1 {
         @inlinable @inline(__always)
         static var dbgstop: Bool {
             get { (SERCOM1.USART.dbgctrl & (UInt32(1) << 0)) != 0 }
-            set { SERCOM1.USART.dbgctrl = (SERCOM1.USART.dbgctrl & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0) }
+            set { SERCOM1.USART.dbgctrl = ((SERCOM1.USART.dbgctrl & ~(UInt32(1) << 0)) | (newValue ? UInt32(1) << 0 : 0)) }
         }
     }
 
@@ -1811,10 +1807,10 @@ struct SERCOM1 {
     /// so that the hardware reset sequence completes reliably.
     @inlinable @inline(__always)
     static func reset() {
-        _volatileRegisterWriteUInt32(SERCOM1_BASE, 0)
-        while (_volatileRegisterReadUInt32(SERCOM1_BASE + 0x1C) & (UInt32(1) << 1)) != 0 {}
-        _volatileRegisterWriteUInt32(SERCOM1_BASE, UInt32(1))
-        while (_volatileRegisterReadUInt32(SERCOM1_BASE + 0x1C) & UInt32(1)) != 0
-            || (_volatileRegisterReadUInt32(SERCOM1_BASE) & UInt32(1)) != 0 {}
+        halgenMMIOWriteUInt32(SERCOM1_BASE, 0)
+        while (halgenMMIOReadUInt32(SERCOM1_BASE + 0x1C) & (UInt32(1) << 1)) != 0 {}
+        halgenMMIOWriteUInt32(SERCOM1_BASE, UInt32(1))
+        while (halgenMMIOReadUInt32(SERCOM1_BASE + 0x1C) & UInt32(1)) != 0
+            || (halgenMMIOReadUInt32(SERCOM1_BASE) & UInt32(1)) != 0 {}
     }
 }

@@ -167,10 +167,10 @@ struct GenericClockController {
     @inline(__always)
     static var controlRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: GCLK_BASE)!.pointee)
+            UInt32(halgenMMIOReadUInt8(GCLK_BASE))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: GCLK_BASE)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(GCLK_BASE, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -181,7 +181,7 @@ struct GenericClockController {
             (controlRegister & (UInt32(1) << 0)) != 0
         }
         set {
-            controlRegister = newValue ? (controlRegister | (UInt32(1) << 0)) : (controlRegister & ~(UInt32(1) << 0))
+            controlRegister = (newValue ? (controlRegister | (UInt32(1) << 0)) : (controlRegister & ~(UInt32(1) << 0)))
         }
     }
     /// Status - STATUS
@@ -190,7 +190,7 @@ struct GenericClockController {
     @inline(__always)
     static var statusRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: GCLK_BASE + 0x01)!.pointee)
+            UInt32(halgenMMIOReadUInt8(GCLK_BASE + 0x01))
         }
 
     }
@@ -212,10 +212,10 @@ struct GenericClockController {
     @inline(__always)
     static var clockControlRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt16>(bitPattern: GCLK_BASE + 0x02)!.pointee)
+            UInt32(halgenMMIOReadUInt16(GCLK_BASE + 0x02))
         }
         set {
-            UnsafeMutablePointer<UInt16>(bitPattern: GCLK_BASE + 0x02)!.pointee = UInt16(newValue & 0xFFFF)
+            halgenMMIOWriteUInt16(GCLK_BASE + 0x02, UInt16(truncatingIfNeeded: newValue))
         }
     }
 
@@ -226,7 +226,7 @@ struct GenericClockController {
             (clockControlRegister >> 0) & 0x3F
         }
         set {
-            clockControlRegister = (clockControlRegister & ~(UInt32(0x3F) << 0)) | ((newValue & 0x3F) << 0)
+            clockControlRegister = ((clockControlRegister & ~(UInt32(0x3F) << 0)) | ((newValue & 0x3F) << 0))
         }
     }
     /// Generic Clock Generator
@@ -236,7 +236,7 @@ struct GenericClockController {
             (clockControlRegister >> 8) & 0x0F
         }
         set {
-            clockControlRegister = (clockControlRegister & ~(UInt32(0x0F) << 8)) | ((newValue & 0x0F) << 8)
+            clockControlRegister = ((clockControlRegister & ~(UInt32(0x0F) << 8)) | ((newValue & 0x0F) << 8))
         }
     }
     /// Clock Enable
@@ -246,7 +246,7 @@ struct GenericClockController {
             (clockControlRegister & (UInt32(1) << 14)) != 0
         }
         set {
-            clockControlRegister = newValue ? (clockControlRegister | (UInt32(1) << 14)) : (clockControlRegister & ~(UInt32(1) << 14))
+            clockControlRegister = (newValue ? (clockControlRegister | (UInt32(1) << 14)) : (clockControlRegister & ~(UInt32(1) << 14)))
         }
     }
     /// Write Lock
@@ -256,7 +256,7 @@ struct GenericClockController {
             (clockControlRegister & (UInt32(1) << 15)) != 0
         }
         set {
-            clockControlRegister = newValue ? (clockControlRegister | (UInt32(1) << 15)) : (clockControlRegister & ~(UInt32(1) << 15))
+            clockControlRegister = (newValue ? (clockControlRegister | (UInt32(1) << 15)) : (clockControlRegister & ~(UInt32(1) << 15)))
         }
     }
     // MARK: - GENCTRL – Generic Clock Generator Control (Offset 0x04, 32-bit)
@@ -274,10 +274,10 @@ struct GenericClockController {
     @inline(__always)
     static var generatorControl: UInt32 {
         get {
-            _volatileRegisterReadUInt32(GCLK_BASE + 0x04)
+            halgenMMIOReadUInt32(GCLK_BASE + 0x04)
         }
         set {
-            _volatileRegisterWriteUInt32(GCLK_BASE + 0x04, newValue)
+            halgenMMIOWriteUInt32(GCLK_BASE + 0x04, newValue)
         }
     }
 
@@ -288,7 +288,7 @@ struct GenericClockController {
             (generatorControl >> 0) & 0x0F
         }
         set {
-            generatorControl = (generatorControl & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0)
+            generatorControl = ((generatorControl & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0))
         }
     }
     /// Source Select
@@ -298,7 +298,7 @@ struct GenericClockController {
             (generatorControl >> 8) & 0x1F
         }
         set {
-            generatorControl = (generatorControl & ~(UInt32(0x1F) << 8)) | ((newValue & 0x1F) << 8)
+            generatorControl = ((generatorControl & ~(UInt32(0x1F) << 8)) | ((newValue & 0x1F) << 8))
         }
     }
     /// Generic Clock Generator Enable
@@ -308,7 +308,7 @@ struct GenericClockController {
             (generatorControl & (UInt32(1) << 16)) != 0
         }
         set {
-            generatorControl = newValue ? (generatorControl | (UInt32(1) << 16)) : (generatorControl & ~(UInt32(1) << 16))
+            generatorControl = (newValue ? (generatorControl | (UInt32(1) << 16)) : (generatorControl & ~(UInt32(1) << 16)))
         }
     }
     /// Improve Duty Cycle
@@ -318,7 +318,7 @@ struct GenericClockController {
             (generatorControl & (UInt32(1) << 17)) != 0
         }
         set {
-            generatorControl = newValue ? (generatorControl | (UInt32(1) << 17)) : (generatorControl & ~(UInt32(1) << 17))
+            generatorControl = (newValue ? (generatorControl | (UInt32(1) << 17)) : (generatorControl & ~(UInt32(1) << 17)))
         }
     }
     /// Output Off Value
@@ -328,7 +328,7 @@ struct GenericClockController {
             (generatorControl & (UInt32(1) << 18)) != 0
         }
         set {
-            generatorControl = newValue ? (generatorControl | (UInt32(1) << 18)) : (generatorControl & ~(UInt32(1) << 18))
+            generatorControl = (newValue ? (generatorControl | (UInt32(1) << 18)) : (generatorControl & ~(UInt32(1) << 18)))
         }
     }
     /// Output Enable
@@ -338,7 +338,7 @@ struct GenericClockController {
             (generatorControl & (UInt32(1) << 19)) != 0
         }
         set {
-            generatorControl = newValue ? (generatorControl | (UInt32(1) << 19)) : (generatorControl & ~(UInt32(1) << 19))
+            generatorControl = (newValue ? (generatorControl | (UInt32(1) << 19)) : (generatorControl & ~(UInt32(1) << 19)))
         }
     }
     /// Divide Selection
@@ -348,7 +348,7 @@ struct GenericClockController {
             (generatorControl & (UInt32(1) << 20)) != 0
         }
         set {
-            generatorControl = newValue ? (generatorControl | (UInt32(1) << 20)) : (generatorControl & ~(UInt32(1) << 20))
+            generatorControl = (newValue ? (generatorControl | (UInt32(1) << 20)) : (generatorControl & ~(UInt32(1) << 20)))
         }
     }
     /// Run in Standby
@@ -358,7 +358,7 @@ struct GenericClockController {
             (generatorControl & (UInt32(1) << 21)) != 0
         }
         set {
-            generatorControl = newValue ? (generatorControl | (UInt32(1) << 21)) : (generatorControl & ~(UInt32(1) << 21))
+            generatorControl = (newValue ? (generatorControl | (UInt32(1) << 21)) : (generatorControl & ~(UInt32(1) << 21)))
         }
     }
     // MARK: - GENDIV – Generic Clock Generator Division (Offset 0x08, 32-bit)
@@ -370,10 +370,10 @@ struct GenericClockController {
     @inline(__always)
     static var generatorDivision: UInt32 {
         get {
-            _volatileRegisterReadUInt32(GCLK_BASE + 0x08)
+            halgenMMIOReadUInt32(GCLK_BASE + 0x08)
         }
         set {
-            _volatileRegisterWriteUInt32(GCLK_BASE + 0x08, newValue)
+            halgenMMIOWriteUInt32(GCLK_BASE + 0x08, newValue)
         }
     }
 
@@ -384,7 +384,7 @@ struct GenericClockController {
             (generatorDivision >> 0) & 0x0F
         }
         set {
-            generatorDivision = (generatorDivision & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0)
+            generatorDivision = ((generatorDivision & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0))
         }
     }
     /// Division Factor
@@ -394,7 +394,7 @@ struct GenericClockController {
             (generatorDivision >> 8) & 0xFFFF
         }
         set {
-            generatorDivision = (generatorDivision & ~(UInt32(0xFFFF) << 8)) | ((newValue & 0xFFFF) << 8)
+            generatorDivision = ((generatorDivision & ~(UInt32(0xFFFF) << 8)) | ((newValue & 0xFFFF) << 8))
         }
     }
     // MARK: - Helper
@@ -414,7 +414,7 @@ struct GenericClockController {
         let genVal = generator.rawValue << 8
         let enableVal: UInt32 = enable ? (UInt32(1) << 14) : 0
         let value = id.rawValue | genVal | enableVal
-        _volatileRegisterWriteUInt16(GCLK_BASE + 0x02, UInt16(value & 0xFFFF))
+        halgenMMIOWriteUInt16(GCLK_BASE + 0x02, UInt16(value & 0xFFFF))
         while synchronizationBusy {}
     }
 }

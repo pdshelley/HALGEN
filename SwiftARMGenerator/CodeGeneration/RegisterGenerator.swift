@@ -12,6 +12,11 @@ enum SVDRegisterWriteBehavior {
     case writeOneToClear
 }
 
+/// Maps SVD write semantics to the generator's write behavior.
+func svdWriteBehavior(for register: SVDRegister) -> SVDRegisterWriteBehavior {
+    svdRegisterWriteSemantics(register) == .writeOne ? .writeOneToClear : .normal
+}
+
 /// Generates a Swift property for an SVD register and all supported bitfield accessors.
 ///
 /// This mirrors the AVR generator shape: peripheral generators decide which registers
@@ -35,9 +40,35 @@ func generateSVDRegister(
         : supplementalRegisterData.variableName
 
     let access = supplementalRegisterData.access.isEmpty ? register.access ?? "read-write" : supplementalRegisterData.access
+    // Size is validated before generation (svdValidateRegisterSizes).
     let registerSize = register.size ?? 32
     let addressExpression = svdRegisterAddressExpression(baseName: baseName, offset: addressOffset)
     let spaces = String(repeating: " ", count: indentation)
+    let registerDocumentationForWriteOnly = svdRegisterDocumentation(
+        register: register,
+        supplementalData: supplementalRegisterData,
+        indentation: indentation
+    )
+
+    // Write-only registers get no getter. Swift has no setter-only properties,
+    // so they are emitted as a write function.
+    if svdAccessIsWriteOnly(access) {
+        let write = mmioWriteStatement(
+            addressExpression: addressExpression,
+            registerSize: registerSize,
+            valueExpression: "value"
+        )
+        return """
+        \(registerDocumentationForWriteOnly)
+        \(spaces)@inline(__always)
+        \(spaces)static func \(writeOnlyFunctionName(variableName))(_ value: UInt32) {
+        \(spaces)    \(write)
+        \(spaces)}
+
+
+        """
+    }
+
     let getter = svdIndent(
         buildSVDRegisterGetter(
             addressExpression: addressExpression,
@@ -81,26 +112,22 @@ func generateSVDRegister(
 }
 
 func buildSVDRegisterGetter(addressExpression: String, offset: UInt64, registerSize: Int) -> String {
-    switch registerSize {
-    case 8:
-        return """
-        get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: \(addressExpression))!.pointee)
-        }
-        """
-    case 16:
-        return """
-        get {
-            UInt32(UnsafeMutablePointer<UInt16>(bitPattern: \(addressExpression))!.pointee)
-        }
-        """
-    default:
-        return """
-        get {
-            _volatileRegisterReadUInt32(\(addressExpression))
-        }
-        """
+    """
+    get {
+        \(mmioReadExpression(addressExpression: addressExpression, registerSize: registerSize))
     }
+    """
+}
+
+func upperCamel(_ name: String) -> String {
+    guard let first = name.first else { return name }
+    return first.uppercased() + name.dropFirst()
+}
+
+/// Name of the write function emitted for a write-only register. Names that
+/// already start with "write" (PORT writeConfiguration) are used as they are.
+func writeOnlyFunctionName(_ variableName: String) -> String {
+    variableName.hasPrefix("write") ? variableName : "write" + upperCamel(variableName)
 }
 
 func buildSVDRegisterSetter(
@@ -121,19 +148,19 @@ func buildSVDRegisterSetter(
     case 8:
         return """
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: \(addressExpression))!.pointee = UInt8(newValue & 0xFF)
+            \(mmioWriteStatement(addressExpression: addressExpression, registerSize: 8, valueExpression: "newValue"))
         }
         """
     case 16:
         return """
         set {
-            UnsafeMutablePointer<UInt16>(bitPattern: \(addressExpression))!.pointee = UInt16(newValue & 0xFFFF)
+            \(mmioWriteStatement(addressExpression: addressExpression, registerSize: 16, valueExpression: "newValue"))
         }
         """
     default:
         return """
         set {
-            _volatileRegisterWriteUInt32(\(addressExpression), newValue)
+            \(mmioWriteStatement(addressExpression: addressExpression, registerSize: 32, valueExpression: "newValue"))
         }
         """
     }
@@ -144,19 +171,19 @@ func buildSVDDirectRegisterSetter(addressExpression: String, offset: UInt64, reg
     case 8:
         return """
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: \(addressExpression))!.pointee = UInt8(newValue & 0xFF)
+            \(mmioWriteStatement(addressExpression: addressExpression, registerSize: 8, valueExpression: "newValue"))
         }
         """
     case 16:
         return """
         set {
-            UnsafeMutablePointer<UInt16>(bitPattern: \(addressExpression))!.pointee = UInt16(newValue & 0xFFFF)
+            \(mmioWriteStatement(addressExpression: addressExpression, registerSize: 16, valueExpression: "newValue"))
         }
         """
     default:
         return """
         set {
-            _volatileRegisterWriteUInt32(\(addressExpression), newValue)
+            \(mmioWriteStatement(addressExpression: addressExpression, registerSize: 32, valueExpression: "newValue"))
         }
         """
     }

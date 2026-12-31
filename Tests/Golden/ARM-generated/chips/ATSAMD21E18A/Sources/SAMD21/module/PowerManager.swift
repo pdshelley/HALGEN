@@ -42,10 +42,10 @@ struct PowerManager {
     @inline(__always)
     static var controlRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -57,10 +57,10 @@ struct PowerManager {
     @inline(__always)
     static var sleepRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x01)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x01))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x01)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x01, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -71,7 +71,7 @@ struct PowerManager {
             (sleepRegister >> 0) & 0x03
         }
         set {
-            sleepRegister = (sleepRegister & ~(UInt32(0x03) << 0)) | ((newValue & 0x03) << 0)
+            sleepRegister = ((sleepRegister & ~(UInt32(0x03) << 0)) | ((newValue & 0x03) << 0))
         }
     }
     // MARK: - CPUSEL - CPU Clock Select (Offset 0x08, 8-bit)
@@ -82,10 +82,10 @@ struct PowerManager {
     @inline(__always)
     static var cpuClockSelectRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x08)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x08))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x08)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x08, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -96,7 +96,7 @@ struct PowerManager {
             (cpuClockSelectRegister >> 0) & 0x07
         }
         set {
-            cpuClockSelectRegister = (cpuClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)
+            cpuClockSelectRegister = ((cpuClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0))
         }
     }
     // MARK: - APBASEL - APBA Clock Select (Offset 0x09, 8-bit)
@@ -107,10 +107,10 @@ struct PowerManager {
     @inline(__always)
     static var apbaClockSelectRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x09)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x09))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x09)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x09, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -121,7 +121,7 @@ struct PowerManager {
             (apbaClockSelectRegister >> 0) & 0x07
         }
         set {
-            apbaClockSelectRegister = (apbaClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)
+            apbaClockSelectRegister = ((apbaClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0))
         }
     }
     // MARK: - APBBSEL - APBB Clock Select (Offset 0x0A, 8-bit)
@@ -132,10 +132,10 @@ struct PowerManager {
     @inline(__always)
     static var apbbClockSelectRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x0A)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x0A))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x0A)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x0A, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -146,7 +146,7 @@ struct PowerManager {
             (apbbClockSelectRegister >> 0) & 0x07
         }
         set {
-            apbbClockSelectRegister = (apbbClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)
+            apbbClockSelectRegister = ((apbbClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0))
         }
     }
     // MARK: - APBCSEL - APBC Clock Select (Offset 0x0B, 8-bit)
@@ -157,10 +157,10 @@ struct PowerManager {
     @inline(__always)
     static var apbcClockSelectRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x0B)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x0B))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x0B)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x0B, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -171,7 +171,7 @@ struct PowerManager {
             (apbcClockSelectRegister >> 0) & 0x07
         }
         set {
-            apbcClockSelectRegister = (apbcClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)
+            apbcClockSelectRegister = ((apbcClockSelectRegister & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0))
         }
     }
     // MARK: - AHBMASK - AHB Mask (Offset 0x14, 32-bit)
@@ -188,10 +188,10 @@ struct PowerManager {
     @inline(__always)
     static var ahbMaskRegister: UInt32 {
         get {
-            _volatileRegisterReadUInt32(PM_BASE + 0x14)
+            halgenMMIOReadUInt32(PM_BASE + 0x14)
         }
         set {
-            _volatileRegisterWriteUInt32(PM_BASE + 0x14, newValue)
+            halgenMMIOWriteUInt32(PM_BASE + 0x14, newValue)
         }
     }
 
@@ -202,7 +202,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 0)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 0)) : (ahbMaskRegister & ~(UInt32(1) << 0))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 0)) : (ahbMaskRegister & ~(UInt32(1) << 0)))
         }
     }
     /// HPB1 AHB Clock Mask
@@ -212,7 +212,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 1)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 1)) : (ahbMaskRegister & ~(UInt32(1) << 1))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 1)) : (ahbMaskRegister & ~(UInt32(1) << 1)))
         }
     }
     /// HPB2 AHB Clock Mask
@@ -222,7 +222,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 2)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 2)) : (ahbMaskRegister & ~(UInt32(1) << 2))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 2)) : (ahbMaskRegister & ~(UInt32(1) << 2)))
         }
     }
     /// DSU AHB Clock Mask
@@ -232,7 +232,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 3)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 3)) : (ahbMaskRegister & ~(UInt32(1) << 3))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 3)) : (ahbMaskRegister & ~(UInt32(1) << 3)))
         }
     }
     /// NVMCTRL AHB Clock Mask
@@ -242,7 +242,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 4)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 4)) : (ahbMaskRegister & ~(UInt32(1) << 4))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 4)) : (ahbMaskRegister & ~(UInt32(1) << 4)))
         }
     }
     /// DMAC AHB Clock Mask
@@ -252,7 +252,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 5)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 5)) : (ahbMaskRegister & ~(UInt32(1) << 5))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 5)) : (ahbMaskRegister & ~(UInt32(1) << 5)))
         }
     }
     /// USB AHB Clock Mask
@@ -262,7 +262,7 @@ struct PowerManager {
             (ahbMaskRegister & (UInt32(1) << 6)) != 0
         }
         set {
-            ahbMaskRegister = newValue ? (ahbMaskRegister | (UInt32(1) << 6)) : (ahbMaskRegister & ~(UInt32(1) << 6))
+            ahbMaskRegister = (newValue ? (ahbMaskRegister | (UInt32(1) << 6)) : (ahbMaskRegister & ~(UInt32(1) << 6)))
         }
     }
     // MARK: - APBAMASK - APBA Mask (Offset 0x18, 32-bit)
@@ -279,10 +279,10 @@ struct PowerManager {
     @inline(__always)
     static var apbaMaskRegister: UInt32 {
         get {
-            _volatileRegisterReadUInt32(PM_BASE + 0x18)
+            halgenMMIOReadUInt32(PM_BASE + 0x18)
         }
         set {
-            _volatileRegisterWriteUInt32(PM_BASE + 0x18, newValue)
+            halgenMMIOWriteUInt32(PM_BASE + 0x18, newValue)
         }
     }
 
@@ -293,7 +293,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 0)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 0)) : (apbaMaskRegister & ~(UInt32(1) << 0))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 0)) : (apbaMaskRegister & ~(UInt32(1) << 0)))
         }
     }
     /// PM APB Clock Enable
@@ -303,7 +303,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 1)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 1)) : (apbaMaskRegister & ~(UInt32(1) << 1))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 1)) : (apbaMaskRegister & ~(UInt32(1) << 1)))
         }
     }
     /// SYSCTRL APB Clock Enable
@@ -313,7 +313,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 2)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 2)) : (apbaMaskRegister & ~(UInt32(1) << 2))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 2)) : (apbaMaskRegister & ~(UInt32(1) << 2)))
         }
     }
     /// GCLK APB Clock Enable
@@ -323,7 +323,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 3)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 3)) : (apbaMaskRegister & ~(UInt32(1) << 3))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 3)) : (apbaMaskRegister & ~(UInt32(1) << 3)))
         }
     }
     /// WDT APB Clock Enable
@@ -333,7 +333,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 4)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 4)) : (apbaMaskRegister & ~(UInt32(1) << 4))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 4)) : (apbaMaskRegister & ~(UInt32(1) << 4)))
         }
     }
     /// RTC APB Clock Enable
@@ -343,7 +343,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 5)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 5)) : (apbaMaskRegister & ~(UInt32(1) << 5))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 5)) : (apbaMaskRegister & ~(UInt32(1) << 5)))
         }
     }
     /// EIC APB Clock Enable
@@ -353,7 +353,7 @@ struct PowerManager {
             (apbaMaskRegister & (UInt32(1) << 6)) != 0
         }
         set {
-            apbaMaskRegister = newValue ? (apbaMaskRegister | (UInt32(1) << 6)) : (apbaMaskRegister & ~(UInt32(1) << 6))
+            apbaMaskRegister = (newValue ? (apbaMaskRegister | (UInt32(1) << 6)) : (apbaMaskRegister & ~(UInt32(1) << 6)))
         }
     }
     // MARK: - APBBMASK - APBB Mask (Offset 0x1C, 32-bit)
@@ -370,10 +370,10 @@ struct PowerManager {
     @inline(__always)
     static var apbbMaskRegister: UInt32 {
         get {
-            _volatileRegisterReadUInt32(PM_BASE + 0x1C)
+            halgenMMIOReadUInt32(PM_BASE + 0x1C)
         }
         set {
-            _volatileRegisterWriteUInt32(PM_BASE + 0x1C, newValue)
+            halgenMMIOWriteUInt32(PM_BASE + 0x1C, newValue)
         }
     }
 
@@ -384,7 +384,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 0)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 0)) : (apbbMaskRegister & ~(UInt32(1) << 0))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 0)) : (apbbMaskRegister & ~(UInt32(1) << 0)))
         }
     }
     /// DSU APB Clock Enable
@@ -394,7 +394,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 1)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 1)) : (apbbMaskRegister & ~(UInt32(1) << 1))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 1)) : (apbbMaskRegister & ~(UInt32(1) << 1)))
         }
     }
     /// NVMCTRL APB Clock Enable
@@ -404,7 +404,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 2)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 2)) : (apbbMaskRegister & ~(UInt32(1) << 2))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 2)) : (apbbMaskRegister & ~(UInt32(1) << 2)))
         }
     }
     /// PORT APB Clock Enable
@@ -414,7 +414,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 3)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 3)) : (apbbMaskRegister & ~(UInt32(1) << 3))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 3)) : (apbbMaskRegister & ~(UInt32(1) << 3)))
         }
     }
     /// DMAC APB Clock Enable
@@ -424,7 +424,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 4)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 4)) : (apbbMaskRegister & ~(UInt32(1) << 4))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 4)) : (apbbMaskRegister & ~(UInt32(1) << 4)))
         }
     }
     /// USB APB Clock Enable
@@ -434,7 +434,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 5)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 5)) : (apbbMaskRegister & ~(UInt32(1) << 5))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 5)) : (apbbMaskRegister & ~(UInt32(1) << 5)))
         }
     }
     /// HMATRIX APB Clock Enable
@@ -444,7 +444,7 @@ struct PowerManager {
             (apbbMaskRegister & (UInt32(1) << 6)) != 0
         }
         set {
-            apbbMaskRegister = newValue ? (apbbMaskRegister | (UInt32(1) << 6)) : (apbbMaskRegister & ~(UInt32(1) << 6))
+            apbbMaskRegister = (newValue ? (apbbMaskRegister | (UInt32(1) << 6)) : (apbbMaskRegister & ~(UInt32(1) << 6)))
         }
     }
     // MARK: - APBCMASK - APBC Mask (Offset 0x20, 32-bit)
@@ -471,10 +471,10 @@ struct PowerManager {
     @inline(__always)
     static var apbcMaskRegister: UInt32 {
         get {
-            _volatileRegisterReadUInt32(PM_BASE + 0x20)
+            halgenMMIOReadUInt32(PM_BASE + 0x20)
         }
         set {
-            _volatileRegisterWriteUInt32(PM_BASE + 0x20, newValue)
+            halgenMMIOWriteUInt32(PM_BASE + 0x20, newValue)
         }
     }
 
@@ -485,7 +485,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 0)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 0)) : (apbcMaskRegister & ~(UInt32(1) << 0))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 0)) : (apbcMaskRegister & ~(UInt32(1) << 0)))
         }
     }
     /// EVSYS APB Clock Enable
@@ -495,7 +495,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 1)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 1)) : (apbcMaskRegister & ~(UInt32(1) << 1))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 1)) : (apbcMaskRegister & ~(UInt32(1) << 1)))
         }
     }
     /// SERCOM0 APB Clock Enable
@@ -505,7 +505,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 2)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 2)) : (apbcMaskRegister & ~(UInt32(1) << 2))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 2)) : (apbcMaskRegister & ~(UInt32(1) << 2)))
         }
     }
     /// SERCOM1 APB Clock Enable
@@ -515,7 +515,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 3)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 3)) : (apbcMaskRegister & ~(UInt32(1) << 3))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 3)) : (apbcMaskRegister & ~(UInt32(1) << 3)))
         }
     }
     /// SERCOM2 APB Clock Enable
@@ -525,7 +525,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 4)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 4)) : (apbcMaskRegister & ~(UInt32(1) << 4))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 4)) : (apbcMaskRegister & ~(UInt32(1) << 4)))
         }
     }
     /// SERCOM3 APB Clock Enable
@@ -535,7 +535,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 5)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 5)) : (apbcMaskRegister & ~(UInt32(1) << 5))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 5)) : (apbcMaskRegister & ~(UInt32(1) << 5)))
         }
     }
     /// TCC0 APB Clock Enable
@@ -545,7 +545,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 8)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 8)) : (apbcMaskRegister & ~(UInt32(1) << 8))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 8)) : (apbcMaskRegister & ~(UInt32(1) << 8)))
         }
     }
     /// TCC1 APB Clock Enable
@@ -555,7 +555,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 9)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 9)) : (apbcMaskRegister & ~(UInt32(1) << 9))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 9)) : (apbcMaskRegister & ~(UInt32(1) << 9)))
         }
     }
     /// TCC2 APB Clock Enable
@@ -565,7 +565,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 10)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 10)) : (apbcMaskRegister & ~(UInt32(1) << 10))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 10)) : (apbcMaskRegister & ~(UInt32(1) << 10)))
         }
     }
     /// TC3 APB Clock Enable
@@ -575,7 +575,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 11)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 11)) : (apbcMaskRegister & ~(UInt32(1) << 11))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 11)) : (apbcMaskRegister & ~(UInt32(1) << 11)))
         }
     }
     /// TC4 APB Clock Enable
@@ -585,7 +585,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 12)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 12)) : (apbcMaskRegister & ~(UInt32(1) << 12))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 12)) : (apbcMaskRegister & ~(UInt32(1) << 12)))
         }
     }
     /// TC5 APB Clock Enable
@@ -595,7 +595,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 13)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 13)) : (apbcMaskRegister & ~(UInt32(1) << 13))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 13)) : (apbcMaskRegister & ~(UInt32(1) << 13)))
         }
     }
     /// ADC APB Clock Enable
@@ -605,7 +605,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 16)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 16)) : (apbcMaskRegister & ~(UInt32(1) << 16))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 16)) : (apbcMaskRegister & ~(UInt32(1) << 16)))
         }
     }
     /// AC APB Clock Enable
@@ -615,7 +615,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 17)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 17)) : (apbcMaskRegister & ~(UInt32(1) << 17))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 17)) : (apbcMaskRegister & ~(UInt32(1) << 17)))
         }
     }
     /// DAC APB Clock Enable
@@ -625,7 +625,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 18)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 18)) : (apbcMaskRegister & ~(UInt32(1) << 18))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 18)) : (apbcMaskRegister & ~(UInt32(1) << 18)))
         }
     }
     /// PTC APB Clock Enable
@@ -635,7 +635,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 19)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 19)) : (apbcMaskRegister & ~(UInt32(1) << 19))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 19)) : (apbcMaskRegister & ~(UInt32(1) << 19)))
         }
     }
     /// I2S APB Clock Enable
@@ -645,7 +645,7 @@ struct PowerManager {
             (apbcMaskRegister & (UInt32(1) << 20)) != 0
         }
         set {
-            apbcMaskRegister = newValue ? (apbcMaskRegister | (UInt32(1) << 20)) : (apbcMaskRegister & ~(UInt32(1) << 20))
+            apbcMaskRegister = (newValue ? (apbcMaskRegister | (UInt32(1) << 20)) : (apbcMaskRegister & ~(UInt32(1) << 20)))
         }
     }
     // MARK: - INTENCLR - Interrupt Enable Clear (Offset 0x34, 8-bit)
@@ -656,10 +656,10 @@ struct PowerManager {
     @inline(__always)
     static var interruptEnableClearRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x34)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x34))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x34)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x34, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -681,10 +681,10 @@ struct PowerManager {
     @inline(__always)
     static var interruptEnableSetRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x35)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x35))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x35)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x35, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -706,10 +706,10 @@ struct PowerManager {
     @inline(__always)
     static var interruptFlagRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x36)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x36))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x36)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(PM_BASE + 0x36, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -736,7 +736,7 @@ struct PowerManager {
     @inline(__always)
     static var resetCauseRegister: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: PM_BASE + 0x38)!.pointee)
+            UInt32(halgenMMIOReadUInt8(PM_BASE + 0x38))
         }
 
     }

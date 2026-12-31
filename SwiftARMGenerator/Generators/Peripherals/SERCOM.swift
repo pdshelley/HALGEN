@@ -370,6 +370,7 @@ private func buildSERCOMBitfieldAccessors(
         let accessorType = svdBitfieldAccessorType(bitWidth: bitWidth)
         let getter = fieldIsWriteOnly ? nil : "get { \(svdBitfieldGetterExpression(parentExpression: parentExpression, bitOffset: bitOffset, bitWidth: bitWidth)) }"
         let setter = sercomBuildBitfieldSetter(
+            register: register,
             field: field,
             bitOffset: bitOffset,
             bitWidth: bitWidth,
@@ -426,6 +427,7 @@ private func buildSERCOMBitfieldAccessors(
 }
 
 private func sercomBuildBitfieldSetter(
+    register: SVDRegister,
     field: SVDField,
     bitOffset: Int,
     bitWidth: Int,
@@ -435,65 +437,66 @@ private func sercomBuildBitfieldSetter(
     baseName: String,
     baseOffset: UInt64
 ) -> String? {
-    if registerAccess == "read-only" && writeBehavior != .writeOneToClear {
-        return nil
-    }
-    if fieldAccessIsReadOnly(field.access) && writeBehavior != .writeOneToClear {
+    if svdAccessIsReadOnly(registerAccess) || fieldAccessIsReadOnly(field.access) {
         return nil
     }
 
-    if writeBehavior == .writeOneToClear {
+    let fieldSemantics = svdWriteSemantics(modifiedWriteValues: field.modifiedWriteValues)
+    if fieldSemantics == .writeOne || writeBehavior == .writeOneToClear {
         return sercomBuildWriteOneToClearBitfieldSetter(
             baseName: baseName,
             baseOffset: baseOffset,
+            registerSize: register.size ?? 32,
             fieldOffset: bitOffset,
             fieldWidth: bitWidth
         )
     }
 
-    // Write-only fields: no getter (handled by caller), but setter uses parent RMW
-    // to avoid clobbering adjacent readable fields in the same register.
-    if field.access == "write-only" {
-        if bitWidth == 1 {
-            return "set { \(parentExpression) = (\(parentExpression) & ~(UInt32(1) << \(bitOffset))) | (newValue ? UInt32(1) << \(bitOffset) : 0) }"
-        }
-        let mask = hexLiteral((UInt64(1) << UInt64(bitWidth)) - 1)
-        return "set { \(parentExpression) = (\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue & \(mask)) << \(bitOffset)) }"
-    }
-
+    // Read-modify-write of a normal field. If the register has write-one fields,
+    // clear those bits in the written value so the 1s read back are not written
+    // again (which would clear flags or change enables as a side effect).
+    let preserveMask = svdWriteOneFieldMask(register)
+    let keep = preserveMask == 0 ? "" : " & ~" + hexLiteral(UInt64(preserveMask), minimumDigits: 2)
     if bitWidth == 1 {
-        return "set { \(parentExpression) = (\(parentExpression) & ~(UInt32(1) << \(bitOffset))) | (newValue ? UInt32(1) << \(bitOffset) : 0) }"
+        return "set { \(parentExpression) = ((\(parentExpression) & ~(UInt32(1) << \(bitOffset))) | (newValue ? UInt32(1) << \(bitOffset) : 0))\(keep) }"
     }
-
     let mask = hexLiteral((UInt64(1) << UInt64(bitWidth)) - 1)
-    return "set { \(parentExpression) = (\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue & \(mask)) << \(bitOffset)) }"
+    return "set { \(parentExpression) = ((\(parentExpression) & ~(UInt32(\(mask)) << \(bitOffset))) | ((newValue & \(mask)) << \(bitOffset)))\(keep) }"
 }
 
 private func sercomBuildWriteOneToClearBitfieldSetter(
     baseName: String,
     baseOffset: UInt64,
+    registerSize: Int,
     fieldOffset: Int,
     fieldWidth: Int
 ) -> String {
-    let alignedOffset = baseOffset & ~0x3
-    let registerShift = (baseOffset & 0x3) * 8
-    let shift = UInt64(fieldOffset) + registerShift
-    let addressExpression = sercomRegisterAddressExpression(baseName: baseName, offset: alignedOffset)
+    // Write only this field's bits, at the register's native width. Bits written
+    // as 0 are left unchanged by write-one semantics, so no read is needed and
+    // other flags are not cleared.
+    let addressExpression = sercomRegisterAddressExpression(baseName: baseName, offset: baseOffset)
+    let write: (String) -> String = { value in
+        mmioWriteStatement(addressExpression: addressExpression, registerSize: registerSize, valueExpression: value)
+    }
 
     if fieldWidth == 1 {
-        return "set { if newValue { _volatileRegisterWriteUInt32(\(addressExpression), UInt32(1) << \(shift)) } }"
+        return "set { if newValue { \(write("UInt32(1) << \(fieldOffset)")) } }"
     }
 
     let fieldMask = hexLiteral(svdBitfieldMask(bitWidth: fieldWidth))
-    let writeMask = hexLiteral(svdBitfieldMask(bitWidth: fieldWidth) << shift, minimumDigits: 8)
-    return "set { if newValue != 0 { _volatileRegisterWriteUInt32(\(addressExpression), ((newValue & \(fieldMask)) << \(shift)) & \(writeMask)) } }"
+    return "set { if newValue != 0 { \(write("((newValue & \(fieldMask)) << \(fieldOffset))")) } }"
 }
+
 
 private func sercomRegisterAddressExpression(baseName: String, offset: UInt64) -> String {
     svdRegisterAddressExpression(baseName: baseName, offset: offset)
 }
 
 private func sercomWriteBehavior(for register: SVDRegister) -> SVDRegisterWriteBehavior {
+    // SVD modifiedWriteValues (from the vendor SVD or patches/<Device>.json) wins.
+    if svdRegisterWriteSemantics(register) == .writeOne {
+        return .writeOneToClear
+    }
     switch cleanedSVDName(register.name) {
     case "INTFLAG":
         return .writeOneToClear
@@ -594,11 +597,11 @@ private func sercomResetHelper(baseName: String) -> String {
         /// so that the hardware reset sequence completes reliably.
         @inlinable @inline(__always)
         static func reset() {
-            _volatileRegisterWriteUInt32(\(baseName), 0)
-            while (_volatileRegisterReadUInt32(\(baseName) + 0x1C) & (UInt32(1) << 1)) != 0 {}
-            _volatileRegisterWriteUInt32(\(baseName), UInt32(1))
-            while (_volatileRegisterReadUInt32(\(baseName) + 0x1C) & UInt32(1)) != 0
-                || (_volatileRegisterReadUInt32(\(baseName)) & UInt32(1)) != 0 {}
+            halgenMMIOWriteUInt32(\(baseName), 0)
+            while (halgenMMIOReadUInt32(\(baseName) + 0x1C) & (UInt32(1) << 1)) != 0 {}
+            halgenMMIOWriteUInt32(\(baseName), UInt32(1))
+            while (halgenMMIOReadUInt32(\(baseName) + 0x1C) & UInt32(1)) != 0
+                || (halgenMMIOReadUInt32(\(baseName)) & UInt32(1)) != 0 {}
         }
 
     """

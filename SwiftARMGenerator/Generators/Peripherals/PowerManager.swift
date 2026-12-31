@@ -171,6 +171,10 @@ private func pmBitfieldData(
 }
 
 private func pmWriteBehavior(for register: SVDRegister) -> SVDRegisterWriteBehavior {
+    // SVD modifiedWriteValues (from the vendor SVD or patches/<Device>.json) wins.
+    if svdRegisterWriteSemantics(register) == .writeOne {
+        return .writeOneToClear
+    }
     switch register.name {
     case "INTENCLR", "INTENSET", "INTFLAG":
         return .writeOneToClear

@@ -2,5 +2,699 @@
   "format": "halgen-svd-patch",
   "version": 1,
   "device": "ATSAMD21E18A",
-  "patches": []
+  "patches": [
+    {
+      "path": "AC.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "AC.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "AC.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "ADC.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "ADC.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "ADC.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "DAC.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "DAC.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "DAC.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "DMAC.CHINTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "CHINTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "DMAC.CHINTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "CHINTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "DMAC.CHINTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "CHINTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "EIC.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "EIC.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "EIC.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "EVSYS.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "EVSYS.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "EVSYS.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "I2S.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "I2S.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "I2S.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "NVMCTRL.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "NVMCTRL.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "NVMCTRL.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "PM.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "PM.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "PM.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE0.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE0.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE0.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE1.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE1.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE1.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE2.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE2.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "RTC.MODE2.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CM.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CM.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CM.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CS.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CS.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CS.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.SPI.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.SPI.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.SPI.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.USART.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.USART.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.USART.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SYSCTRL.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SYSCTRL.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SYSCTRL.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT8.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT8.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT8.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT16.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT16.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT16.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT32.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT32.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TC3.COUNT32.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TCC0.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TCC0.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "TCC0.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "WDT.INTENCLR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTENCLR bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "WDT.INTENSET",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "INTENSET bits are enabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "WDT.INTFLAG",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "INTFLAG bits are cleared or disabled by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "SERCOM0.I2CM.STATUS.BUSERR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CM STATUS.BUSERR is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CM.STATUS.ARBLOST",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CM STATUS.ARBLOST is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CM.STATUS.LOWTOUT",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CM STATUS.LOWTOUT is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CM.STATUS.MEXTTOUT",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CM STATUS.MEXTTOUT is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CM.STATUS.SEXTTOUT",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CM STATUS.SEXTTOUT is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CM.STATUS.LENERR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CM STATUS.LENERR is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CS.STATUS.BUSERR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CS STATUS.BUSERR is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CS.STATUS.COLL",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CS STATUS.COLL is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CS.STATUS.LOWTOUT",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CS STATUS.LOWTOUT is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CS.STATUS.SEXTTOUT",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CS STATUS.SEXTTOUT is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.I2CS.STATUS.HS",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM I2CS STATUS.HS is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.SPI.STATUS.BUFOVF",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM SPI STATUS.BUFOVF is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.USART.STATUS.PERR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM USART STATUS.PERR is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.USART.STATUS.FERR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM USART STATUS.FERR is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.USART.STATUS.BUFOVF",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM USART STATUS.BUFOVF is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.USART.STATUS.ISF",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM USART STATUS.ISF is cleared by writing 1"
+    },
+    {
+      "path": "SERCOM0.USART.STATUS.COLL",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "SERCOM USART STATUS.COLL is cleared by writing 1"
+    },
+    {
+      "path": "DMAC.INTPEND.TERR",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "DMAC INTPEND.TERR is cleared by writing 1"
+    },
+    {
+      "path": "DMAC.INTPEND.TCMPL",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "DMAC INTPEND.TCMPL is cleared by writing 1"
+    },
+    {
+      "path": "DMAC.INTPEND.SUSP",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "DMAC INTPEND.SUSP is cleared by writing 1"
+    },
+    {
+      "path": "DMAC.SWTRIGCTRL",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "DMAC SWTRIGCTRL channels are triggered by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.EPINTFLAG%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "EPINTFLAG bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.EPINTENCLR%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "EPINTENCLR bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.DEVICE.EPINTENSET%s",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "EPINTENSET bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.PINTFLAG%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "PINTFLAG bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.PINTENCLR%s",
+      "set": {
+        "modifiedWriteValues": "oneToClear"
+      },
+      "reason": "PINTENCLR bits are changed by writing 1; writing 0 has no effect"
+    },
+    {
+      "path": "USB.HOST.PINTENSET%s",
+      "set": {
+        "modifiedWriteValues": "oneToSet"
+      },
+      "reason": "PINTENSET bits are changed by writing 1; writing 0 has no effect"
+    }
+  ]
 }

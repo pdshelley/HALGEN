@@ -55,7 +55,7 @@ struct SVDCodeGenerator {
     var namingDictionary: NamingDictionary? = nil
     var generatedOnly = false
 
-    func generate(for decodedFile: DecodedSVDFile) -> GeneratedDeviceOutput {
+    func generate(for decodedFile: DecodedSVDFile) throws -> GeneratedDeviceOutput {
         let loader = ChipDocumentationLoader()
         loader.directory = documentationDirectory
         loader.generatedOnly = generatedOnly
@@ -70,10 +70,12 @@ struct SVDCodeGenerator {
         let generatedFiles = pipeline.run(device: decodedFile.device, documentation: loader)
         let moduleName = decodedFile.device.generatedSwiftModuleName
 
+        try svdValidateRegisterSizes(decodedFile.device)
+
         var files = staticSupportFiles(
             moduleName: moduleName,
             includeGPIO: generatedFiles.contains { $0.fileName == "GPIO.swift" }
-        ) + generatedFiles
+        ) + mmioSupportFiles(moduleName: moduleName) + generatedFiles
 
         if generatedOnly {
             files = files.map { file in
@@ -114,6 +116,24 @@ private extension SVDCodeGenerator {
                 moduleName: moduleName,
                 fileName: "DigitalValue.swift",
                 templatePath: "Sources/CoreARM/DigitalValue.swift"
+            )
+        ]
+    }
+
+    /// The single volatile MMIO primitive: Swift declarations plus their C implementations.
+    func mmioSupportFiles(moduleName: String) -> [GeneratedCodeFile] {
+        [
+            GeneratedCodeFile(
+                fileName: "MMIO.swift",
+                content: generatedMMIOSwiftSource(moduleName: moduleName),
+                subdirectory: "",
+                relativePathOverride: "Sources/\(moduleName)/MMIO.swift"
+            ),
+            GeneratedCodeFile(
+                fileName: "MMIO.c",
+                content: generatedMMIOCSource(),
+                subdirectory: "",
+                relativePathOverride: "Sources/\(moduleName)/MMIO.c"
             )
         ]
     }

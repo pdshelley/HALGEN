@@ -10,9 +10,3 @@ public func noOperation() {
 public func noOpperation() {
     noOperation()
 }
-
-/// Runs a critical section wrapper used by generated 16-bit register accessors.
-@inline(__always)
-public func atomic<T>(block: () -> T) -> T {
-    block()
-}

@@ -223,26 +223,11 @@ private func generateDMACRegister(
 }
 
 private func dmacBuildRegisterGetter(addressExpression: String, offset: UInt64, registerSize: Int) -> String {
-    switch registerSize {
-    case 8:
-        return """
-        get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: \(addressExpression))!.pointee)
-        }
-        """
-    case 16:
-        return """
-        get {
-            UInt32(UnsafeMutablePointer<UInt16>(bitPattern: \(addressExpression))!.pointee)
-        }
-        """
-    default:
-        return """
-        get {
-            UnsafeMutablePointer<UInt32>(bitPattern: \(addressExpression))!.pointee
-        }
-        """
-    }
+    buildSVDRegisterGetter(
+        addressExpression: addressExpression,
+        offset: offset,
+        registerSize: registerSize
+    )
 }
 
 private func dmacBuildRegisterSetter(
@@ -251,57 +236,12 @@ private func dmacBuildRegisterSetter(
     registerSize: Int,
     writeBehavior: SVDRegisterWriteBehavior
 ) -> String {
-    if writeBehavior == .writeOneToClear {
-        return dmacBuildDirectRegisterSetter(
-            addressExpression: addressExpression,
-            offset: offset,
-            registerSize: registerSize
-        )
-    }
-
-    switch registerSize {
-    case 8:
-        return """
-        set {
-            UnsafeMutablePointer<UInt8>(bitPattern: \(addressExpression))!.pointee = UInt8(newValue & 0xFF)
-        }
-        """
-    case 16:
-        return """
-        set {
-            UnsafeMutablePointer<UInt16>(bitPattern: \(addressExpression))!.pointee = UInt16(newValue & 0xFFFF)
-        }
-        """
-    default:
-        return """
-        set {
-            UnsafeMutablePointer<UInt32>(bitPattern: \(addressExpression))!.pointee = newValue
-        }
-        """
-    }
-}
-
-private func dmacBuildDirectRegisterSetter(addressExpression: String, offset: UInt64, registerSize: Int) -> String {
-    switch registerSize {
-    case 8:
-        return """
-        set {
-            UnsafeMutablePointer<UInt8>(bitPattern: \(addressExpression))!.pointee = UInt8(newValue & 0xFF)
-        }
-        """
-    case 16:
-        return """
-        set {
-            UnsafeMutablePointer<UInt16>(bitPattern: \(addressExpression))!.pointee = UInt16(newValue & 0xFFFF)
-        }
-        """
-    default:
-        return """
-        set {
-            UnsafeMutablePointer<UInt32>(bitPattern: \(addressExpression))!.pointee = newValue
-        }
-        """
-    }
+    buildSVDRegisterSetter(
+        addressExpression: addressExpression,
+        offset: offset,
+        registerSize: registerSize,
+        writeBehavior: writeBehavior
+    )
 }
 
 // MARK: - Register Generation Data
@@ -330,6 +270,7 @@ private func dmacRegisterForGeneration(_ register: SVDRegister) -> SVDRegister {
         dim: register.dim,
         dimIncrement: register.dimIncrement,
         dimIndex: register.dimIndex,
+        modifiedWriteValues: register.modifiedWriteValues,
         fields: []
     )
 }
@@ -393,6 +334,10 @@ private func dmacBitfieldData(
 }
 
 private func dmacWriteBehavior(for register: SVDRegister) -> SVDRegisterWriteBehavior {
+    // SVD modifiedWriteValues (from the vendor SVD or patches/<Device>.json) wins.
+    if svdRegisterWriteSemantics(register) == .writeOne {
+        return .writeOneToClear
+    }
     switch register.name {
     case "SWTRIGCTRL", "CHINTENCLR", "CHINTENSET", "CHINTFLAG":
         return .writeOneToClear

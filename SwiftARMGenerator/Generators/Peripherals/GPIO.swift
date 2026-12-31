@@ -209,13 +209,33 @@ private func buildRegisterProperty(
     let offset = addressOffset + UInt64(elementIndex ?? 0) * (register.dimIncrement ?? 0)
     let addressExpression = registerAddressExpression(baseName: "\(portName)_BASE", offset: offset)
     let access = suppData?.access ?? register.access ?? "read-write"
-    let isReadOnly = access == "read-only"
+    let isReadOnly = svdAccessIsReadOnly(access)
+
     let registerDocumentation: String
     if let suppDocs = suppData?.documentation, suppDocs.isEmpty == false {
         registerDocumentation = makeDocumentationComment(body: suppDocs)
     } else {
         let description = register.description ?? registerName
         registerDocumentation = makeRegisterDocumentation(registerName: registerName, description: description, register: register)
+    }
+
+    // Write-only registers (PORT WRCONFIG) get no getter. Swift has no
+    // setter-only properties, so they are emitted as a write function.
+    if svdAccessIsWriteOnly(access) {
+        let write = mmioWriteStatement(
+            addressExpression: addressExpression,
+            registerSize: register.size ?? 32,
+            valueExpression: "value"
+        )
+        return """
+
+            \(registerDocumentation)
+            @inline(__always)
+            static func \(writeOnlyFunctionName(variableName))(_ value: UInt32) {
+                \(write)
+            }
+
+    """
     }
 
     return """
@@ -407,36 +427,36 @@ private func buildPortGroupHelpers(portName: String) -> String {
             static func setPeripheralMux(pin: UInt32, function: PeripheralFunction) {
                 let pmuxIndex = pin / 2
                 let isEven = pin % 2 == 0
-                let addr = UnsafeMutablePointer<UInt8>(bitPattern: \(portName)_BASE + 0x30 + UInt(pmuxIndex))!
-                let current = addr.pointee
+                let addr = \(portName)_BASE + 0x30 + UInt(pmuxIndex)
+                let current = halgenMMIOReadUInt8(addr)
                 if isEven {
-                    addr.pointee = (current & 0xF0) | function.rawValue
+                    halgenMMIOWriteUInt8(addr, (current & 0xF0) | function.rawValue)
                 } else {
-                    addr.pointee = (current & 0x0F) | (function.rawValue << 4)
+                    halgenMMIOWriteUInt8(addr, (current & 0x0F) | (function.rawValue << 4))
                 }
             }
 
             /// Enable or disable the peripheral multiplexer for a pin.
             @inlinable @inline(__always)
             static func setPeripheralMuxEnable(pin: UInt32, enabled: Bool) {
-                let addr = UnsafeMutablePointer<UInt8>(bitPattern: \(portName)_BASE + 0x40 + UInt(pin))!
-                let current = addr.pointee
+                let addr = \(portName)_BASE + 0x40 + UInt(pin)
+                let current = halgenMMIOReadUInt8(addr)
                 if enabled {
-                    addr.pointee = current | 0x01
+                    halgenMMIOWriteUInt8(addr, current | 0x01)
                 } else {
-                    addr.pointee = current & ~0x01
+                    halgenMMIOWriteUInt8(addr, current & ~0x01)
                 }
             }
 
             /// Enable or disable the input buffer for a pin.
             @inlinable @inline(__always)
             static func setInputEnable(pin: UInt32, enabled: Bool) {
-                let addr = UnsafeMutablePointer<UInt8>(bitPattern: \(portName)_BASE + 0x40 + UInt(pin))!
-                let current = addr.pointee
+                let addr = \(portName)_BASE + 0x40 + UInt(pin)
+                let current = halgenMMIOReadUInt8(addr)
                 if enabled {
-                    addr.pointee = current | 0x02
+                    halgenMMIOWriteUInt8(addr, current | 0x02)
                 } else {
-                    addr.pointee = current & ~0x02
+                    halgenMMIOWriteUInt8(addr, current & ~0x02)
                 }
             }
 

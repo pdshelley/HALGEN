@@ -151,10 +151,10 @@ struct DMAC {
     @inline(__always)
     static var control: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt16>(bitPattern: DMAC_BASE)!.pointee)
+            UInt32(halgenMMIOReadUInt16(DMAC_BASE))
         }
         set {
-            UnsafeMutablePointer<UInt16>(bitPattern: DMAC_BASE)!.pointee = UInt16(newValue & 0xFFFF)
+            halgenMMIOWriteUInt16(DMAC_BASE, UInt16(truncatingIfNeeded: newValue))
         }
     }
 
@@ -165,7 +165,7 @@ struct DMAC {
             (control & (UInt32(1) << 0)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 0)) : (control & ~(UInt32(1) << 0))
+            control = (newValue ? (control | (UInt32(1) << 0)) : (control & ~(UInt32(1) << 0)))
         }
     }
     /// DMA Enable
@@ -175,7 +175,7 @@ struct DMAC {
             (control & (UInt32(1) << 1)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 1)) : (control & ~(UInt32(1) << 1))
+            control = (newValue ? (control | (UInt32(1) << 1)) : (control & ~(UInt32(1) << 1)))
         }
     }
     /// CRC Enable
@@ -185,7 +185,7 @@ struct DMAC {
             (control & (UInt32(1) << 2)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 2)) : (control & ~(UInt32(1) << 2))
+            control = (newValue ? (control | (UInt32(1) << 2)) : (control & ~(UInt32(1) << 2)))
         }
     }
     /// Priority Level 0 Enable
@@ -195,7 +195,7 @@ struct DMAC {
             (control & (UInt32(1) << 8)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 8)) : (control & ~(UInt32(1) << 8))
+            control = (newValue ? (control | (UInt32(1) << 8)) : (control & ~(UInt32(1) << 8)))
         }
     }
     /// Priority Level 1 Enable
@@ -205,7 +205,7 @@ struct DMAC {
             (control & (UInt32(1) << 9)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 9)) : (control & ~(UInt32(1) << 9))
+            control = (newValue ? (control | (UInt32(1) << 9)) : (control & ~(UInt32(1) << 9)))
         }
     }
     /// Priority Level 2 Enable
@@ -215,7 +215,7 @@ struct DMAC {
             (control & (UInt32(1) << 10)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 10)) : (control & ~(UInt32(1) << 10))
+            control = (newValue ? (control | (UInt32(1) << 10)) : (control & ~(UInt32(1) << 10)))
         }
     }
     /// Priority Level 3 Enable
@@ -225,7 +225,7 @@ struct DMAC {
             (control & (UInt32(1) << 11)) != 0
         }
         set {
-            control = newValue ? (control | (UInt32(1) << 11)) : (control & ~(UInt32(1) << 11))
+            control = (newValue ? (control | (UInt32(1) << 11)) : (control & ~(UInt32(1) << 11)))
         }
     }
     // MARK: - CRCCTRL - CRC Control (Offset 0x02, 16-bit)
@@ -238,10 +238,10 @@ struct DMAC {
     @inline(__always)
     static var crcControl: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt16>(bitPattern: DMAC_BASE + 0x02)!.pointee)
+            UInt32(halgenMMIOReadUInt16(DMAC_BASE + 0x02))
         }
         set {
-            UnsafeMutablePointer<UInt16>(bitPattern: DMAC_BASE + 0x02)!.pointee = UInt16(newValue & 0xFFFF)
+            halgenMMIOWriteUInt16(DMAC_BASE + 0x02, UInt16(truncatingIfNeeded: newValue))
         }
     }
 
@@ -252,7 +252,7 @@ struct DMAC {
             (crcControl >> 0) & 0x03
         }
         set {
-            crcControl = (crcControl & ~(UInt32(0x03) << 0)) | ((newValue & 0x03) << 0)
+            crcControl = ((crcControl & ~(UInt32(0x03) << 0)) | ((newValue & 0x03) << 0))
         }
     }
     /// CRC Polynomial Type
@@ -262,7 +262,7 @@ struct DMAC {
             (crcControl >> 2) & 0x03
         }
         set {
-            crcControl = (crcControl & ~(UInt32(0x03) << 2)) | ((newValue & 0x03) << 2)
+            crcControl = ((crcControl & ~(UInt32(0x03) << 2)) | ((newValue & 0x03) << 2))
         }
     }
     /// CRC Input Source
@@ -272,7 +272,7 @@ struct DMAC {
             (crcControl >> 8) & 0x3F
         }
         set {
-            crcControl = (crcControl & ~(UInt32(0x3F) << 8)) | ((newValue & 0x3F) << 8)
+            crcControl = ((crcControl & ~(UInt32(0x3F) << 8)) | ((newValue & 0x3F) << 8))
         }
     }
     // MARK: - CRCDATAIN - CRC Data Input (Offset 0x04, 32-bit)
@@ -282,10 +282,10 @@ struct DMAC {
     @inline(__always)
     static var crcDataInput: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x04)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x04)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x04)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x04, newValue)
         }
     }
 
@@ -296,10 +296,10 @@ struct DMAC {
     @inline(__always)
     static var crcChecksum: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x08)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x08)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x08)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x08, newValue)
         }
     }
 
@@ -312,10 +312,10 @@ struct DMAC {
     @inline(__always)
     static var crcStatus: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x0C)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x0C))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x0C)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x0C, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -326,7 +326,7 @@ struct DMAC {
             (crcStatus & (UInt32(1) << 0)) != 0
         }
         set {
-            crcStatus = newValue ? (crcStatus | (UInt32(1) << 0)) : (crcStatus & ~(UInt32(1) << 0))
+            crcStatus = (newValue ? (crcStatus | (UInt32(1) << 0)) : (crcStatus & ~(UInt32(1) << 0)))
         }
     }
     /// CRC Zero
@@ -345,10 +345,10 @@ struct DMAC {
     @inline(__always)
     static var debugControl: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x0D)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x0D))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x0D)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x0D, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -359,7 +359,7 @@ struct DMAC {
             (debugControl & (UInt32(1) << 0)) != 0
         }
         set {
-            debugControl = newValue ? (debugControl | (UInt32(1) << 0)) : (debugControl & ~(UInt32(1) << 0))
+            debugControl = (newValue ? (debugControl | (UInt32(1) << 0)) : (debugControl & ~(UInt32(1) << 0)))
         }
     }
     // MARK: - QOSCTRL - QOS Control (Offset 0x0E, 8-bit)
@@ -372,10 +372,10 @@ struct DMAC {
     @inline(__always)
     static var qosControl: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x0E)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x0E))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x0E)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x0E, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -386,7 +386,7 @@ struct DMAC {
             (qosControl >> 0) & 0x03
         }
         set {
-            qosControl = (qosControl & ~(UInt32(0x03) << 0)) | ((newValue & 0x03) << 0)
+            qosControl = ((qosControl & ~(UInt32(0x03) << 0)) | ((newValue & 0x03) << 0))
         }
     }
     /// Fetch Quality of Service
@@ -396,7 +396,7 @@ struct DMAC {
             (qosControl >> 2) & 0x03
         }
         set {
-            qosControl = (qosControl & ~(UInt32(0x03) << 2)) | ((newValue & 0x03) << 2)
+            qosControl = ((qosControl & ~(UInt32(0x03) << 2)) | ((newValue & 0x03) << 2))
         }
     }
     /// Data Transfer Quality of Service
@@ -406,7 +406,7 @@ struct DMAC {
             (qosControl >> 4) & 0x03
         }
         set {
-            qosControl = (qosControl & ~(UInt32(0x03) << 4)) | ((newValue & 0x03) << 4)
+            qosControl = ((qosControl & ~(UInt32(0x03) << 4)) | ((newValue & 0x03) << 4))
         }
     }
     // MARK: - SWTRIGCTRL - Software Trigger Control (Offset 0x10, 32-bit)
@@ -428,10 +428,10 @@ struct DMAC {
     @inline(__always)
     static var softwareTriggerControl: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x10)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x10)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x10)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x10, newValue)
         }
     }
 
@@ -570,10 +570,10 @@ struct DMAC {
     @inline(__always)
     static var priorityControl0: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x14)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x14)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x14)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x14, newValue)
         }
     }
 
@@ -584,7 +584,7 @@ struct DMAC {
             (priorityControl0 >> 0) & 0x0F
         }
         set {
-            priorityControl0 = (priorityControl0 & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0)
+            priorityControl0 = ((priorityControl0 & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0))
         }
     }
     /// Level 0 Round-Robin Scheduling Enable
@@ -594,7 +594,7 @@ struct DMAC {
             (priorityControl0 & (UInt32(1) << 7)) != 0
         }
         set {
-            priorityControl0 = newValue ? (priorityControl0 | (UInt32(1) << 7)) : (priorityControl0 & ~(UInt32(1) << 7))
+            priorityControl0 = (newValue ? (priorityControl0 | (UInt32(1) << 7)) : (priorityControl0 & ~(UInt32(1) << 7)))
         }
     }
     /// Level 1 Channel Priority Number
@@ -604,7 +604,7 @@ struct DMAC {
             (priorityControl0 >> 8) & 0x0F
         }
         set {
-            priorityControl0 = (priorityControl0 & ~(UInt32(0x0F) << 8)) | ((newValue & 0x0F) << 8)
+            priorityControl0 = ((priorityControl0 & ~(UInt32(0x0F) << 8)) | ((newValue & 0x0F) << 8))
         }
     }
     /// Level 1 Round-Robin Scheduling Enable
@@ -614,7 +614,7 @@ struct DMAC {
             (priorityControl0 & (UInt32(1) << 15)) != 0
         }
         set {
-            priorityControl0 = newValue ? (priorityControl0 | (UInt32(1) << 15)) : (priorityControl0 & ~(UInt32(1) << 15))
+            priorityControl0 = (newValue ? (priorityControl0 | (UInt32(1) << 15)) : (priorityControl0 & ~(UInt32(1) << 15)))
         }
     }
     /// Level 2 Channel Priority Number
@@ -624,7 +624,7 @@ struct DMAC {
             (priorityControl0 >> 16) & 0x0F
         }
         set {
-            priorityControl0 = (priorityControl0 & ~(UInt32(0x0F) << 16)) | ((newValue & 0x0F) << 16)
+            priorityControl0 = ((priorityControl0 & ~(UInt32(0x0F) << 16)) | ((newValue & 0x0F) << 16))
         }
     }
     /// Level 2 Round-Robin Scheduling Enable
@@ -634,7 +634,7 @@ struct DMAC {
             (priorityControl0 & (UInt32(1) << 23)) != 0
         }
         set {
-            priorityControl0 = newValue ? (priorityControl0 | (UInt32(1) << 23)) : (priorityControl0 & ~(UInt32(1) << 23))
+            priorityControl0 = (newValue ? (priorityControl0 | (UInt32(1) << 23)) : (priorityControl0 & ~(UInt32(1) << 23)))
         }
     }
     /// Level 3 Channel Priority Number
@@ -644,7 +644,7 @@ struct DMAC {
             (priorityControl0 >> 24) & 0x0F
         }
         set {
-            priorityControl0 = (priorityControl0 & ~(UInt32(0x0F) << 24)) | ((newValue & 0x0F) << 24)
+            priorityControl0 = ((priorityControl0 & ~(UInt32(0x0F) << 24)) | ((newValue & 0x0F) << 24))
         }
     }
     /// Level 3 Round-Robin Scheduling Enable
@@ -654,7 +654,7 @@ struct DMAC {
             (priorityControl0 & (UInt32(1) << 31)) != 0
         }
         set {
-            priorityControl0 = newValue ? (priorityControl0 | (UInt32(1) << 31)) : (priorityControl0 & ~(UInt32(1) << 31))
+            priorityControl0 = (newValue ? (priorityControl0 | (UInt32(1) << 31)) : (priorityControl0 & ~(UInt32(1) << 31)))
         }
     }
     // MARK: - INTPEND - Interrupt Pending (Offset 0x20, 16-bit)
@@ -671,10 +671,10 @@ struct DMAC {
     @inline(__always)
     static var interruptPending: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt16>(bitPattern: DMAC_BASE + 0x20)!.pointee)
+            UInt32(halgenMMIOReadUInt16(DMAC_BASE + 0x20))
         }
         set {
-            UnsafeMutablePointer<UInt16>(bitPattern: DMAC_BASE + 0x20)!.pointee = UInt16(newValue & 0xFFFF)
+            halgenMMIOWriteUInt16(DMAC_BASE + 0x20, UInt16(truncatingIfNeeded: newValue))
         }
     }
 
@@ -685,7 +685,7 @@ struct DMAC {
             (interruptPending >> 0) & 0x0F
         }
         set {
-            interruptPending = (interruptPending & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0)
+            interruptPending = ((interruptPending & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0)) & ~0x700
         }
     }
     /// Transfer Error
@@ -695,7 +695,7 @@ struct DMAC {
             (interruptPending & (UInt32(1) << 8)) != 0
         }
         set {
-            interruptPending = newValue ? (interruptPending | (UInt32(1) << 8)) : (interruptPending & ~(UInt32(1) << 8))
+            if newValue { interruptPending = UInt32(1) << 8 }
         }
     }
     /// Transfer Complete
@@ -705,7 +705,7 @@ struct DMAC {
             (interruptPending & (UInt32(1) << 9)) != 0
         }
         set {
-            interruptPending = newValue ? (interruptPending | (UInt32(1) << 9)) : (interruptPending & ~(UInt32(1) << 9))
+            if newValue { interruptPending = UInt32(1) << 9 }
         }
     }
     /// Channel Suspend
@@ -715,7 +715,7 @@ struct DMAC {
             (interruptPending & (UInt32(1) << 10)) != 0
         }
         set {
-            interruptPending = newValue ? (interruptPending | (UInt32(1) << 10)) : (interruptPending & ~(UInt32(1) << 10))
+            if newValue { interruptPending = UInt32(1) << 10 }
         }
     }
     /// Fetch Error
@@ -761,7 +761,7 @@ struct DMAC {
     @inline(__always)
     static var interruptStatus: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x24)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x24)
         }
 
     }
@@ -881,7 +881,7 @@ struct DMAC {
     @inline(__always)
     static var busyChannels: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x28)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x28)
         }
 
     }
@@ -1001,7 +1001,7 @@ struct DMAC {
     @inline(__always)
     static var pendingChannels: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x2C)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x2C)
         }
 
     }
@@ -1116,7 +1116,7 @@ struct DMAC {
     @inline(__always)
     static var active: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x30)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x30)
         }
 
     }
@@ -1184,10 +1184,10 @@ struct DMAC {
     @inline(__always)
     static var descriptorBaseAddress: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x34)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x34)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x34)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x34, newValue)
         }
     }
 
@@ -1198,10 +1198,10 @@ struct DMAC {
     @inline(__always)
     static var writeBackBaseAddress: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x38)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x38)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x38)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x38, newValue)
         }
     }
 
@@ -1213,10 +1213,10 @@ struct DMAC {
     @inline(__always)
     static var channelID: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x3F)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x3F))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x3F)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x3F, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -1227,7 +1227,7 @@ struct DMAC {
             (channelID >> 0) & 0x0F
         }
         set {
-            channelID = (channelID & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0)
+            channelID = ((channelID & ~(UInt32(0x0F) << 0)) | ((newValue & 0x0F) << 0))
         }
     }
     // MARK: - CHCTRLA - Channel Control A (Offset 0x40, 8-bit)
@@ -1239,10 +1239,10 @@ struct DMAC {
     @inline(__always)
     static var channelControlA: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x40)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x40))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x40)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x40, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -1253,7 +1253,7 @@ struct DMAC {
             (channelControlA & (UInt32(1) << 0)) != 0
         }
         set {
-            channelControlA = newValue ? (channelControlA | (UInt32(1) << 0)) : (channelControlA & ~(UInt32(1) << 0))
+            channelControlA = (newValue ? (channelControlA | (UInt32(1) << 0)) : (channelControlA & ~(UInt32(1) << 0)))
         }
     }
     /// Channel Enable
@@ -1263,7 +1263,7 @@ struct DMAC {
             (channelControlA & (UInt32(1) << 1)) != 0
         }
         set {
-            channelControlA = newValue ? (channelControlA | (UInt32(1) << 1)) : (channelControlA & ~(UInt32(1) << 1))
+            channelControlA = (newValue ? (channelControlA | (UInt32(1) << 1)) : (channelControlA & ~(UInt32(1) << 1)))
         }
     }
     // MARK: - CHCTRLB - Channel Control B (Offset 0x44, 32-bit)
@@ -1280,10 +1280,10 @@ struct DMAC {
     @inline(__always)
     static var channelControlB: UInt32 {
         get {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x44)!.pointee
+            halgenMMIOReadUInt32(DMAC_BASE + 0x44)
         }
         set {
-            UnsafeMutablePointer<UInt32>(bitPattern: DMAC_BASE + 0x44)!.pointee = newValue
+            halgenMMIOWriteUInt32(DMAC_BASE + 0x44, newValue)
         }
     }
 
@@ -1294,7 +1294,7 @@ struct DMAC {
             (channelControlB >> 0) & 0x07
         }
         set {
-            channelControlB = (channelControlB & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0)
+            channelControlB = ((channelControlB & ~(UInt32(0x07) << 0)) | ((newValue & 0x07) << 0))
         }
     }
     /// Channel Event Input Enable
@@ -1304,7 +1304,7 @@ struct DMAC {
             (channelControlB & (UInt32(1) << 3)) != 0
         }
         set {
-            channelControlB = newValue ? (channelControlB | (UInt32(1) << 3)) : (channelControlB & ~(UInt32(1) << 3))
+            channelControlB = (newValue ? (channelControlB | (UInt32(1) << 3)) : (channelControlB & ~(UInt32(1) << 3)))
         }
     }
     /// Channel Event Output Enable
@@ -1314,7 +1314,7 @@ struct DMAC {
             (channelControlB & (UInt32(1) << 4)) != 0
         }
         set {
-            channelControlB = newValue ? (channelControlB | (UInt32(1) << 4)) : (channelControlB & ~(UInt32(1) << 4))
+            channelControlB = (newValue ? (channelControlB | (UInt32(1) << 4)) : (channelControlB & ~(UInt32(1) << 4)))
         }
     }
     /// Channel Arbitration Level
@@ -1325,7 +1325,7 @@ struct DMAC {
             return PriorityLevel(rawValue: value) ?? .level0
         }
         set {
-            channelControlB = (channelControlB & ~(UInt32(0x03) << 5)) | ((newValue.rawValue & 0x03) << 5)
+            channelControlB = ((channelControlB & ~(UInt32(0x03) << 5)) | ((newValue.rawValue & 0x03) << 5))
         }
     }
     /// Trigger Source
@@ -1336,7 +1336,7 @@ struct DMAC {
             return TriggerSource(rawValue: value) ?? .disabled
         }
         set {
-            channelControlB = (channelControlB & ~(UInt32(0x3F) << 8)) | ((newValue.rawValue & 0x3F) << 8)
+            channelControlB = ((channelControlB & ~(UInt32(0x3F) << 8)) | ((newValue.rawValue & 0x3F) << 8))
         }
     }
     /// Trigger Action
@@ -1347,7 +1347,7 @@ struct DMAC {
             return TriggerAction(rawValue: value) ?? .block
         }
         set {
-            channelControlB = (channelControlB & ~(UInt32(0x03) << 22)) | ((newValue.rawValue & 0x03) << 22)
+            channelControlB = ((channelControlB & ~(UInt32(0x03) << 22)) | ((newValue.rawValue & 0x03) << 22))
         }
     }
     /// Software Command
@@ -1357,7 +1357,7 @@ struct DMAC {
             (channelControlB >> 24) & 0x03
         }
         set {
-            channelControlB = (channelControlB & ~(UInt32(0x03) << 24)) | ((newValue & 0x03) << 24)
+            channelControlB = ((channelControlB & ~(UInt32(0x03) << 24)) | ((newValue & 0x03) << 24))
         }
     }
     // MARK: - CHINTENCLR - Channel Interrupt Enable Clear (Offset 0x4C, 8-bit)
@@ -1370,10 +1370,10 @@ struct DMAC {
     @inline(__always)
     static var channelInterruptEnableClear: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4C)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x4C))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4C)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x4C, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -1417,10 +1417,10 @@ struct DMAC {
     @inline(__always)
     static var channelInterruptEnableSet: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4D)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x4D))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4D)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x4D, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -1464,10 +1464,10 @@ struct DMAC {
     @inline(__always)
     static var channelInterruptFlag: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4E)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x4E))
         }
         set {
-            UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4E)!.pointee = UInt8(newValue & 0xFF)
+            halgenMMIOWriteUInt8(DMAC_BASE + 0x4E, UInt8(truncatingIfNeeded: newValue))
         }
     }
 
@@ -1511,7 +1511,7 @@ struct DMAC {
     @inline(__always)
     static var channelStatus: UInt32 {
         get {
-            UInt32(UnsafeMutablePointer<UInt8>(bitPattern: DMAC_BASE + 0x4F)!.pointee)
+            UInt32(halgenMMIOReadUInt8(DMAC_BASE + 0x4F))
         }
 
     }

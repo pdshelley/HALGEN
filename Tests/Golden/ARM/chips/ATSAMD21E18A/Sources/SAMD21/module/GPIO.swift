@@ -30,10 +30,10 @@ struct GPIO {
         @inline(__always)
         static var dataDirection: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE)
+                halgenMMIOReadUInt32(PORTA_BASE)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE, newValue)
             }
         }
 
@@ -41,10 +41,10 @@ struct GPIO {
         @inline(__always)
         static var dataDirectionClear: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x04)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x04)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x04, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x04, newValue)
             }
         }
 
@@ -52,10 +52,10 @@ struct GPIO {
         @inline(__always)
         static var dataDirectionSet: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x08)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x08)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x08, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x08, newValue)
             }
         }
 
@@ -63,10 +63,10 @@ struct GPIO {
         @inline(__always)
         static var dataDirectionToggle: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x0C)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x0C)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x0C, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x0C, newValue)
             }
         }
 
@@ -74,10 +74,10 @@ struct GPIO {
         @inline(__always)
         static var dataRegister: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x10)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x10)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x10, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x10, newValue)
             }
         }
 
@@ -85,10 +85,10 @@ struct GPIO {
         @inline(__always)
         static var dataRegisterClear: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x14)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x14)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x14, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x14, newValue)
             }
         }
 
@@ -96,10 +96,10 @@ struct GPIO {
         @inline(__always)
         static var dataRegisterSet: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x18)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x18)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x18, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x18, newValue)
             }
         }
 
@@ -107,10 +107,10 @@ struct GPIO {
         @inline(__always)
         static var dataOutputValueToggle: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x1C)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x1C)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x1C, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x1C, newValue)
             }
         }
 
@@ -118,7 +118,7 @@ struct GPIO {
         @inline(__always)
         static var inputAddress: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x20)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x20)
             }
 
         }
@@ -128,10 +128,10 @@ struct GPIO {
         @inline(__always)
         static var inputSamplingMode: UInt32 {
             get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x24)
+                halgenMMIOReadUInt32(PORTA_BASE + 0x24)
             }
             set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x24, newValue)
+                halgenMMIOWriteUInt32(PORTA_BASE + 0x24, newValue)
             }
         }
 
@@ -146,13 +146,8 @@ struct GPIO {
         /// WRPINCFG: Write PINCFG
         /// HWSEL: Half-Word Select
         @inline(__always)
-        static var writeConfiguration: UInt32 {
-            get {
-                _volatileRegisterReadUInt32(PORTA_BASE + 0x28)
-            }
-            set {
-                _volatileRegisterWriteUInt32(PORTA_BASE + 0x28, newValue)
-            }
+        static func writeConfiguration(_ value: UInt32) {
+            halgenMMIOWriteUInt32(PORTA_BASE + 0x28, value)
         }
         /// Set the peripheral multiplexer function for a pin.
         /// - Parameters:
@@ -162,36 +157,36 @@ struct GPIO {
         static func setPeripheralMux(pin: UInt32, function: PeripheralFunction) {
             let pmuxIndex = pin / 2
             let isEven = pin % 2 == 0
-            let addr = UnsafeMutablePointer<UInt8>(bitPattern: PORTA_BASE + 0x30 + UInt(pmuxIndex))!
-            let current = addr.pointee
+            let addr = PORTA_BASE + 0x30 + UInt(pmuxIndex)
+            let current = halgenMMIOReadUInt8(addr)
             if isEven {
-                addr.pointee = (current & 0xF0) | function.rawValue
+                halgenMMIOWriteUInt8(addr, (current & 0xF0) | function.rawValue)
             } else {
-                addr.pointee = (current & 0x0F) | (function.rawValue << 4)
+                halgenMMIOWriteUInt8(addr, (current & 0x0F) | (function.rawValue << 4))
             }
         }
 
         /// Enable or disable the peripheral multiplexer for a pin.
         @inlinable @inline(__always)
         static func setPeripheralMuxEnable(pin: UInt32, enabled: Bool) {
-            let addr = UnsafeMutablePointer<UInt8>(bitPattern: PORTA_BASE + 0x40 + UInt(pin))!
-            let current = addr.pointee
+            let addr = PORTA_BASE + 0x40 + UInt(pin)
+            let current = halgenMMIOReadUInt8(addr)
             if enabled {
-                addr.pointee = current | 0x01
+                halgenMMIOWriteUInt8(addr, current | 0x01)
             } else {
-                addr.pointee = current & ~0x01
+                halgenMMIOWriteUInt8(addr, current & ~0x01)
             }
         }
 
         /// Enable or disable the input buffer for a pin.
         @inlinable @inline(__always)
         static func setInputEnable(pin: UInt32, enabled: Bool) {
-            let addr = UnsafeMutablePointer<UInt8>(bitPattern: PORTA_BASE + 0x40 + UInt(pin))!
-            let current = addr.pointee
+            let addr = PORTA_BASE + 0x40 + UInt(pin)
+            let current = halgenMMIOReadUInt8(addr)
             if enabled {
-                addr.pointee = current | 0x02
+                halgenMMIOWriteUInt8(addr, current | 0x02)
             } else {
-                addr.pointee = current & ~0x02
+                halgenMMIOWriteUInt8(addr, current & ~0x02)
             }
         }
 
